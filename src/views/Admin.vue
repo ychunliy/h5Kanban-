@@ -1,0 +1,813 @@
+<template>
+  <main class="admin-main">
+    <div
+      v-if="checking"
+      class="empty-state"
+    >
+      <LoaderCircle
+        class="spinning"
+        :size="26"
+      />
+      <p>正在检查登录状态…</p>
+    </div>
+    <section
+      v-else-if="!authenticated"
+      class="login-layout"
+    >
+      <div class="login-intro">
+        <span class="green-kicker">GRXPLORE / ASSET WORKSPACE</span>
+        <h1>每一份素材，<br />都有条理。</h1>
+        <p>上传、整理与发布，<br />让好内容从这里出发。</p>
+        <span class="intro-decor">+</span>
+      </div>
+      <form
+        class="login-form"
+        @submit.prevent="login"
+      >
+        <span class="login-icon"><LockKeyhole :size="24" /></span>
+        <h2>登录素材管理</h2>
+        <p>使用管理员账号进入工作台</p>
+        <label
+          >账号<input
+            v-model="username"
+            autocomplete="username"
+            required
+            maxlength="100" /></label
+        ><label
+          >密码<input
+            v-model="password"
+            autocomplete="current-password"
+            type="password"
+            required
+        /></label>
+        <div
+          v-if="error"
+          class="error-banner"
+          role="alert"
+        >
+          {{ error }}
+        </div>
+        <button
+          class="button primary"
+          :disabled="loggingIn"
+        >
+          <LoaderCircle
+            v-if="loggingIn"
+            class="spinning"
+            :size="17"
+          />{{ loggingIn ? '正在登录…' : '进入工作台' }}<ArrowUpRight :size="17" /></button
+        ><span class="login-help"
+          >本地账号在首次设置时生成，保存在项目的 .env 中。<br />ERP
+          统一登录将在接入现有后台时配置。</span
+        >
+      </form>
+    </section>
+    <template v-else>
+      <div class="admin-heading">
+        <div>
+          <span class="green-kicker">ASSET WORKSPACE</span>
+          <h1>素材管理</h1>
+          <p>管理每一份品牌素材，发布后同步展示。</p>
+        </div>
+        <div class="admin-heading-actions">
+          <RouterLink
+            to="/"
+            class="button secondary"
+            ><Eye :size="16" />查看展示站</RouterLink
+          ><button
+            class="icon-button"
+            aria-label="退出登录"
+            @click="logout"
+          >
+            <LogOut :size="19" />
+          </button>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <article>
+          <Package :size="21" /><span>素材总数</span><strong>{{ stats.total }}</strong
+          ><small>ALL ASSETS</small>
+        </article>
+        <article>
+          <Globe :size="21" /><span>已发布</span><strong>{{ stats.published }}</strong
+          ><small>LIVE ON LIBRARY</small>
+        </article>
+        <article>
+          <FileClock :size="21" /><span>草稿 / 已下架</span><strong>{{ stats.drafts }}</strong
+          ><small>NOT PUBLISHED</small>
+        </article>
+        <article>
+          <HardDrive :size="21" /><span>文件总大小</span
+          ><strong>{{ stats.bytes ? fileSize(stats.bytes) : '0 MB' }}</strong
+          ><small>ORIGINAL FILES</small>
+        </article>
+      </div>
+      <div
+        v-if="success"
+        class="success-banner"
+        role="status"
+      >
+        <Check :size="17" />{{ success
+        }}<button
+          class="icon-button"
+          aria-label="关闭提示"
+          @click="success = ''"
+        >
+          <X :size="16" />
+        </button>
+      </div>
+      <div
+        v-if="error"
+        class="error-banner"
+        role="alert"
+      >
+        {{ error
+        }}<button
+          class="text-button"
+          @click="load"
+        >
+          重试
+        </button>
+      </div>
+      <section class="admin-panel">
+        <div class="admin-toolbar">
+          <div class="admin-table-title">
+            <h2>素材列表</h2>
+            <span>{{ data.total }} 个素材</span>
+          </div>
+          <div class="admin-filters">
+            <div class="search-box">
+              <Search :size="17" /><input
+                v-model="search"
+                placeholder="搜索名称、系列、型号或 SKU"
+                aria-label="搜索管理素材"
+              />
+            </div>
+            <select
+              v-model="status"
+              aria-label="筛选发布状态"
+            >
+              <option value="">全部状态</option>
+              <option value="published">已发布</option>
+              <option value="draft">草稿 / 已下架</option></select
+            ><button
+              class="button primary"
+              @click="openEditor()"
+            >
+              <Plus :size="18" />上传素材
+            </button>
+          </div>
+        </div>
+        <div
+          v-if="loading"
+          class="empty-state"
+        >
+          <LoaderCircle
+            class="spinning"
+            :size="26"
+          />
+          <p>正在加载素材…</p>
+        </div>
+        <div
+          v-else-if="!data.items.length"
+          class="empty-state"
+        >
+          <FolderOpen :size="32" />
+          <h3>暂无素材</h3>
+          <p>上传第一份图片或视频，开始整理品牌素材。</p>
+          <button
+            class="button primary"
+            @click="openEditor()"
+          >
+            <Plus :size="17" />上传素材
+          </button>
+        </div>
+        <div
+          v-else
+          class="table-scroll"
+        >
+          <table class="asset-table">
+            <thead>
+              <tr>
+                <th>素材</th>
+                <th>系列 / 型号</th>
+                <th>类型</th>
+                <th>状态</th>
+                <th>操作人</th>
+                <th>上传时间</th>
+                <th class="table-actions-heading">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="asset in data.items"
+                :key="asset.id"
+              >
+                <td>
+                  <button
+                    class="table-asset"
+                    @click="selected = asset"
+                  >
+                    <img
+                      v-if="asset.coverUrl"
+                      :src="asset.coverUrl"
+                      alt=""
+                    /><span
+                      v-else
+                      class="table-thumb"
+                      ><Film :size="20" /></span
+                    ><span
+                      ><strong>{{ asset.name }}</strong
+                      ><small>{{
+                        asset.demo
+                          ? 'DEMO · 演示素材'
+                          : `${asset.kind === 'video' ? '视频' : '图片'} · ${fileSize(asset.size)}`
+                      }}</small></span
+                    >
+                  </button>
+                </td>
+                <td>
+                  <span>{{ asset.seriesTags.join('、') }}</span
+                  ><small class="table-sub">{{ asset.modelTags.join('、') }}</small>
+                </td>
+                <td>{{ asset.typeTags.join('、') }}</td>
+                <td>
+                  <span
+                    class="status-tag"
+                    :class="asset.status"
+                    ><span></span>{{ asset.status === 'published' ? '已发布' : '草稿' }}</span
+                  >
+                </td>
+                <td>{{ asset.operatorName || '—' }}</td>
+                <td class="date-cell">
+                  {{ new Date(asset.createdAt).toLocaleDateString('zh-CN') }}
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button
+                      class="text-button"
+                      :disabled="!!busyId"
+                      @click="changeStatus(asset)"
+                    >
+                      {{ asset.status === 'published' ? '下架' : '发布' }}</button
+                    ><button
+                      class="icon-button"
+                      :aria-label="`编辑 ${asset.name}`"
+                      @click="openEditor(asset)"
+                    >
+                      <Pencil :size="16" /></button
+                    ><button
+                      class="icon-button danger"
+                      :disabled="!!busyId"
+                      :aria-label="`删除 ${asset.name}`"
+                      @click="remove(asset)"
+                    >
+                      <Trash2 :size="16" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-row">
+          <span>共 {{ data.total }} 个素材</span>
+          <div class="pagination">
+            <button
+              :disabled="page <= 1 || loading"
+              @click="
+                page--;
+                load();
+              "
+            >
+              上一页</button
+            ><span>{{ page }} / {{ pageCount }}</span
+            ><button
+              :disabled="page >= pageCount || loading"
+              @click="
+                page++;
+                load();
+              "
+            >
+              下一页
+            </button>
+          </div>
+        </div>
+      </section>
+      <p class="integration-note">
+        当前为独立素材工作台。接入现有 ERP 后，将沿用后台菜单与登录权限；产品关联需要对接 ERP
+        产品接口。
+      </p>
+    </template>
+    <dialog
+      ref="dialog"
+      class="editor-dialog"
+      @cancel="saving ? $event.preventDefault() : closeEditor()"
+    >
+      <form @submit.prevent="save">
+        <header class="modal-header">
+          <div>
+            <span class="green-kicker">ASSET EDITOR</span>
+            <h2>{{ editing ? '编辑素材' : '上传新素材' }}</h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button"
+            :disabled="saving"
+            aria-label="关闭编辑"
+            @click="closeEditor"
+          >
+            <X :size="22" />
+          </button>
+        </header>
+        <div class="editor-content">
+          <div
+            v-if="!editing"
+            class="upload-area"
+          >
+            <label class="upload-drop"
+              ><input
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/quicktime,video/webm"
+                :disabled="saving"
+                @change="selectFile"
+              /><img
+                v-if="preview && form.kind === 'image'"
+                :src="preview"
+                alt="待上传图片预览"
+              /><video
+                v-else-if="preview"
+                :src="preview"
+                controls
+                playsinline
+              /><template v-else
+                ><UploadCloud :size="32" /><strong>选择图片或视频</strong
+                ><span>JPG / PNG / WebP / GIF / MP4 / MOV / WebM</span
+                ><small>单文件默认最大 200MB，可在服务器配置中调整</small></template
+              ></label
+            >
+            <div
+              v-if="uploadFile"
+              class="selected-filename"
+            >
+              {{ uploadFile.name }} · {{ fileSize(uploadFile.size) }}
+            </div>
+          </div>
+          <div class="editor-fields">
+            <label class="full-width"
+              >Product / 素材名称 <span>*</span
+              ><input
+                v-model="form.name"
+                required
+                maxlength="200"
+                placeholder="为素材起一个清晰的名称"
+            /></label>
+            <div>
+              <label for="asset-sourceType">Source Type / 来源类型</label
+              ><CategoryTags
+                id="asset-sourceType"
+                v-model="form.sourceTypeTags"
+                :options="options.sourceType"
+              />
+            </div>
+            <div>
+              <label for="asset-type">Type / 内容类型 <span>*</span></label
+              ><CategoryTags
+                id="asset-type"
+                v-model="form.typeTags"
+                :options="options.type"
+              />
+            </div>
+            <div>
+              <label for="asset-series">系列 <span>*</span></label
+              ><CategoryTags
+                id="asset-series"
+                v-model="form.seriesTags"
+                :options="[...SERIES_OPTIONS]"
+                :allow-create="false"
+              />
+            </div>
+            <div>
+              <label for="asset-model">Model / 型号 <span>*</span></label
+              ><CategoryTags
+                id="asset-model"
+                v-model="form.modelTags"
+                :options="options.model"
+              />
+            </div>
+            <label
+              >SKU<input
+                v-model="form.sku"
+                maxlength="100"
+                placeholder="输入 SKU"
+            /></label>
+            <label
+              >Platform / 平台<input
+                v-model="form.platform"
+                maxlength="100"
+                placeholder="输入平台"
+            /></label>
+            <div
+              v-for="item in optionalFields.filter(
+                (item) => !['sourceType', 'commercialUseStatus'].includes(item.field),
+              )"
+              :key="item.field"
+            >
+              <label :for="`asset-${item.field}`">{{ item.label }}</label
+              ><CategoryTags
+                :id="`asset-${item.field}`"
+                v-model="form[item.key]"
+                :options="options[item.field]"
+              />
+            </div>
+            <label
+              >Vehicle Brand Model / 车辆型号<input
+                v-model="form.vehicleBrandModel"
+                maxlength="100"
+                placeholder="输入车辆型号"
+            /></label>
+            <div>
+              <label for="asset-commercial">Commercial Use Status / 商用状态</label
+              ><CategoryTags
+                id="asset-commercial"
+                v-model="form.commercialUseStatusTags"
+                :options="options.commercialUseStatus"
+              />
+            </div>
+            <label
+              >License Term / 授权期限<input
+                v-model="form.licenseTerm"
+                maxlength="200"
+                placeholder="输入授权期限"
+            /></label>
+            <label
+              >文件类型<select
+                v-model="form.kind"
+                :disabled="!!editing || !!uploadFile"
+              >
+                <option value="image">图片 Image</option>
+                <option value="video">视频 Video</option>
+              </select></label
+            >
+            <label
+              >发布状态<select v-model="form.status">
+                <option value="draft">草稿 · 仅管理员可见</option>
+                <option value="published">发布 · 展示端可见</option>
+              </select></label
+            >
+          </div>
+          <div
+            v-if="formError"
+            class="error-banner"
+            role="alert"
+          >
+            {{ formError }}
+          </div>
+          <div
+            v-if="saving && !editing"
+            class="upload-progress"
+          >
+            <div>
+              <span>上传进度</span><strong>{{ progress }}%</strong>
+            </div>
+            <progress
+              :value="progress"
+              max="100"
+            ></progress
+            ><small v-if="progress === 100">文件已传输，正在校验和保存…</small>
+          </div>
+        </div>
+        <footer class="editor-footer">
+          <span>带 * 为必填项</span
+          ><button
+            type="button"
+            class="button secondary"
+            :disabled="saving"
+            @click="closeEditor"
+          >
+            取消</button
+          ><button
+            class="button primary"
+            :disabled="saving"
+          >
+            <LoaderCircle
+              v-if="saving"
+              class="spinning"
+              :size="16"
+            /><Check
+              v-else
+              :size="16"
+            />{{ saving ? '正在保存…' : form.status === 'published' ? '保存并发布' : '保存草稿' }}
+          </button>
+        </footer>
+      </form>
+    </dialog>
+    <AssetDetail
+      v-if="selected"
+      :key="selected.id"
+      :asset="selected"
+      @close="selected = null"
+    />
+  </main>
+</template>
+
+<script setup lang="ts">
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
+import {
+  Plus,
+  Search,
+  ArrowUpRight,
+  LogOut,
+  UploadCloud,
+  X,
+  Image,
+  Film,
+  Pencil,
+  Trash2,
+  Check,
+  LoaderCircle,
+  FolderOpen,
+  LockKeyhole,
+  Package,
+  Globe,
+  FileClock,
+  HardDrive,
+  Eye,
+} from 'lucide-vue-next';
+import type { Asset, AssetPage, MetadataOptions } from '../../shared/types';
+import { SERIES_OPTIONS } from '../../shared/types';
+import { api, fileSize, uploadAsset } from '../api';
+import AssetDetail from '../components/AssetDetail.vue';
+import CategoryTags from '../components/CategoryTags.vue';
+const checking = ref(true),
+  authenticated = ref(false),
+  username = ref('admin'),
+  password = ref(''),
+  loggingIn = ref(false);
+const error = ref(''),
+  success = ref(''),
+  loading = ref(false),
+  search = ref(''),
+  status = ref(''),
+  page = ref(1);
+const data = ref<AssetPage>({ items: [], total: 0, page: 1, pageSize: 12 });
+const stats = ref({ total: 0, published: 0, drafts: 0, bytes: 0 });
+const dialog = ref<HTMLDialogElement>(),
+  editing = ref<Asset | null>(null),
+  selected = ref<Asset | null>(null);
+const formError = ref(''),
+  saving = ref(false),
+  progress = ref(0),
+  uploadFile = ref<File | null>(null),
+  preview = ref('');
+const optionalFields = [
+  { field: 'sourceType', key: 'sourceTypeTags', label: 'Source Type / 来源类型' },
+  { field: 'theme', key: 'themeTags', label: 'Theme / 主题' },
+  { field: 'source', key: 'sourceTags', label: 'Source / 来源' },
+  { field: 'aspectRatio', key: 'aspectRatioTags', label: 'Aspect ratio / 画幅比例' },
+  { field: 'vehicleBrand', key: 'vehicleBrandTags', label: 'Vehicle Brand / 车辆品牌' },
+  {
+    field: 'commercialUseStatus',
+    key: 'commercialUseStatusTags',
+    label: 'Commercial Use Status / 商用状态',
+  },
+] as const;
+const newMaterial = () => ({
+  name: '',
+  kind: 'image',
+  typeTags: ['Lifestyle'],
+  seriesTags: [] as string[],
+  modelTags: [] as string[],
+  sourceTypeTags: [] as string[],
+  themeTags: [] as string[],
+  sourceTags: [] as string[],
+  aspectRatioTags: [] as string[],
+  vehicleBrandTags: [] as string[],
+  commercialUseStatusTags: [] as string[],
+  sku: '',
+  platform: '',
+  vehicleBrandModel: '',
+  licenseTerm: '',
+  status: 'draft',
+});
+const form = reactive(newMaterial());
+const options = ref<MetadataOptions>({
+  type: [],
+  series: [],
+  model: [],
+  sku: [],
+  platform: [],
+  creator: [],
+  theme: [],
+  source: [],
+  sourceType: [],
+  aspectRatio: [],
+  vehicleBrand: [],
+  commercialUseStatus: [],
+});
+const missingCategories = (asset: Pick<Asset, 'typeTags' | 'seriesTags' | 'modelTags'>) =>
+  !asset.typeTags.length || !asset.seriesTags.length || !asset.modelTags.length;
+const pageCount = computed(() => Math.max(1, Math.ceil(data.value.total / 12)));
+let timer: ReturnType<typeof setTimeout>,
+  loadId = 0;
+async function session() {
+  try {
+    const result = await api<{ authenticated: boolean }>('/api/auth/session');
+    authenticated.value = result.authenticated;
+    if (authenticated.value) await load();
+  } catch (e) {
+    error.value = (e as Error).message;
+  } finally {
+    checking.value = false;
+  }
+}
+async function login() {
+  loggingIn.value = true;
+  error.value = '';
+  try {
+    await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username: username.value, password: password.value }),
+    });
+    authenticated.value = true;
+    password.value = '';
+    await load();
+  } catch (e) {
+    error.value = (e as Error).message;
+  } finally {
+    loggingIn.value = false;
+  }
+}
+async function logout() {
+  try {
+    await api('/api/auth/logout', { method: 'POST' });
+    authenticated.value = false;
+    success.value = '';
+  } catch (e) {
+    error.value = (e as Error).message;
+  }
+}
+async function load() {
+  if (!authenticated.value) return;
+  const id = ++loadId;
+  loading.value = true;
+  error.value = '';
+  try {
+    const params = new URLSearchParams({
+      q: search.value,
+      status: status.value,
+      page: String(page.value),
+    });
+    const [assets, summary] = await Promise.all([
+      api<AssetPage>(`/api/admin/assets?${params}`),
+      api<typeof stats.value>('/api/admin/stats'),
+    ]);
+    if (id !== loadId) return;
+    data.value = assets;
+    stats.value = summary;
+    if (page.value > 1 && !assets.items.length) {
+      page.value--;
+      load();
+    }
+  } catch (e) {
+    if (id === loadId) error.value = (e as Error).message;
+  } finally {
+    if (id === loadId) loading.value = false;
+  }
+}
+watch(search, () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    page.value = 1;
+    load();
+  }, 350);
+});
+watch(status, () => {
+  page.value = 1;
+  load();
+});
+function releasePreview() {
+  if (preview.value.startsWith('blob:')) URL.revokeObjectURL(preview.value);
+  preview.value = '';
+}
+async function openEditor(asset: Asset | null = null) {
+  editing.value = asset;
+  uploadFile.value = null;
+  formError.value = '';
+  progress.value = 0;
+  releasePreview();
+  const values = asset || newMaterial();
+  for (const key of Object.keys(form) as (keyof typeof form)[]) {
+    const value = values[key];
+    Object.assign(form, { [key]: Array.isArray(value) ? [...value] : value });
+  }
+  void api<MetadataOptions>('/api/admin/metadata-options').then(
+    (result) => {
+      options.value = result;
+    },
+    () => {},
+  );
+  await nextTick();
+  dialog.value?.showModal();
+}
+function closeEditor() {
+  if (!saving.value) {
+    dialog.value?.close();
+    releasePreview();
+  }
+}
+function selectFile(event: Event) {
+  const file = (event.target as HTMLInputElement).files?.[0];
+  if (!file) return;
+  releasePreview();
+  uploadFile.value = file;
+  form.kind = file.type.startsWith('video/') ? 'video' : 'image';
+  if (!form.name) form.name = file.name.replace(/\.[^.]+$/, '');
+  preview.value = URL.createObjectURL(file);
+}
+async function save() {
+  formError.value = '';
+  if (!editing.value && !uploadFile.value) {
+    formError.value = '请先选择素材文件';
+    return;
+  }
+  if (missingCategories(form)) {
+    formError.value = '请至少选择一个内容类型、系列和型号';
+    return;
+  }
+  saving.value = true;
+  try {
+    if (editing.value)
+      await api(`/api/admin/assets/${editing.value.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(form),
+      });
+    else {
+      const body = new FormData();
+      for (const [key, value] of Object.entries(form))
+        body.append(key, Array.isArray(value) ? JSON.stringify(value) : value);
+      body.append('file', uploadFile.value!);
+      await uploadAsset(body, (p) => (progress.value = p));
+    }
+    success.value =
+      form.status === 'published'
+        ? '素材已发布，展示端刷新后即可看到。'
+        : '素材已保存为草稿，发布后才会出现在展示端。';
+    saving.value = false;
+    closeEditor();
+    await load();
+  } catch (e) {
+    formError.value = (e as Error).message;
+  } finally {
+    saving.value = false;
+  }
+}
+const busyId = ref('');
+async function changeStatus(asset: Asset) {
+  if (asset.status === 'draft' && missingCategories(asset)) {
+    openEditor(asset);
+    form.status = 'published';
+    return;
+  }
+  if (busyId.value) return;
+  busyId.value = asset.id;
+  error.value = '';
+  try {
+    const next = asset.status === 'published' ? 'draft' : 'published';
+    await api(`/api/admin/assets/${asset.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status: next }),
+    });
+    success.value =
+      next === 'published'
+        ? '素材已发布，展示端刷新后即可看到。'
+        : '素材已下架，展示端将不再提供此素材。';
+    await load();
+  } catch (e) {
+    error.value = (e as Error).message;
+  } finally {
+    busyId.value = '';
+  }
+}
+async function remove(asset: Asset) {
+  const message = asset.importedFromOss
+    ? `确定删除「${asset.name}」的素材登记？OSS 原文件会保留。`
+    : `确定删除「${asset.name}」及对应文件吗？此操作无法撤销。`;
+  if (!window.confirm(message)) return;
+  busyId.value = asset.id;
+  try {
+    await api(`/api/admin/assets/${asset.id}`, { method: 'DELETE' });
+    success.value = '素材已删除';
+    await load();
+  } catch (e) {
+    error.value = (e as Error).message;
+  } finally {
+    busyId.value = '';
+  }
+}
+onMounted(session);
+onUnmounted(() => {
+  clearTimeout(timer);
+  releasePreview();
+});
+</script>

@@ -1,0 +1,184 @@
+.password-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfe6d6;
+  background: #fff;
+  margin-top: 8px;
+}
+.password-field:focus-within {
+  outline: 2px solid #8aab74;
+  outline-offset: 1px;
+}
+.password-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 11px;
+  font-size: 12px;
+  color: #405434;
+  outline: none;
+}
+.password-field button {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  color: #8b9c7b;
+}
+.login-art-text {
+  margin-top: 32px;
+  font-size: 43px;
+  font-weight: 800;
+  color: #92aa76;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  transform: rotate(-5deg);
+}
+.login-art-text i {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.viewer-login .login-intro {
+  background: #234d3f;
+}
+.viewer-login .green-kicker {
+  color: #a3b98c;
+}
+.viewer-login .login-intro h1 {
+  color: #e4edda;
+  font-size: 35px;
+}
+.viewer-login .login-intro p {
+  color: #b1c3a1;
+}
+.viewer-login .intro-decor {
+  color: #73955c44;
+}
+.account-remark {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.admin-main .pagination button {
+  width: auto;
+  padding: 0 8px;
+}
+.viewer-login .login-form {
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+.viewer-login .login-form .green-kicker {
+  color: #8d9c7f;
+  font-size: 8px;
+}
+.viewer-login .login-form > p.error-banner {
+  color: #a34d36;
+}
+.viewer-login .login-form > p.login-help {
+  font-size: 10px;
+  line-height: 1.8;
+  margin: 0;
+}
+.viewer-login .login-form > p {
+  margin-bottom: 0;
+}
+.viewer-login .login-intro h1 {
+  margin-top: 40px;
+}
+.viewer-login .login-form {
+  gap: 15px;
+}
+@media (max-width: 767px) {
+  .viewer-login .login-intro h1 {
+    font-size: 28px;
+    margin-top: 24px;
+  }
+  .viewer-login .login-art-text {
+    display: none;
+  }
+  .viewer-login .login-form {
+    padding: 27px;
+  }
+  .main-nav {
+    gap: 13px;
+  }
+  .main-nav a {
+    font-size: 10px;
+  }
+  .viewer-login .login-intro {
+    padding: 27px;
+  }
+  .viewer-login .login-form .green-kicker {
+    font-size: 7px;
+  }
+  .viewer-login .login-intro p {
+    font-size: 10px;
+  }
+}
+@media (max-width: 767px) {
+  .kind-tabs {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    gap: 25px;
+  }
+  .collection-toolbar > .refresh,
+  .collection-toolbar > .mobile-filter-button {
+    width: 30px;
+  }
+  .collection-toolbar {
+    column-gap: 4px;
+    row-gap: 10px;
+  }
+  .collection-toolbar > .search-box {
+    flex-basis: 100%;
+  }
+  .viewer-login input,
+  .login-form > label > input,
+  .editor-fields input,
+  .editor-fields select {
+    font-size: 16px;
+  }
+  .editor-fields input::placeholder {
+    font-size: 11px;
+  }
+}
+.viewer-login .login-form > .auth-switch {
+  font-size: 12px;
+  color: #8a967e;
+  text-align: center;
+  line-height: 1.8;
+}
+.auth-switch a {
+  color: #244e40;
+  font-weight: 600;
+  margin-left: 7px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.auth-switch span {
+  margin-left: 7px;
+  opacity: 0.5;
+}
+.registration-layout {
+  min-height: 690px;
+}
+.registration-layout .login-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.registration-layout .login-form {
+  gap: 14px;
+}
+@media (max-width: 767px) {
+  .registration-layout {
+    min-height: 0;
+  }
+  .registration-layout .login-intro h1 {
+    margin-top: 16px;
+  }
+  .registration-layout .login-intro {
+    padding: 22px 27px;
+  }
+}
