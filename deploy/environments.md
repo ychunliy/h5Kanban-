@@ -4,6 +4,7 @@
 | --- | --- | --- | --- |
 | 本地开发 | `.env` | `npm run setup` | `npm run dev` |
 | 本地测试 | `.env.test` | `npm run setup:test` | `npm run start:test` |
+| 服务器测试站 | `.env.staging` | `npm run setup:staging` | `npm run start:staging` |
 | 正式上线 | `.env.production` | `npm run setup:production` | `npm run start:production` |
 
 `.env.*.example` 是模板。setup 生成该环境的独立管理员密码、会话密钥、密码加密密钥和 ERP 服务密钥，不覆盖已有文件。环境配置文件缺失时指定环境的启动命令会报错，不会自动使用本地开发配置。服务器或进程管理器中显式设置的环境变量优先于文件。
@@ -24,4 +25,4 @@
 
 自动化接口检查仍使用 `npm test`，与 `npm run start:test` 的手动测试站用途不同。自动化检查自行建立临时测试数据。
 
-如果以后要部署一个可通过公网访问的测试站，应使用独立域名、数据库、上传目录和 OSS 测试桶，并启用 HTTPS 和 `NODE_ENV=production`。当前 `.env.test` 面向本机 HTTP 测试。
+服务器测试站使用 `.env.staging`，保留 HTTPS 和 `NODE_ENV=production`。具体操作见 [宝塔测试站部署](staging.md)。`.env.test` 继续用于本机 HTTP 测试。

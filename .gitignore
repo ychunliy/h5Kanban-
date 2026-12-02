@@ -4,11 +4,13 @@ dist/
 dist-server/
 .env
 .env.production
+.env.staging
 .env.test
 .env.*.local
 data/
 uploads/
 uploads-test/
+uploads-staging/
 test-results/
 *.log
 deploy/*.zip

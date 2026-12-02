@@ -1,0 +1,65 @@
+# 宝塔测试站部署
+
+先在测试站验收 ERP 上传、H5 登录和素材展示，验收后再发布正式站。测试部署使用 dev 分支。
+
+| 项目 | 测试配置 |
+| --- | --- |
+| H5 / PC 域名 | `assets-test.grxplore.com` |
+| H5 服务目录 | `/www/wwwroot/grxplore-assets-test` |
+| H5 服务端口 | `3002`，只监听本机 |
+| H5 数据库及账号 | `grxplore_assets_test` |
+| H5 配置文件 | `.env.staging` |
+| H5 上传目录 | `uploads-staging/`，位于测试服务目录 |
+| 测试 ERP 域名 | `erp-test.grxplore.com` |
+| 测试 ERP 目录 | `/www/wwwroot/huiyi-console-test` |
+| 测试 ERP 端口 | `3003` |
+| 测试 ERP 数据库及账号 | `console_backend_test` |
+
+两个测试域名都需要在阿里云添加 A 记录，指向宝塔服务器公网 IP。也可使用同一台服务器，测试服务单独运行；需保证服务器内存和磁盘足够。
+
+## 1. 建测试目录和数据库
+
+在宝塔文件管理中新建 `/www/wwwroot/grxplore-assets-test`，把 `grxplore-assets-test-deploy.zip` 上传并解压到此目录。不要覆盖正式目录。
+
+在宝塔数据库中新建 `grxplore_assets_test`，创建同名专用账号和独立密码，字符集选择 utf8mb4。账号只授予此测试库权限。
+
+## 2. 初始化 H5 测试配置
+
+在宝塔终端运行：
+
+```bash
+cd /www/wwwroot/grxplore-assets-test
+export PATH=/www/server/nodejs/v24.23.0/bin:$PATH
+npm install --omit=dev
+npm run setup:staging
+```
+
+编辑测试目录内的 `.env.staging`，填写测试数据库的 `MYSQL_PASSWORD`。其他数据库名、用户名、端口、域名已经提供默认测试值。此命令生成独立管理员密码和密钥，不复制正式环境密钥。如果文件由 root 创建、项目以 www 用户运行，将该配置的所有者设为项目运行用户并保留仅所有者可读写权限。
+
+初次测试使用 `MEDIA_STORAGE=local`，上传文件只进入测试目录。验收 OSS 时，创建独立测试桶，放少量样例到 `Images/` 和 `Videos/`，再填写 `.env.staging` 的 OSS 配置和专用 RAM 凭据；不要把测试配置指向正式素材桶。
+
+## 3. 启动 H5 测试服务
+
+宝塔新增 Node 项目，运行目录选择 `/www/wwwroot/grxplore-assets-test`，Node 选择 24，启动命令 `npm run start:staging`，端口 `3002`，项目名 `grxplore-assets-test`。
+
+如果使用 PM2，则在测试目录运行 `pm2 start deploy/ecosystem.staging.config.cjs`。两种启动方式选一种，不要重复启动。
+
+在服务器终端运行 `curl http://127.0.0.1:3002/api/health`，应返回 `{"ok":true}`。
+
+## 4. 配域名和 HTTPS
+
+宝塔新增测试网站 `assets-test.grxplore.com`，配置 HTTPS 证书。在此测试网站的 HTTPS 配置块中使用 `deploy/nginx.staging.conf.example`，将请求转发到本机 3002。Node 端口无需开放到公网。
+
+访问 `https://assets-test.grxplore.com` 检查 H5 / PC 页面。独立管理页在 `/admin`，用 `.env.staging` 中的管理员账号登录；H5 访问用户需另外注册或在测试后台创建。
+
+## 5. 接入测试 ERP
+
+ERP 也应从 dev 分支部署到独立目录、使用测试域名和独立数据库。测试 ERP 中 `MEDIA_SERVICE_URL=http://127.0.0.1:3002`，`MEDIA_SERVICE_KEY` 使用 H5 测试 `.env.staging` 中的 `ERP_SERVICE_KEY`。
+
+将 ERP 所需表结构导入 `console_backend_test`，创建测试管理员和样例数据。已有账号验收需要复制时，仅向测试库导入必要的数据；不要将正式数据库账号或密码写入测试配置。ERP 项目的 `deploy/staging.md`、`backend/.env.staging.example`、`backend/ecosystem.staging.config.js` 已提供对应配置。
+
+## 6. 验收和正式发布
+
+在测试 ERP 创建 H5 用户，上传并发布测试图片或视频，检查 H5 / PC 登录、筛选、多选字段、下载、草稿隐藏和下架行为。测试 OSS 时再验收 Images / Videos 导入。
+
+验收后将通过的 dev 提交合并到 master，构建正式部署包，再更新正式目录。正式环境沿用原数据库和密钥，不把测试数据库、测试上传目录或 `.env.staging` 覆盖到正式站。分别备份、重启相应环境。

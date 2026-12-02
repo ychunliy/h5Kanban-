@@ -9,6 +9,7 @@
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "setup:production": "node scripts/setup.mjs production",
+    "setup:staging": "node scripts/setup.mjs staging",
     "setup:test": "node scripts/setup.mjs test",
     "dev": "concurrently -k -n api,web \"tsx watch server/index.ts\" \"vite --host 127.0.0.1\"",
     "dev:server": "tsx watch server/index.ts",
@@ -16,6 +17,7 @@
     "build": "vue-tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.server.json && vite build && tsc -p tsconfig.server.json",
     "start": "node dist-server/server/index.js",
     "start:production": "node --env-file=.env.production dist-server/server/index.js",
+    "start:staging": "node --env-file=.env.staging dist-server/server/index.js",
     "start:test": "node --env-file=.env.test dist-server/server/index.js",
     "test": "tsx --test tests/*.test.ts",
     "format": "prettier --write .",

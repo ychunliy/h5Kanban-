@@ -1,13 +1,30 @@
 import { config as loadEnv } from 'dotenv';
 import path from 'node:path';
 const environment = process.env.APP_ENV;
-if (environment && !['production', 'test'].includes(environment)) {
-  throw new Error('APP_ENV must be production or test');
+if (environment && !['production', 'staging', 'test'].includes(environment)) {
+  throw new Error('APP_ENV must be production, staging or test');
 }
 const envFile = environment ? `.env.${environment}` : '.env';
 const loaded = loadEnv({ path: envFile });
 if (environment && loaded.error)
   throw new Error(`Cannot load ${envFile}: run npm run setup:${environment} first`);
+if (environment === 'staging') {
+  const required = {
+    NODE_ENV: 'production',
+    HOST: '127.0.0.1',
+    PORT: '3002',
+    DB_CLIENT: 'mysql',
+    MYSQL_HOST: '127.0.0.1',
+    MYSQL_DATABASE: 'grxplore_assets_test',
+    MYSQL_USER: 'grxplore_assets_test',
+  };
+  for (const [name, value] of Object.entries(required)) {
+    if (process.env[name] !== value) throw new Error(`Invalid staging setting: ${name}`);
+  }
+  if (process.env.OSS_BUCKET === 'grx-media-lib') {
+    throw new Error('Staging must use a separate test OSS bucket');
+  }
+}
 const number = (value: string | undefined, fallback: number) => {
   const n = Number(value ?? fallback);
   if (!Number.isFinite(n) || n <= 0) throw new Error('Invalid numeric environment setting');

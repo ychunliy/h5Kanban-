@@ -14,7 +14,12 @@ const loader = import.meta.resolve('tsx');
 test('environment setup isolates credentials, preserves existing files and selects the requested configuration', () => {
   const folder = mkdtempSync(path.join(tmpdir(), 'grx-env-check-'));
   try {
-    for (const name of ['.env.example', '.env.production.example', '.env.test.example']) {
+    for (const name of [
+      '.env.example',
+      '.env.production.example',
+      '.env.staging.example',
+      '.env.test.example',
+    ]) {
       // Also cover Windows line endings when generating configuration for Linux.
       writeFileSync(
         path.join(folder, name),
@@ -32,8 +37,9 @@ test('environment setup isolates credentials, preserves existing files and selec
     };
     setup();
     setup('production');
+    setup('staging');
     setup('test');
-    const files = ['.env', '.env.production', '.env.test'];
+    const files = ['.env', '.env.production', '.env.staging', '.env.test'];
     const settings = files.map((file) => parse(readFileSync(path.join(folder, file))));
     for (const key of [
       'ADMIN_PASSWORD',
@@ -41,13 +47,14 @@ test('environment setup isolates credentials, preserves existing files and selec
       'PASSWORD_ENCRYPTION_KEY',
       'ERP_SERVICE_KEY',
     ]) {
-      assert.equal(new Set(settings.map((values) => values[key])).size, 3);
+      assert.equal(new Set(settings.map((values) => values[key])).size, 4);
       for (const values of settings)
         assert.ok(values[key]!.length >= (key === 'ADMIN_PASSWORD' ? 12 : 32));
     }
     const before = files.map((file) => readFileSync(path.join(folder, file), 'utf8'));
     setup();
     setup('production');
+    setup('staging');
     setup('test');
     assert.deepEqual(
       files.map((file) => readFileSync(path.join(folder, file), 'utf8')),
@@ -68,7 +75,7 @@ test('environment setup isolates credentials, preserves existing files and selec
           loader,
           '--input-type=module',
           '--eval',
-          `const {config}=await import(${JSON.stringify(configUrl)}); console.log(JSON.stringify({port:config.port,production:config.production,dbClient:config.dbClient,sqlitePath:config.sqlitePath,uploadDir:config.uploadDir,mediaStorage:config.mediaStorage}));`,
+          `const {config}=await import(${JSON.stringify(configUrl)}); console.log(JSON.stringify({port:config.port,production:config.production,dbClient:config.dbClient,sqlitePath:config.sqlitePath,uploadDir:config.uploadDir,mediaStorage:config.mediaStorage,origin:config.origin,erpOrigin:config.erpOrigin,database:process.env.MYSQL_DATABASE}));`,
         ],
         {
           cwd: folder,
@@ -83,6 +90,27 @@ test('environment setup isolates credentials, preserves existing files and selec
     assert.equal(production.production, true);
     assert.equal(production.dbClient, 'mysql');
     assert.equal(production.mediaStorage, 'oss');
+    const stagingResult = evaluate('staging');
+    assert.equal(stagingResult.status, 0, stagingResult.stderr);
+    const staging = JSON.parse(stagingResult.stdout.trim());
+    assert.equal(staging.port, 3002);
+    assert.equal(staging.production, true);
+    assert.equal(staging.dbClient, 'mysql');
+    assert.equal(staging.database, 'grxplore_assets_test');
+    assert.notEqual(staging.database, production.database);
+    assert.equal(staging.mediaStorage, 'local');
+    assert.equal(staging.origin, 'https://assets-test.grxplore.com');
+    assert.equal(staging.erpOrigin, 'https://erp-test.grxplore.com');
+    assert.equal(staging.uploadDir, path.join(folder, 'uploads-staging'));
+    for (const extra of [
+      { MYSQL_DATABASE: 'grxplore_assets' },
+      { MYSQL_USER: 'grxplore_assets' },
+      { PORT: '3001' },
+      { NODE_ENV: 'test' },
+      { OSS_BUCKET: 'grx-media-lib' },
+    ]) {
+      assert.notEqual(evaluate('staging', extra).status, 0, JSON.stringify(extra));
+    }
     const testResult = evaluate('test');
     assert.equal(testResult.status, 0, testResult.stderr);
     const testing = JSON.parse(testResult.stdout.trim());
@@ -99,6 +127,10 @@ test('environment setup isolates credentials, preserves existing files and selec
     const missing = evaluate('production');
     assert.notEqual(missing.status, 0);
     assert.match(missing.stderr, /setup:production/);
+    rmSync(path.join(folder, '.env.staging'));
+    const missingStaging = evaluate('staging');
+    assert.notEqual(missingStaging.status, 0);
+    assert.match(missingStaging.stderr, /setup:staging/);
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

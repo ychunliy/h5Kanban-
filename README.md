@@ -2,7 +2,7 @@
 
 Vue 3 + TypeScript + Vite 展示站，Express + TypeScript 素材服务，以及现有 ERP 的素材与 H5 账号管理扩展。PC、平板、手机共用页面，通过媒体查询适配。
 
-正式配置使用 `.env.production`，本地测试配置使用 `.env.test`，原有 `.env` 继续用于本地开发。分别运行 `npm run setup:production`、`npm run setup:test` 生成独立配置，启动时使用 `npm run start:production`、`npm run start:test`。具体填写项与宝塔操作见 [环境配置说明](deploy/environments.md)。
+正式配置使用 `.env.production`，服务器测试站使用 `.env.staging`，本地测试使用 `.env.test`，原有 `.env` 继续用于本地开发。分别运行 `npm run setup:production`、`npm run setup:staging`、`npm run setup:test` 生成独立配置，再使用对应的 `start:production`、`start:staging`、`start:test` 启动。具体填写项与宝塔操作见 [环境配置说明](deploy/environments.md) 和 [测试站部署](deploy/staging.md)。
 
 代码使用 Prettier 统一格式，执行 `npm run format` 整理源码，`npm run format:check` 检查格式。VS Code 安装项目推荐的 Prettier 扩展后会在保存时格式化；生成的构建文件、环境配置、上传文件和数据库不参与格式化。
 

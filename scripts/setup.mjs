@@ -1,8 +1,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 const environment = process.argv[2];
-if (environment && !['production', 'test'].includes(environment)) {
-  throw new Error('Use npm run setup, npm run setup:production, or npm run setup:test.');
+if (environment && !['production', 'staging', 'test'].includes(environment)) {
+  throw new Error('Use npm run setup, setup:production, setup:staging, or setup:test.');
 }
 const envFile = environment ? `.env.${environment}` : '.env';
 const template = environment ? `${envFile}.example` : '.env.example';

@@ -5,6 +5,7 @@ dist-server/
 data/
 uploads/
 uploads-test/
+uploads-staging/
 test-results/
 public/
 .env*
@@ -13,3 +14,4 @@ pnpm-lock.yaml
 **/*.log
 **/*.md
 deploy/nginx.conf.example
+deploy/nginx.staging.conf.example
