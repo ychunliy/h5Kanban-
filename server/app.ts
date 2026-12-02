@@ -30,16 +30,28 @@ import {
 import { mountViewerAuth, requireViewer } from './viewer-auth.js';
 import {
   configuredOss,
+  configuredOssImport,
   MediaStorageError,
+  readOnlyImportSource,
   requireOss,
   sendOssFile,
   type OssStorage,
+  type OssReader,
 } from './oss-storage.js';
 import { mountOssImport } from './oss-import.js';
 
-export async function createApp(oss: OssStorage | undefined = configuredOss()) {
+export async function createApp(
+  oss: OssStorage | undefined = configuredOss(),
+  importSource: OssReader | undefined = configuredOssImport(oss),
+) {
   await mkdir(config.uploadDir, { recursive: true });
   const uploadStorage = config.mediaStorage === 'oss' ? requireOss(oss) : undefined;
+  const importStorage = importSource && readOnlyImportSource(importSource);
+  const readStorage = (bucket: string): OssReader => {
+    if (bucket && bucket === oss?.bucket) return requireOss(oss);
+    if (bucket && bucket === importStorage?.bucket) return requireOss(importStorage);
+    throw new MediaStorageError(503, '素材服务尚未配置对应的 OSS 存储，请检查服务器配置');
+  };
   const app = express();
   // The deployed service accepts requests only from a local reverse proxy.
   app.set('trust proxy', 'loopback');
@@ -146,7 +158,7 @@ export async function createApp(oss: OssStorage | undefined = configuredOss()) {
   }
   app.get('/api/assets', (req, res) => list(req, res));
   app.get('/api/admin/assets', requireAdmin, (req, res) => list(req, res, true));
-  mountOssImport(app, oss);
+  mountOssImport(app, importStorage);
   app.get('/api/admin/metadata-options', requireAdmin, async (_req, res) => {
     // Include drafts, but exclude demonstration records from real dictionary suggestions.
     const options: Record<string, string[]> = {};
@@ -194,7 +206,7 @@ export async function createApp(oss: OssStorage | undefined = configuredOss()) {
     }
     if (row.ossKey) {
       await sendOssFile(
-        requireOss(oss, row.ossBucket),
+        readStorage(row.ossBucket),
         req,
         res,
         row.ossKey,
@@ -241,7 +253,7 @@ export async function createApp(oss: OssStorage | undefined = configuredOss()) {
             path.extname(filename)
           ] || 'application/octet-stream'
         : row.mime;
-      await sendOssFile(requireOss(oss, row.ossBucket), req, res, key, mime);
+      await sendOssFile(readStorage(row.ossBucket), req, res, key, mime);
     } else {
       res.sendFile(path.join(config.uploadDir, filename));
     }

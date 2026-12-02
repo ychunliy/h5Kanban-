@@ -1,4 +1,4 @@
-# Add within the assets-test.grxplore.com HTTPS server block in BaoTa.
+# Add within the h5kanban-test.geeksdom.com.cn HTTPS server block in BaoTa.
 client_max_body_size 210m;
 add_header X-Robots-Tag "noindex, nofollow" always;
 

@@ -4,18 +4,18 @@
 
 | 项目 | 测试配置 |
 | --- | --- |
-| H5 / PC 域名 | `assets-test.grxplore.com` |
+| H5 / PC 域名 | `h5kanban-test.geeksdom.com.cn` |
 | H5 服务目录 | `/www/wwwroot/grxplore-assets-test` |
 | H5 服务端口 | `3002`，只监听本机 |
 | H5 数据库及账号 | `grxplore_assets_test` |
 | H5 配置文件 | `.env.staging` |
 | H5 上传目录 | `uploads-staging/`，位于测试服务目录 |
-| 测试 ERP 域名 | `erp-test.grxplore.com` |
+| 测试 ERP 域名 | `erp-test.geeksdom.com.cn` |
 | 测试 ERP 目录 | `/www/wwwroot/huiyi-console-test` |
 | 测试 ERP 端口 | `3003` |
 | 测试 ERP 数据库及账号 | `console_backend_test` |
 
-两个测试域名都需要在阿里云添加 A 记录，指向宝塔服务器公网 IP。也可使用同一台服务器，测试服务单独运行；需保证服务器内存和磁盘足够。
+在阿里云 `geeksdom.com.cn` 的解析设置中，分别添加主机记录 `h5kanban-test` 和 `erp-test` 的 A 记录，记录值均填写宝塔服务器公网 IP。保留现有 ERP 的 `www` 解析记录。正式 H5 使用 `h5kanban.geeksdom.com.cn`，验收通过后再配置正式站。也可使用同一台服务器，测试服务单独运行；需保证服务器内存和磁盘足够。
 
 ## 1. 建测试目录和数据库
 
@@ -36,7 +36,7 @@ npm run setup:staging
 
 编辑测试目录内的 `.env.staging`，填写测试数据库的 `MYSQL_PASSWORD`。其他数据库名、用户名、端口、域名已经提供默认测试值。此命令生成独立管理员密码和密钥，不复制正式环境密钥。如果文件由 root 创建、项目以 www 用户运行，将该配置的所有者设为项目运行用户并保留仅所有者可读写权限。
 
-初次测试使用 `MEDIA_STORAGE=local`，上传文件只进入测试目录。验收 OSS 时，创建独立测试桶，放少量样例到 `Images/` 和 `Videos/`，再填写 `.env.staging` 的 OSS 配置和专用 RAM 凭据；不要把测试配置指向正式素材桶。
+初次测试使用 `MEDIA_STORAGE=local`，上传文件只进入测试目录。使用 OSS 时，新上传文件通过 `OSS_BUCKET=h5kanban-media-test` 存入独立测试桶。需要验收原有素材时，另设只读导入来源 `OSS_IMPORT_BUCKET=grx-media-lib`，扫描原桶 `Images/`、`Videos/` 并登记到测试数据库；原件留在原桶。完整配置与 RAM 策略见 [读取原桶测试](oss-import-staging.md)。测试启动检查仍禁止把上传目标 `OSS_BUCKET` 设为 `grx-media-lib`。
 
 ## 3. 启动 H5 测试服务
 
@@ -48,9 +48,18 @@ npm run setup:staging
 
 ## 4. 配域名和 HTTPS
 
-宝塔新增测试网站 `assets-test.grxplore.com`，配置 HTTPS 证书。在此测试网站的 HTTPS 配置块中使用 `deploy/nginx.staging.conf.example`，将请求转发到本机 3002。Node 端口无需开放到公网。
+宝塔 Node 项目在「域名管理」添加 `h5kanban-test.geeksdom.com.cn`，开启「外网映射」。DNS 解析生效后，在这个测试项目的「SSL」中申请并部署 HTTPS 证书。Node 端口无需开放到公网。若手动配置 Nginx，可在此测试网站的 HTTPS 配置块中使用 `deploy/nginx.staging.conf.example`，将请求转发到本机 3002。
 
-访问 `https://assets-test.grxplore.com` 检查 H5 / PC 页面。独立管理页在 `/admin`，用 `.env.staging` 中的管理员账号登录；H5 访问用户需另外注册或在测试后台创建。
+访问 `https://h5kanban-test.geeksdom.com.cn` 检查 H5 / PC 页面。独立管理页在 `/admin`，用 `.env.staging` 中的管理员账号登录；H5 访问用户需另外注册或在测试后台创建。
+
+已按旧测试域名部署的服务器还需修改现有 `.env.staging` 中的两项：
+
+```dotenv
+PUBLIC_ORIGIN=https://h5kanban-test.geeksdom.com.cn
+ERP_ORIGIN=https://erp-test.geeksdom.com.cn
+```
+
+保留文件中的数据库密码、管理员密码和密钥。`setup:staging` 会保留已有配置，不会自动替换域名。保存后在宝塔重启 `grxplore-assets-test`，在域名管理中添加新域名并移除旧的测试域名，再为新域名申请证书。项目目录、数据库名和服务端口保持现有测试值。
 
 ## 5. 接入测试 ERP
 

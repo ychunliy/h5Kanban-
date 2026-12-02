@@ -90,6 +90,7 @@ test('environment setup isolates credentials, preserves existing files and selec
     assert.equal(production.production, true);
     assert.equal(production.dbClient, 'mysql');
     assert.equal(production.mediaStorage, 'oss');
+    assert.equal(production.origin, 'https://h5kanban.geeksdom.com.cn');
     const stagingResult = evaluate('staging');
     assert.equal(stagingResult.status, 0, stagingResult.stderr);
     const staging = JSON.parse(stagingResult.stdout.trim());
@@ -99,9 +100,15 @@ test('environment setup isolates credentials, preserves existing files and selec
     assert.equal(staging.database, 'grxplore_assets_test');
     assert.notEqual(staging.database, production.database);
     assert.equal(staging.mediaStorage, 'local');
-    assert.equal(staging.origin, 'https://assets-test.grxplore.com');
-    assert.equal(staging.erpOrigin, 'https://erp-test.grxplore.com');
+    assert.equal(staging.origin, 'https://h5kanban-test.geeksdom.com.cn');
+    assert.equal(staging.erpOrigin, 'https://erp-test.geeksdom.com.cn');
     assert.equal(staging.uploadDir, path.join(folder, 'uploads-staging'));
+    // Original media can be a read-only import source while uploads stay isolated.
+    const importedSource = evaluate('staging', {
+      OSS_BUCKET: 'h5kanban-media-test',
+      OSS_IMPORT_BUCKET: 'grx-media-lib',
+    });
+    assert.equal(importedSource.status, 0, importedSource.stderr);
     for (const extra of [
       { MYSQL_DATABASE: 'grxplore_assets' },
       { MYSQL_USER: 'grxplore_assets' },

@@ -15,14 +15,17 @@ interface ObjectResponse {
   stream?: Readable;
 }
 
-export interface OssStorage {
+export interface OssReader {
   bucket: string;
   list(
     prefix: string,
     cursor?: string,
   ): Promise<{ objects: OssObject[]; nextCursor: string | null }>;
-  put(key: string, filename: string, mime: string): Promise<void>;
   read(key: string, options: { head: boolean; range?: string }): Promise<ObjectResponse>;
+}
+
+export interface OssStorage extends OssReader {
+  put(key: string, filename: string, mime: string): Promise<void>;
   remove(key: string): Promise<void>;
 }
 
@@ -76,16 +79,67 @@ export function configuredOss(): OssStorage | undefined {
       throw new Error('OSS_BUCKET, OSS_ACCESS_KEY_ID and OSS_ACCESS_KEY_SECRET are required');
     return;
   }
+  return writableStorage(
+    new OSS({
+      bucket,
+      region: process.env.OSS_REGION || 'oss-cn-guangzhou',
+      endpoint: process.env.OSS_ENDPOINT || undefined,
+      cname: process.env.OSS_CNAME === 'true',
+      accessKeyId,
+      accessKeySecret,
+      secure: true,
+      authorizationV4: true,
+    }),
+    bucket,
+  );
+}
+
+// The import client exposes no upload or delete methods, even when credentials allow them.
+export function configuredOssImport(fallback?: OssReader): OssReader | undefined {
+  const bucket = process.env.OSS_IMPORT_BUCKET;
+  if (!bucket) return fallback;
+  const ownCredentials = Boolean(
+    process.env.OSS_IMPORT_ACCESS_KEY_ID || process.env.OSS_IMPORT_ACCESS_KEY_SECRET,
+  );
+  const accessKeyId = ownCredentials
+    ? process.env.OSS_IMPORT_ACCESS_KEY_ID
+    : process.env.OSS_ACCESS_KEY_ID;
+  const accessKeySecret = ownCredentials
+    ? process.env.OSS_IMPORT_ACCESS_KEY_SECRET
+    : process.env.OSS_ACCESS_KEY_SECRET;
+  if (!accessKeyId || !accessKeySecret)
+    throw new Error('OSS import requires a complete AccessKey ID and secret pair');
   const client = new OSS({
     bucket,
-    region: process.env.OSS_REGION || 'oss-cn-guangzhou',
-    endpoint: process.env.OSS_ENDPOINT || undefined,
-    cname: process.env.OSS_CNAME === 'true',
+    region: process.env.OSS_IMPORT_REGION || process.env.OSS_REGION || 'oss-cn-guangzhou',
+    // A custom endpoint can be bound to the upload bucket, so do not reuse it for imports.
+    endpoint: process.env.OSS_IMPORT_ENDPOINT || undefined,
+    cname: process.env.OSS_IMPORT_CNAME === 'true',
     accessKeyId,
     accessKeySecret,
     secure: true,
     authorizationV4: true,
   });
+  return readOnlyImportSource(objectReader(client, bucket));
+}
+
+export function readOnlyImportSource(storage: OssReader): OssReader {
+  return {
+    bucket: storage.bucket,
+    async list(prefix, cursor) {
+      if (prefix !== 'Images/' && prefix !== 'Videos/')
+        throw new MediaStorageError(400, '仅允许导入 Images/ 和 Videos/');
+      return storage.list(prefix, cursor);
+    },
+    async read(key, options) {
+      if (!key.startsWith('Images/') && !key.startsWith('Videos/'))
+        throw new MediaStorageError(404, '素材不在允许读取的 OSS 目录中');
+      return storage.read(key, options);
+    },
+  };
+}
+
+function objectReader(client: OSS, bucket: string): OssReader {
   return {
     bucket,
     async list(prefix, cursor) {
@@ -112,9 +166,6 @@ export function configuredOss(): OssStorage | undefined {
         nextCursor,
       };
     },
-    async put(key, filename, mime) {
-      await ossRequest('upload', () => client.put(key, filename, { mime, timeout: 5 * 60_000 }));
-    },
     async read(key, { head, range }) {
       const headers = range ? { Range: range, 'x-oss-range-behavior': 'standard' } : undefined;
       const result = await ossRequest<OSS.HeadObjectResult | OSS.GetStreamResult>('read', () =>
@@ -126,13 +177,22 @@ export function configuredOss(): OssStorage | undefined {
         stream: 'stream' in result ? result.stream : undefined,
       };
     },
+  };
+}
+
+function writableStorage(client: OSS, bucket: string): OssStorage {
+  return {
+    ...objectReader(client, bucket),
+    async put(key, filename, mime) {
+      await ossRequest('upload', () => client.put(key, filename, { mime, timeout: 5 * 60_000 }));
+    },
     async remove(key) {
       await ossRequest('delete', () => client.delete(key));
     },
   };
 }
 
-export function requireOss(storage: OssStorage | undefined, bucket?: string): OssStorage {
+export function requireOss<T extends OssReader>(storage: T | undefined, bucket?: string): T {
   if (!storage || (bucket && storage.bucket !== bucket)) {
     throw new MediaStorageError(503, '素材服务尚未配置对应的 OSS 存储，请检查服务器配置');
   }
@@ -140,7 +200,7 @@ export function requireOss(storage: OssStorage | undefined, bucket?: string): Os
 }
 
 export async function sendOssFile(
-  storage: OssStorage,
+  storage: OssReader,
   req: Request,
   res: Response,
   key: string,

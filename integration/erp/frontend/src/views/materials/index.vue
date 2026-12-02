@@ -298,7 +298,8 @@
       :show-close="!importBusy"
     >
       <p>
-        扫描 <code>Images/</code> 和
+        导入来源：<code>{{ importBucket || '读取中…' }}</code
+        >。扫描 <code>Images/</code> 和
         <code>Videos/</code>。新记录会存为草稿，补齐内容类型、系列和型号后即可发布。
       </p>
       <el-alert
@@ -677,6 +678,7 @@ const importVisible = ref(false),
 const importStage = ref<'idle' | 'preview' | 'done'>('idle');
 const importCounts = reactive({ scanned: 0, skipped: 0, alreadyImported: 0, pending: 0, added: 0 });
 const importSample = ref<string[]>([]);
+const importBucket = ref('');
 let loadId = 0,
   optionsLoadId = 0;
 const unique = (values: string[]) => [...new Set(values.filter(Boolean))];
@@ -778,6 +780,7 @@ async function scanOss(write: boolean) {
   importError.value = '';
   importStage.value = 'idle';
   importSample.value = [];
+  importBucket.value = '';
   Object.assign(importCounts, { scanned: 0, skipped: 0, alreadyImported: 0, pending: 0, added: 0 });
   try {
     const endpoint = `${mediaEndpoint}/oss-import`;
@@ -788,6 +791,7 @@ async function scanOss(write: boolean) {
         const { data } = write
           ? await mediaRequest.post<OssImportPage>(endpoint, params)
           : await mediaRequest.get<OssImportPage>(endpoint, { params });
+        importBucket.value = data.bucket || '服务端配置的素材桶';
         for (const field of Object.keys(importCounts) as (keyof typeof importCounts)[])
           importCounts[field] += data[field];
         importSample.value.push(

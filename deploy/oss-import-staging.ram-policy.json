@@ -1,0 +1,26 @@
+{
+  "Version": "1",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["oss:ListObjects"],
+      "Resource": ["acs:oss:*:*:grx-media-lib", "acs:oss:*:*:h5kanban-media-test"],
+      "Condition": { "StringLike": { "oss:Prefix": ["Images/*", "Videos/*"] } }
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["oss:GetObject"],
+      "Resource": [
+        "acs:oss:*:*:grx-media-lib/Images/*",
+        "acs:oss:*:*:grx-media-lib/Videos/*",
+        "acs:oss:*:*:h5kanban-media-test/Images/*",
+        "acs:oss:*:*:h5kanban-media-test/Videos/*"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["oss:PutObject", "oss:GetObject", "oss:DeleteObject"],
+      "Resource": ["acs:oss:*:*:h5kanban-media-test/ERP/*"]
+    }
+  ]
+}

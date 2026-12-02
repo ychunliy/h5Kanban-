@@ -45,6 +45,7 @@ export interface MediaAsset {
   importedFromOss: boolean;
 }
 export interface OssImportPage {
+  bucket?: string;
   scanned: number;
   skipped: number;
   alreadyImported: number;

@@ -2,6 +2,8 @@
 
 目标桶是截图中的 `grx-media-lib`，地域为华南3（广州）。只导入 `Images/`、`Videos/`，包含子目录；不会扫描 `EICMA-images/` 和 `EICMA-videos/`。
 
+以下配置用于正式环境。当前测试站读取同一批原素材时，使用 [测试站读取原桶配置](oss-import-staging.md)：`OSS_IMPORT_BUCKET=grx-media-lib`，新上传仍用 `OSS_BUCKET=h5kanban-media-test`，素材登记写入 `grxplore_assets_test`。
+
 ## 1. 宝塔素材服务配置
 
 Node.js 使用 24 LTS。多选筛选、分类统计和下拉值查询已改用 MySQL 5.7 提供的 JSON 函数，可沿用截图中的 5.7.40，无需升级现有 ERP 的数据库服务。上传包不含本地环境配置、数据库、上传文件或 Windows 依赖；解压到服务器后运行 `npm install --omit=dev` 和 `npm run setup:production`，再配置服务器 `.env.production`。包内已附带 Vite 前端和后端构建结果，启动命令为 `npm run start:production`。

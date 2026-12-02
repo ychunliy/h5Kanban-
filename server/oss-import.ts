@@ -4,7 +4,7 @@ import type { Express } from 'express';
 import { z } from 'zod';
 import { requireAdmin, requestOperator } from './auth.js';
 import { execute, query } from './database.js';
-import { requireOss, type OssStorage } from './oss-storage.js';
+import { requireOss, type OssReader } from './oss-storage.js';
 
 const importQuery = z.object({
   prefix: z.enum(['Images/', 'Videos/']),
@@ -21,7 +21,7 @@ const formats = new Map([
   ['.webm', 'video/webm'],
 ]);
 
-export function mountOssImport(app: Express, storage: OssStorage | undefined) {
+export function mountOssImport(app: Express, storage: OssReader | undefined) {
   async function scan(input: unknown, write: boolean, operatorName = '') {
     const { prefix, cursor } = importQuery.parse(input);
     const oss = requireOss(storage);
@@ -90,6 +90,7 @@ export function mountOssImport(app: Express, storage: OssStorage | undefined) {
       }
     }
     return {
+      bucket: oss.bucket,
       scanned: page.objects.length,
       skipped: page.objects.length - candidates.length,
       alreadyImported,

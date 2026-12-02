@@ -78,13 +78,13 @@ node scripts/apply-erp.mjs /path/to/huiyi-console-tpl
 
 ## 宝塔生产部署
 
-1. 在阿里云解析 `assets.grxplore.com` 到部署服务器公网 IP；确认大陆服务器备案及接入要求。
+1. 解析 `h5kanban.geeksdom.com.cn` 到部署服务器公网 IP；确认大陆服务器备案及接入要求。
 2. 上传本项目源码至独立目录，安装 Node.js 24 LTS，运行 `npm install`、`npm run setup:production`。上传包已附带构建文件时可运行 `npm install --omit=dev`。
 3. 宝塔 MySQL 创建独立数据库与账号（utf8mb4），修改 `.env.production`：
 
 ```dotenv
 NODE_ENV=production
-PUBLIC_ORIGIN=https://assets.grxplore.com
+PUBLIC_ORIGIN=https://h5kanban.geeksdom.com.cn
 ERP_ORIGIN=https://www.geeksdom.com.cn
 DB_CLIENT=mysql
 MYSQL_HOST=127.0.0.1
@@ -98,11 +98,13 @@ SEED_DEMO=false
 `ADMIN_PASSWORD` 至少12位、`SESSION_SECRET` 至少32位，setup 已生成；保留随机 `ERP_SERVICE_KEY`，在 ERP 后端配置对应的 `MEDIA_SERVICE_KEY`。先备份数据库与密码加密密钥。后端启动时会创建素材表和账号表，给已有 `assets` 表补齐多选分类字段、OSS 字段与去重索引，给 `h5_accounts` 幂等增加 `passwordEncrypted` 列。旧素材的单个类型、系列和型号继续可用，无需重填。用于首次启动或升级的数据库账号需具备 `CREATE`、`ALTER`、`INDEX` 权限。升级密码查看功能时需同时更新并重启素材服务和 ERP 后端桥接路由，再更新两个前端。
 
 4. 源码部署先运行 `npm run build`；使用已构建的上传包可跳过构建。使用宝塔 Node 项目管理运行 `npm run start:production`，或在项目目录执行 `pm2 start deploy/ecosystem.config.cjs`。运行目录必须为项目根目录，让 `.env.production`、`public/`、`uploads/` 和打包文件正确定位。
-5. 宝塔新增网站 `assets.grxplore.com`，配置 HTTPS 自动续期证书，使用 `deploy/nginx.conf.example` 转发到本机3001。**不要把 uploads 或 public/demo 单独配置成不校验登录的静态站点。**端口3001与MySQL只允许本机访问。
+5. 宝塔新增网站 `h5kanban.geeksdom.com.cn`，配置 HTTPS 自动续期证书，使用 `deploy/nginx.conf.example` 转发到本机3001。**不要把 uploads 或 public/demo 单独配置成不校验登录的静态站点。**端口3001与MySQL只允许本机访问。
 6. ERP 所在 Nginx 也需提高 `client_max_body_size 210m` 和上传请求超时到600秒；默认小限制会在请求到达接口前拒绝大视频。ERP 前端重新构建发布，重启 ERP 后端使新增路由和密钥生效。
 7. 登录 ERP，在「H5登录信息」创建访问账号，在「素材管理」上传并发布，用该账号登录素材站检查 PC 和手机。
 
 ## 接入广州 OSS 和导入历史素材
+
+测试站也可以读取原桶 `grx-media-lib` 的 Images / Videos：新上传目标保持 `OSS_BUCKET=h5kanban-media-test`，另配 `OSS_IMPORT_BUCKET=grx-media-lib`。导入只将素材信息写入测试数据库，预览和下载按记录中的来源桶读取。导入窗口显示当前来源桶；删除导入记录保留原文件。完整配置及最小权限策略见 [测试站读取原桶](deploy/oss-import-staging.md)。未配置 `OSS_IMPORT_BUCKET` 时，沿用同一个桶完成导入和上传。
 
 在素材服务的服务器 `.env.production` 加入以下配置，再重启素材服务。ERP 后端仍使用现有 `MEDIA_SERVICE_URL` 和 `MEDIA_SERVICE_KEY`。把新版 ERP 前端构建上线，并重启 ERP 后端，使「导入 OSS 素材」按钮和代理接口生效。
 

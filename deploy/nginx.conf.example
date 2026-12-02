@@ -1,4 +1,4 @@
-# Add within the assets.grxplore.com HTTPS server block in BaoTa.
+# Add within the h5kanban.geeksdom.com.cn HTTPS server block in BaoTa.
 # Point both the frontend and API at the Node service to enforce media login.
 client_max_body_size 210m;
 location / {

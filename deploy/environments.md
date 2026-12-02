@@ -13,7 +13,7 @@
 
 当前正式环境模板使用已创建的 `grxplore_assets` 数据库和 `grx-media-lib` OSS 桶。在服务器运行 `npm run setup:production` 后，编辑服务器 `.env.production`，填写以下内容：
 
-1. `PUBLIC_ORIGIN`：已设置为 `https://assets.grxplore.com`。在阿里云为 `grxplore.com` 添加主机记录 `assets`，A 记录指向部署服务器公网 IP，并在宝塔绑定此域名、配置 HTTPS 证书。
+1. `PUBLIC_ORIGIN`：已设置为 `https://h5kanban.geeksdom.com.cn`。在阿里云 `geeksdom.com.cn` 的解析设置中添加主机记录 `h5kanban`，A 记录指向部署服务器公网 IP，并在宝塔绑定此域名、配置 HTTPS 证书。保留现有 ERP 的 `www` 解析记录。
 2. `MYSQL_PASSWORD`：宝塔中 `grxplore_assets` 账号的密码。
 3. `OSS_ACCESS_KEY_ID`、`OSS_ACCESS_KEY_SECRET`：此桶专用的 RAM 凭据。
 
