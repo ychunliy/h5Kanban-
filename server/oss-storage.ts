@@ -15,6 +15,20 @@ interface ObjectResponse {
   stream?: Readable;
 }
 
+export type ImagePreviewSize = 'card' | 'detail';
+export interface MediaDeliveryOptions {
+  mime: string;
+  downloadName?: string;
+  preview?: ImagePreviewSize;
+  snapshot?: boolean;
+}
+
+export function imagePreviewProcess(size: ImagePreviewSize) {
+  return size === 'card'
+    ? 'image/resize,m_lfit,w_480,h_480,limit_1/quality,q_75/format,webp'
+    : 'image/resize,m_lfit,w_1440,h_1440,limit_1/quality,q_85/format,webp';
+}
+
 export interface OssReader {
   bucket: string;
   list(
@@ -22,6 +36,10 @@ export interface OssReader {
     cursor?: string,
   ): Promise<{ objects: OssObject[]; nextCursor: string | null }>;
   read(key: string, options: { head: boolean; range?: string }): Promise<ObjectResponse>;
+  snapshot?(key: string): Promise<ObjectResponse>;
+  preview?(key: string, size: ImagePreviewSize): Promise<ObjectResponse>;
+  deliveryOrigin?: string;
+  signedUrl?(key: string, options: MediaDeliveryOptions): Promise<string>;
 }
 
 export interface OssStorage extends OssReader {
@@ -80,7 +98,7 @@ export function configuredOss(): OssStorage | undefined {
     return;
   }
   return writableStorage(
-    new OSS({
+    {
       bucket,
       region: process.env.OSS_REGION || 'oss-cn-guangzhou',
       endpoint: process.env.OSS_ENDPOINT || undefined,
@@ -89,8 +107,9 @@ export function configuredOss(): OssStorage | undefined {
       accessKeySecret,
       secure: true,
       authorizationV4: true,
-    }),
+    },
     bucket,
+    process.env.OSS_PUBLIC_ENDPOINT,
   );
 }
 
@@ -109,7 +128,7 @@ export function configuredOssImport(fallback?: OssReader): OssReader | undefined
     : process.env.OSS_ACCESS_KEY_SECRET;
   if (!accessKeyId || !accessKeySecret)
     throw new Error('OSS import requires a complete AccessKey ID and secret pair');
-  const client = new OSS({
+  const options: OSS.Options = {
     bucket,
     region: process.env.OSS_IMPORT_REGION || process.env.OSS_REGION || 'oss-cn-guangzhou',
     // A custom endpoint can be bound to the upload bucket, so do not reuse it for imports.
@@ -119,29 +138,115 @@ export function configuredOssImport(fallback?: OssReader): OssReader | undefined
     accessKeySecret,
     secure: true,
     authorizationV4: true,
-  });
-  return readOnlyImportSource(objectReader(client, bucket));
+  };
+  return readOnlyImportSource(
+    configuredReader(options, bucket, process.env.OSS_IMPORT_PUBLIC_ENDPOINT),
+  );
 }
 
 export function readOnlyImportSource(storage: OssReader): OssReader {
+  const checkKey = (key: string) => {
+    if (!key.startsWith('Images/') && !key.startsWith('Videos/'))
+      throw new MediaStorageError(404, '素材不在允许读取的 OSS 目录中');
+  };
   return {
     bucket: storage.bucket,
+    deliveryOrigin: storage.deliveryOrigin,
     async list(prefix, cursor) {
       if (prefix !== 'Images/' && prefix !== 'Videos/')
         throw new MediaStorageError(400, '仅允许导入 Images/ 和 Videos/');
       return storage.list(prefix, cursor);
     },
     async read(key, options) {
-      if (!key.startsWith('Images/') && !key.startsWith('Videos/'))
-        throw new MediaStorageError(404, '素材不在允许读取的 OSS 目录中');
+      checkKey(key);
       return storage.read(key, options);
     },
+    ...(storage.snapshot && {
+      async snapshot(key: string) {
+        checkKey(key);
+        return storage.snapshot!(key);
+      },
+    }),
+    ...(storage.preview && {
+      async preview(key: string, size: ImagePreviewSize) {
+        checkKey(key);
+        return storage.preview!(key, size);
+      },
+    }),
+    ...(storage.signedUrl && {
+      async signedUrl(key: string, options: MediaDeliveryOptions) {
+        checkKey(key);
+        return storage.signedUrl!(key, options);
+      },
+    }),
   };
 }
 
-function objectReader(client: OSS, bucket: string): OssReader {
+export function configuredReader(
+  options: OSS.Options,
+  bucket: string,
+  publicEndpoint?: string,
+): OssReader {
+  // Browser URLs must use a public HTTPS endpoint, even if server reads use an internal endpoint.
+  const endpoint =
+    publicEndpoint ||
+    options.endpoint?.replace('-internal.', '.') ||
+    `https://${options.region || 'oss-cn-guangzhou'}.aliyuncs.com`;
+  const parsed = new URL(endpoint.includes('://') ? endpoint : `https://${endpoint}`);
+  if (
+    parsed.protocol !== 'https:' ||
+    parsed.username ||
+    parsed.password ||
+    parsed.search ||
+    parsed.hash ||
+    (parsed.pathname !== '/' && parsed.pathname !== '') ||
+    parsed.hostname.includes('-internal.')
+  )
+    throw new Error('OSS public endpoint must be a public HTTPS origin');
+  const signer = new OSS({ ...options, endpoint: parsed.origin, secure: true });
+  const origin = new URL(signer.signatureUrl('origin-check')).origin;
+  return objectReader(new OSS(options), bucket, { client: signer, origin });
+}
+
+export function objectReader(
+  client: OSS,
+  bucket: string,
+  delivery?: { client: OSS; origin: string },
+): OssReader {
   return {
     bucket,
+    ...(delivery && {
+      deliveryOrigin: delivery.origin,
+      async signedUrl(key: string, options: MediaDeliveryOptions) {
+        const queries: Record<string, string> = {
+          // OSS rejects response-content-type on GET requests (0017-00000902).
+          // Use the object's upload metadata or the processing result's content type.
+          'response-cache-control': 'private, no-store',
+          'x-oss-range-behavior': 'standard',
+        };
+        if (options.downloadName) {
+          const name = options.downloadName.replace(/[\r\n]/g, '').slice(0, 240);
+          const fallback = name.replace(/[^a-zA-Z0-9._ -]/g, '_') || 'download';
+          const encoded = encodeURIComponent(name).replace(
+            /[!'()*]/g,
+            (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`,
+          );
+          queries['response-content-disposition'] =
+            `attachment; filename="${fallback}"; filename*=UTF-8''${encoded}`;
+        } else queries['response-content-disposition'] = 'inline';
+        if (options.preview) queries['x-oss-process'] = imagePreviewProcess(options.preview);
+        else if (options.snapshot)
+          queries['x-oss-process'] = 'video/snapshot,t_0,f_jpg,w_480,m_fast';
+        return ossRequest('sign', () =>
+          delivery.client.signatureUrlV4(
+            'GET',
+            options.preview || options.snapshot ? 300 : 3600,
+            { queries },
+            key,
+          ),
+        );
+      },
+    }),
     async list(prefix, cursor) {
       const page = await ossRequest('list', () =>
         client.listV2({
@@ -177,12 +282,42 @@ function objectReader(client: OSS, bucket: string): OssReader {
         stream: 'stream' in result ? result.stream : undefined,
       };
     },
+    async preview(key, size) {
+      // Fixed presets prevent requests from initiating arbitrary OSS processing jobs.
+      const process = imagePreviewProcess(size);
+      const result = await ossRequest('preview', () =>
+        client.getStream(key, { process, timeout: 20_000 }),
+      );
+      return {
+        status: result.res.status,
+        headers: result.res.headers as ObjectResponse['headers'],
+        stream: result.stream,
+      };
+    },
+    async snapshot(key) {
+      const result = await ossRequest('snapshot', () =>
+        client.getStream(key, {
+          process: 'video/snapshot,t_0,f_jpg,w_480,m_fast',
+          timeout: 20_000,
+        }),
+      );
+      return {
+        status: result.res.status,
+        headers: result.res.headers as ObjectResponse['headers'],
+        stream: result.stream,
+      };
+    },
   };
 }
 
-function writableStorage(client: OSS, bucket: string): OssStorage {
+function writableStorage(
+  options: OSS.Options,
+  bucket: string,
+  publicEndpoint?: string,
+): OssStorage {
+  const client = new OSS(options);
   return {
-    ...objectReader(client, bucket),
+    ...configuredReader(options, bucket, publicEndpoint),
     async put(key, filename, mime) {
       await ossRequest('upload', () => client.put(key, filename, { mime, timeout: 5 * 60_000 }));
     },
@@ -228,5 +363,11 @@ export async function sendOssFile(
     res.end();
     return;
   }
-  await pipeline(file.stream!, res);
+  const disconnect = () => file.stream?.destroy();
+  res.once('close', disconnect);
+  try {
+    await pipeline(file.stream!, res);
+  } finally {
+    res.off('close', disconnect);
+  }
 }

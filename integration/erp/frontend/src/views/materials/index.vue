@@ -8,6 +8,11 @@
       <div>
         <el-button @click="scanOss(false)">导入 OSS 素材</el-button
         ><el-button
+          :loading="publishingAll"
+          :disabled="!!busyId || loading"
+          @click="publishAll"
+          >全部发布</el-button
+        ><el-button
           type="primary"
           @click="open()"
           >上传素材</el-button
@@ -63,7 +68,7 @@
         ><el-option
           label="已发布"
           value="published" /><el-option
-          label="草稿 / 已下架"
+          label="已下架"
           value="draft"
       /></el-select>
       <el-button
@@ -242,11 +247,7 @@
         width="175"
         ><template #default="{ row }"
           ><el-tag :type="row.status === 'published' ? 'success' : 'info'">{{
-            row.status === 'published'
-              ? '已发布'
-              : row.importedFromOss && missingCategories(row)
-                ? '草稿 · 待补资料'
-                : '草稿'
+            row.status === 'published' ? '已发布' : '已下架'
           }}</el-tag></template
         ></el-table-column
       >
@@ -268,11 +269,13 @@
           ><el-button
             link
             type="primary"
+            :disabled="!!busyId || publishingAll"
             @click="toggle(row)"
             >{{ row.status === 'published' ? '下架' : '发布' }}</el-button
           ><el-button
             link
             type="danger"
+            :disabled="!!busyId || publishingAll"
             @click="remove(row)"
             >删除</el-button
           ></template
@@ -300,7 +303,7 @@
       <p>
         导入来源：<code>{{ importBucket || '读取中…' }}</code
         >。扫描 <code>Images/</code> 和
-        <code>Videos/</code>。新记录会存为草稿，补齐内容类型、系列和型号后即可发布。
+        <code>Videos/</code>。新记录初始为已下架，可在列表直接发布或全部发布，分类可稍后补充。
       </p>
       <el-alert
         v-if="importError"
@@ -317,7 +320,9 @@
           已跳过 {{ importCounts.skipped }} 项
         </p>
         <p v-if="importStage === 'preview'">可导入 {{ importCounts.pending }} 项</p>
-        <p v-if="importStage === 'done'">本次已导入 {{ importCounts.added }} 条草稿</p>
+        <p v-if="importStage === 'done'">
+          本次已导入 {{ importCounts.added }} 条素材，状态为已下架
+        </p>
         <ul v-if="importSample.length">
           <li
             v-for="key in importSample"
@@ -343,7 +348,7 @@
           v-if="importStage === 'preview' && importCounts.pending"
           type="primary"
           @click="scanOss(true)"
-          >导入为草稿</el-button
+          >导入素材</el-button
         >
       </template>
     </el-dialog>
@@ -372,13 +377,17 @@
           /><small>默认单文件最大 200MB；推荐 MP4 视频，可兼容手机浏览器。</small></el-form-item
         >
         <el-form-item
-          label="Product / 素材名称"
-          required
+          label="Product / 素材名称（自动生成）"
           class="full"
           ><el-input
-            v-model="form.name"
-            maxlength="200"
-          /><small>默认使用上传文件名，可自定义；不是 ERP 产品名称。</small></el-form-item
+            :model-value="generatedName"
+            type="textarea"
+            :autosize="{ minRows: 2, maxRows: 5 }"
+            readonly
+            placeholder="选择下方字段后自动生成"
+          /><small
+            >按下方字段顺序生成；空值跳过，多选用 + 连接。未填写字段时保留原名称。</small
+          ></el-form-item
         >
         <el-form-item label="Source Type / 来源类型"
           ><el-select
@@ -396,9 +405,7 @@
               :label="value"
               :value="value" /></el-select
         ></el-form-item>
-        <el-form-item
-          label="Type / 内容类型"
-          required
+        <el-form-item label="Type / 内容类型"
           ><el-select
             v-model="form.typeTags"
             multiple
@@ -413,9 +420,7 @@
               :label="value"
               :value="value" /></el-select
         ></el-form-item>
-        <el-form-item
-          label="Series / 系列"
-          required
+        <el-form-item label="Series / 系列"
           ><el-select
             v-model="form.seriesTags"
             multiple
@@ -436,9 +441,7 @@
               :value="value"
               disabled /></el-select
         ></el-form-item>
-        <el-form-item
-          label="Model / 型号"
-          required
+        <el-form-item label="Model / 型号"
           ><el-select
             v-model="form.modelTags"
             multiple
@@ -543,9 +546,9 @@
         <el-form-item label="Status / 发布状态"
           ><el-select v-model="form.status"
             ><el-option
-              label="草稿 · 仅后台可见"
+              label="已下架"
               value="draft" /><el-option
-              label="发布 · 素材库可见"
+              label="已发布"
               value="published" /></el-select
         ></el-form-item>
         <el-progress
@@ -563,7 +566,7 @@
           type="primary"
           :loading="saving"
           @click="save"
-          >{{ form.status === 'published' ? '保存并发布' : '保存草稿' }}</el-button
+          >{{ form.status === 'published' ? '保存并发布' : '保存' }}</el-button
         ></template
       >
     </el-dialog>
@@ -590,6 +593,7 @@
 import { computed, onMounted, onUnmounted, ref, reactive } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import request from '@/utils/request';
+import { assetDisplayName, originalAssetStem } from '@/utils/asset-names';
 import {
   mediaRequest,
   mediaEndpoint,
@@ -623,6 +627,8 @@ const editing = ref<MediaAsset | null>(null),
   previewUrl = ref(''),
   previewKind = ref('image'),
   previewVisible = ref(false);
+const busyId = ref(''),
+  publishingAll = ref(false);
 const productOptions = ref<Product[]>([]),
   optionsLoading = ref(false),
   optionsError = ref(''),
@@ -672,6 +678,12 @@ const newMaterial = () => ({
   status: 'published',
 });
 const form = reactive(newMaterial());
+const generatedName = computed(() =>
+  assetDisplayName(
+    form,
+    editing.value?.name || (file.value ? originalAssetStem(file.value.name) : ''),
+  ),
+);
 const importVisible = ref(false),
   importBusy = ref(false),
   importError = ref('');
@@ -691,8 +703,6 @@ const legacySeries = computed(() =>
 const models = computed(() =>
   unique([...metadata.value.model, ...productOptions.value.map((p) => p.model), ...form.modelTags]),
 );
-const missingCategories = (asset: Pick<MediaAsset, 'typeTags' | 'seriesTags' | 'modelTags'>) =>
-  !asset.typeTags.length || !asset.seriesTags.length || !asset.modelTags.length;
 function optionsFor(item: (typeof optionalFields)[number]) {
   return unique([...form[item.key], ...metadata.value[item.field]]);
 }
@@ -803,10 +813,10 @@ async function scanOss(write: boolean) {
       } while (cursor);
     }
     importStage.value = write ? 'done' : 'preview';
-    if (write) ElMessage.success(`已导入 ${importCounts.added} 条草稿`);
+    if (write) ElMessage.success(`已导入 ${importCounts.added} 条素材，状态为已下架`);
   } catch (e) {
     importError.value = write
-      ? `${mediaError(e)}。已写入的草稿会保留，可以重新预览并继续导入。`
+      ? `${mediaError(e)}。已导入的素材会保留，可以重新预览并继续导入。`
       : mediaError(e);
   } finally {
     importBusy.value = false;
@@ -823,25 +833,21 @@ function selectFile(event: Event) {
   file.value = (event.target as HTMLInputElement).files?.[0] || null;
   if (file.value) {
     form.kind = file.value.type.startsWith('video/') ? 'video' : 'image';
-    if (!form.name) form.name = file.value.name;
   }
 }
 async function save() {
-  if (!form.name.trim() || missingCategories(form)) {
-    ElMessage.warning('请填写素材名称，并至少选择一个内容类型、系列和型号');
-    return;
-  }
   if (!editing.value && !file.value) {
     ElMessage.warning('请选择素材文件');
     return;
   }
   saving.value = true;
+  const values = { ...form, name: generatedName.value };
   try {
     if (editing.value)
-      await mediaRequest.patch(`${mediaEndpoint}/assets/${editing.value.id}`, form);
+      await mediaRequest.patch(`${mediaEndpoint}/assets/${editing.value.id}`, values);
     else {
       const body = new FormData();
-      for (const [key, value] of Object.entries(form))
+      for (const [key, value] of Object.entries(values))
         body.append(key, Array.isArray(value) ? JSON.stringify(value) : value);
       body.append('file', file.value!);
       await mediaRequest.post(`${mediaEndpoint}/assets`, body, {
@@ -852,7 +858,9 @@ async function save() {
     }
     visible.value = false;
     ElMessage.success(
-      form.status === 'published' ? '素材已发布，H5 / PC 素材库刷新后即可看到' : '已保存草稿',
+      form.status === 'published'
+        ? '素材已发布，H5 / PC 素材库刷新后即可看到'
+        : '已保存，素材处于已下架状态',
     );
     await load();
   } catch (e) {
@@ -862,23 +870,45 @@ async function save() {
   }
 }
 async function toggle(row: MediaAsset) {
-  if (row.status === 'draft' && missingCategories(row)) {
-    open(row);
-    form.status = 'published';
-    ElMessage.info('填写内容类型、系列和型号后即可发布');
-    return;
-  }
+  if (busyId.value || publishingAll.value) return;
+  busyId.value = row.id;
+  const next = row.status === 'published' ? 'draft' : 'published';
   try {
-    await mediaRequest.patch(`${mediaEndpoint}/assets/${row.id}`, {
-      status: row.status === 'published' ? 'draft' : 'published',
-    });
-    ElMessage.success('发布状态已更新');
+    await mediaRequest.patch(`${mediaEndpoint}/assets/${row.id}`, { status: next });
+    ElMessage.success(next === 'published' ? '素材已发布' : '素材已下架');
     await load();
   } catch (e) {
     ElMessage.error(mediaError(e));
+  } finally {
+    busyId.value = '';
+  }
+}
+async function publishAll() {
+  if (publishingAll.value || busyId.value) return;
+  publishingAll.value = true;
+  try {
+    const { data } = await mediaRequest.post<{ published: number }>(
+      `${mediaEndpoint}/assets/publish-all`,
+      {},
+    );
+    page.value = 1;
+    keyword.value = '';
+    kind.value = '';
+    status.value = 'published';
+    ElMessage.success(
+      data.published
+        ? `已发布 ${data.published} 条素材，H5 / PC 素材库刷新后即可看到`
+        : '全部素材均已发布',
+    );
+    await load();
+  } catch (e) {
+    ElMessage.error(mediaError(e));
+  } finally {
+    publishingAll.value = false;
   }
 }
 async function remove(row: MediaAsset) {
+  if (busyId.value || publishingAll.value) return;
   const message = row.importedFromOss
     ? `确定删除「${row.name}」的素材登记？OSS 原文件会保留。`
     : `确定永久删除「${row.name}」及其文件？`;
@@ -887,12 +917,16 @@ async function remove(row: MediaAsset) {
   } catch {
     return;
   }
+  if (busyId.value || publishingAll.value) return;
+  busyId.value = row.id;
   try {
     await mediaRequest.delete(`${mediaEndpoint}/assets/${row.id}`);
     ElMessage.success('素材已删除');
     await load();
   } catch (e) {
     ElMessage.error(mediaError(e));
+  } finally {
+    busyId.value = '';
   }
 }
 function revokePreview() {

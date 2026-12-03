@@ -1,0 +1,85 @@
+import { createI18n } from 'vue-i18n';
+import { watch } from 'vue';
+import { en, zhCN } from './messages';
+export type Locale = 'en' | 'zh-CN';
+function initialLocale(): Locale {
+  // Follow the browser's first preferred language, including Chinese region variants.
+  // Older manual choices must not override the device language.
+  const preferred = navigator.languages?.find((language) => language.trim()) || navigator.language;
+  return /^zh(?:[-_]|$)/i.test(preferred?.trim() || '') ? 'zh-CN' : 'en';
+}
+export const i18n = createI18n({
+  legacy: false,
+  locale: initialLocale(),
+  fallbackLocale: 'en',
+  messages: { en, 'zh-CN': zhCN },
+});
+function syncBrowserLocale() {
+  i18n.global.locale.value = initialLocale();
+}
+window.addEventListener('languagechange', syncBrowserLocale);
+window.addEventListener('pageshow', syncBrowserLocale);
+const stopWatching = watch(
+  i18n.global.locale,
+  (value) => {
+    document.documentElement.lang = value;
+    document.title = `GRXPLORE · ${i18n.global.t('library.title')}`;
+  },
+  { immediate: true },
+);
+if (import.meta.hot)
+  import.meta.hot.dispose(() => {
+    stopWatching();
+    window.removeEventListener('languagechange', syncBrowserLocale);
+    window.removeEventListener('pageshow', syncBrowserLocale);
+  });
+
+const serverErrors: Record<string, keyof typeof en.errors> = {
+  接口不存在: 'featureUnavailable',
+  '每批请选择 1 到 50 个素材': 'batchCount',
+  请先登录素材库: 'login',
+  账号或密码不正确: 'invalidLogin',
+  '账号已停用，请联系管理员': 'disabled',
+  '此登录账号已存在，请更换账号或直接登录': 'duplicate',
+  '账号至少需要 3 位': 'usernameMin',
+  '账号最多 80 位': 'usernameMax',
+  '账号只能包含字母、数字、_、.、@ 和 -': 'usernameFormat',
+  '密码至少需要 6 位': 'passwordMin',
+  '密码最多 128 位': 'passwordMax',
+  '登录尝试过多，请稍后重试': 'loginRate',
+  '注册尝试过多，请稍后重试': 'registerRate',
+  '服务暂时不可用，请稍后重试': 'unavailable',
+  服务器响应异常: 'response',
+  素材不存在或已下架: 'assetMissing',
+  '演示素材不包含原始文件，请先上传真实素材': 'demo',
+  原文件不存在: 'fileMissing',
+  'OSS 文件不存在': 'fileMissing',
+  '素材服务尚未配置对应的 OSS 存储，请检查服务器配置': 'storage',
+  'OSS 拒绝访问，请检查服务端凭据和 RAM 权限': 'ossDenied',
+  'OSS 请求失败，请检查存储配置和网络': 'ossFailed',
+  'OSS 文件处于归档状态，请恢复后重试': 'archived',
+  '素材不在允许读取的 OSS 目录中': 'scope',
+  '部分素材不存在或已下架，请重新选择': 'batchMissing',
+  '演示素材不能批量下载，请取消选择演示素材': 'batchDemo',
+  '每批最多下载 2 GB，请分批选择': 'batchSize',
+  '批量下载请求过多，请稍后重试': 'batchBusy',
+  '批量下载已过期，请重新准备': 'batchExpired',
+  '已有批量下载正在传输，请等待完成': 'batchActive',
+  请重新准备批量下载: 'batchAgain',
+  '部分原文件不存在，请重新选择': 'filesMissing',
+  '部分原文件暂时无法访问，请稍后重试': 'filesUnavailable',
+  '原文件暂时无法访问，请稍后重试': 'filesUnavailable',
+  '批量下载中断，请重新准备后重试': 'interrupted',
+  '批量下载已中断，请重新准备后重试': 'interrupted',
+  '批量下载失败，请稍后重试': 'downloadFailed',
+  原文件读取失败: 'readFailed',
+};
+export function localizeError(error: unknown): string {
+  const message = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
+  const key = serverErrors[message];
+  if (key) return i18n.global.t(`errors.${key}`);
+  if (error instanceof TypeError || (error instanceof Error && error.name === 'AbortError'))
+    return i18n.global.t('errors.network');
+  if (i18n.global.locale.value === 'zh-CN' && message) return message;
+  return i18n.global.t('errors.generic');
+}

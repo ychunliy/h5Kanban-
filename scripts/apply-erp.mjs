@@ -11,6 +11,7 @@ const files = [
   'backend/config/load-env.js',
   'backend/routes/media-admin.routes.js',
   'frontend/src/api/media.ts',
+  'frontend/src/utils/asset-names.ts',
   'frontend/src/views/materials/index.vue',
   'frontend/src/views/h5Accounts/index.vue',
 ];

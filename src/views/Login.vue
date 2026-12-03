@@ -11,13 +11,13 @@
       class="auth-form"
       @submit.prevent="submit"
     >
-      <h1>{{ registering ? '注册账号' : '登录' }}</h1>
+      <h1>{{ t(registering ? 'auth.register' : 'auth.login') }}</h1>
       <label
-        >登录名
+        >{{ t('auth.username') }}
         <input
           v-model="username"
           autocomplete="username"
-          placeholder="请输入登录名"
+          :placeholder="t('auth.usernamePlaceholder')"
           required
           :minlength="registering ? 3 : undefined"
           maxlength="80"
@@ -26,13 +26,13 @@
         />
       </label>
       <label
-        >密码
+        >{{ t('auth.password') }}
         <div class="auth-password">
           <input
             v-model="password"
             :type="visible ? 'text' : 'password'"
             :autocomplete="registering ? 'new-password' : 'current-password'"
-            :placeholder="registering ? '至少6位' : '请输入密码'"
+            :placeholder="t(registering ? 'auth.passwordMinimum' : 'auth.passwordPlaceholder')"
             required
             :minlength="registering ? 6 : undefined"
             maxlength="128"
@@ -40,7 +40,7 @@
           />
           <button
             type="button"
-            :aria-label="visible ? '隐藏密码' : '显示密码'"
+            :aria-label="t(visible ? 'auth.hidePassword' : 'auth.showPassword')"
             :aria-pressed="visible"
             @click="visible = !visible"
           >
@@ -59,20 +59,30 @@
         class="auth-error"
         role="alert"
       >
-        {{ error }}
+        {{ localizeError(error) }}
       </p>
       <button
         class="auth-submit"
         :disabled="busy"
       >
-        {{ busy ? (registering ? '正在注册…' : '正在登录…') : registering ? '注册' : '登录' }}
+        {{
+          t(
+            busy
+              ? registering
+                ? 'auth.registering'
+                : 'auth.signingIn'
+              : registering
+                ? 'auth.register'
+                : 'auth.login',
+          )
+        }}
       </button>
       <p class="auth-switch">
-        {{ registering ? '已有账号？' : '没有账号？'
+        {{ t(registering ? 'auth.haveAccount' : 'auth.noAccount')
         }}<RouterLink
           v-if="!busy"
           :to="alternateRoute"
-          >{{ registering ? '去登录' : '注册账号' }}</RouterLink
+          >{{ t(registering ? 'auth.goLogin' : 'auth.register') }}</RouterLink
         >
       </p>
     </form>
@@ -84,6 +94,9 @@ import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { Eye, EyeOff } from 'lucide-vue-next';
 import { api } from '../api';
+import { useI18n } from 'vue-i18n';
+import { localizeError } from '../i18n';
+const { t } = useI18n();
 const route = useRoute(),
   router = useRouter();
 const registering = computed(() => route.path === '/register');
@@ -91,7 +104,7 @@ const username = ref(''),
   password = ref('');
 const visible = ref(false),
   busy = ref(false),
-  error = ref('');
+  error = ref<unknown>('');
 const alternateRoute = computed(() => ({
   path: registering.value ? '/login' : '/register',
   query: route.query.redirect ? { redirect: String(route.query.redirect) } : {},
@@ -120,7 +133,7 @@ async function submit() {
         : '/',
     );
   } catch (e) {
-    error.value = (e as Error).message;
+    error.value = e;
   } finally {
     busy.value = false;
   }
@@ -245,7 +258,7 @@ async function submit() {
     flex-direction: column;
     align-items: center;
     gap: 32px;
-    padding: 32px 26px 40px;
+    padding: 65px 26px 40px;
   }
   .auth-brand {
     position: static;

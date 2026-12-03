@@ -93,7 +93,7 @@
           ><small>LIVE ON LIBRARY</small>
         </article>
         <article>
-          <FileClock :size="21" /><span>草稿 / 已下架</span><strong>{{ stats.drafts }}</strong
+          <FileClock :size="21" /><span>已下架</span><strong>{{ stats.drafts }}</strong
           ><small>NOT PUBLISHED</small>
         </article>
         <article>
@@ -149,7 +149,13 @@
             >
               <option value="">全部状态</option>
               <option value="published">已发布</option>
-              <option value="draft">草稿 / 已下架</option></select
+              <option value="draft">已下架</option></select
+            ><button
+              class="button secondary"
+              :disabled="!!busyId || publishingAll || loading"
+              @click="publishAll"
+            >
+              {{ publishingAll ? '正在发布…' : '全部发布' }}</button
             ><button
               class="button primary"
               @click="openEditor()"
@@ -235,7 +241,7 @@
                   <span
                     class="status-tag"
                     :class="asset.status"
-                    ><span></span>{{ asset.status === 'published' ? '已发布' : '草稿' }}</span
+                    ><span></span>{{ asset.status === 'published' ? '已发布' : '已下架' }}</span
                   >
                 </td>
                 <td>{{ asset.operatorName || '—' }}</td>
@@ -246,7 +252,7 @@
                   <div class="table-actions">
                     <button
                       class="text-button"
-                      :disabled="!!busyId"
+                      :disabled="!!busyId || publishingAll"
                       @click="changeStatus(asset)"
                     >
                       {{ asset.status === 'published' ? '下架' : '发布' }}</button
@@ -258,7 +264,7 @@
                       <Pencil :size="16" /></button
                     ><button
                       class="icon-button danger"
-                      :disabled="!!busyId"
+                      :disabled="!!busyId || publishingAll"
                       :aria-label="`删除 ${asset.name}`"
                       @click="remove(asset)"
                     >
@@ -355,13 +361,14 @@
           </div>
           <div class="editor-fields">
             <label class="full-width"
-              >Product / 素材名称 <span>*</span
-              ><input
-                v-model="form.name"
-                required
-                maxlength="200"
-                placeholder="为素材起一个清晰的名称"
-            /></label>
+              >Product / 素材名称（自动生成） ><input
+                :value="generatedName"
+                readonly
+                placeholder="选择下方字段后自动生成"
+              /><small
+                >按字段顺序生成；空值跳过，多选用 + 连接。未填写字段时保留原名称。</small
+              ></label
+            >
             <div>
               <label for="asset-sourceType">Source Type / 来源类型</label
               ><CategoryTags
@@ -371,7 +378,7 @@
               />
             </div>
             <div>
-              <label for="asset-type">Type / 内容类型 <span>*</span></label
+              <label for="asset-type">Type / 内容类型</label
               ><CategoryTags
                 id="asset-type"
                 v-model="form.typeTags"
@@ -379,7 +386,7 @@
               />
             </div>
             <div>
-              <label for="asset-series">系列 <span>*</span></label
+              <label for="asset-series">系列</label
               ><CategoryTags
                 id="asset-series"
                 v-model="form.seriesTags"
@@ -388,7 +395,7 @@
               />
             </div>
             <div>
-              <label for="asset-model">Model / 型号 <span>*</span></label
+              <label for="asset-model">Model / 型号</label
               ><CategoryTags
                 id="asset-model"
                 v-model="form.modelTags"
@@ -451,8 +458,8 @@
             >
             <label
               >发布状态<select v-model="form.status">
-                <option value="draft">草稿 · 仅管理员可见</option>
-                <option value="published">发布 · 展示端可见</option>
+                <option value="draft">已下架</option>
+                <option value="published">已发布</option>
               </select></label
             >
           </div>
@@ -478,7 +485,7 @@
           </div>
         </div>
         <footer class="editor-footer">
-          <span>带 * 为必填项</span
+          <span>名称由已填写的字段自动生成</span
           ><button
             type="button"
             class="button secondary"
@@ -497,7 +504,7 @@
             /><Check
               v-else
               :size="16"
-            />{{ saving ? '正在保存…' : form.status === 'published' ? '保存并发布' : '保存草稿' }}
+            />{{ saving ? '正在保存…' : form.status === 'published' ? '保存并发布' : '保存' }}
           </button>
         </footer>
       </form>
@@ -536,6 +543,7 @@ import {
 } from 'lucide-vue-next';
 import type { Asset, AssetPage, MetadataOptions } from '../../shared/types';
 import { SERIES_OPTIONS } from '../../shared/types';
+import { assetDisplayName, originalAssetStem } from '../../shared/asset-names';
 import { api, fileSize, uploadAsset } from '../api';
 import AssetDetail from '../components/AssetDetail.vue';
 import CategoryTags from '../components/CategoryTags.vue';
@@ -588,9 +596,15 @@ const newMaterial = () => ({
   platform: '',
   vehicleBrandModel: '',
   licenseTerm: '',
-  status: 'draft',
+  status: 'published',
 });
 const form = reactive(newMaterial());
+const generatedName = computed(() =>
+  assetDisplayName(
+    form,
+    editing.value?.name || (uploadFile.value ? originalAssetStem(uploadFile.value.name) : ''),
+  ),
+);
 const options = ref<MetadataOptions>({
   type: [],
   series: [],
@@ -605,8 +619,6 @@ const options = ref<MetadataOptions>({
   vehicleBrand: [],
   commercialUseStatus: [],
 });
-const missingCategories = (asset: Pick<Asset, 'typeTags' | 'seriesTags' | 'modelTags'>) =>
-  !asset.typeTags.length || !asset.seriesTags.length || !asset.modelTags.length;
 const pageCount = computed(() => Math.max(1, Math.ceil(data.value.total / 12)));
 let timer: ReturnType<typeof setTimeout>,
   loadId = 0;
@@ -722,7 +734,6 @@ function selectFile(event: Event) {
   releasePreview();
   uploadFile.value = file;
   form.kind = file.type.startsWith('video/') ? 'video' : 'image';
-  if (!form.name) form.name = file.name.replace(/\.[^.]+$/, '');
   preview.value = URL.createObjectURL(file);
 }
 async function save() {
@@ -731,20 +742,17 @@ async function save() {
     formError.value = '请先选择素材文件';
     return;
   }
-  if (missingCategories(form)) {
-    formError.value = '请至少选择一个内容类型、系列和型号';
-    return;
-  }
   saving.value = true;
+  const values = { ...form, name: generatedName.value };
   try {
     if (editing.value)
       await api(`/api/admin/assets/${editing.value.id}`, {
         method: 'PATCH',
-        body: JSON.stringify(form),
+        body: JSON.stringify(values),
       });
     else {
       const body = new FormData();
-      for (const [key, value] of Object.entries(form))
+      for (const [key, value] of Object.entries(values))
         body.append(key, Array.isArray(value) ? JSON.stringify(value) : value);
       body.append('file', uploadFile.value!);
       await uploadAsset(body, (p) => (progress.value = p));
@@ -752,7 +760,7 @@ async function save() {
     success.value =
       form.status === 'published'
         ? '素材已发布，展示端刷新后即可看到。'
-        : '素材已保存为草稿，发布后才会出现在展示端。';
+        : '素材已保存，当前为已下架状态。';
     saving.value = false;
     closeEditor();
     await load();
@@ -763,13 +771,31 @@ async function save() {
   }
 }
 const busyId = ref('');
-async function changeStatus(asset: Asset) {
-  if (asset.status === 'draft' && missingCategories(asset)) {
-    openEditor(asset);
-    form.status = 'published';
-    return;
+const publishingAll = ref(false);
+async function publishAll() {
+  if (busyId.value || publishingAll.value) return;
+  publishingAll.value = true;
+  error.value = '';
+  try {
+    const result = await api<{ published: number }>('/api/admin/assets/publish-all', {
+      method: 'POST',
+      body: '{}',
+    });
+    page.value = 1;
+    search.value = '';
+    status.value = 'published';
+    success.value = result.published
+      ? `已发布 ${result.published} 条素材，展示端刷新后即可看到。`
+      : '全部素材均已发布。';
+    await load();
+  } catch (e) {
+    error.value = (e as Error).message;
+  } finally {
+    publishingAll.value = false;
   }
-  if (busyId.value) return;
+}
+async function changeStatus(asset: Asset) {
+  if (busyId.value || publishingAll.value) return;
   busyId.value = asset.id;
   error.value = '';
   try {
@@ -790,6 +816,7 @@ async function changeStatus(asset: Asset) {
   }
 }
 async function remove(asset: Asset) {
+  if (busyId.value || publishingAll.value) return;
   const message = asset.importedFromOss
     ? `确定删除「${asset.name}」的素材登记？OSS 原文件会保留。`
     : `确定删除「${asset.name}」及对应文件吗？此操作无法撤销。`;

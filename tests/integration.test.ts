@@ -420,7 +420,9 @@ test('complete account, publication, protected media and revocation flow', async
       headers: headers(),
       body: JSON.stringify(body),
     });
-  assert.equal((await patchAsset({ modelTags: [] })).status, 400);
+  const clearedModels = await patchAsset({ modelTags: [] });
+  assert.equal(clearedModels.status, 200);
+  assert.deepEqual((await clearedModels.json()).modelTags, []);
   assert.equal((await patchAsset({ sourceTypeTags: [5] })).status, 400);
   assert.equal((await patchAsset({ aspectRatioTags: 'not-json' })).status, 400);
   assert.equal((await patchAsset({ vehicleBrandModel: 'x'.repeat(101) })).status, 400);

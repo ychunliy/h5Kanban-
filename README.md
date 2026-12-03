@@ -26,6 +26,8 @@ npm run dev
 
 `SEED_DEMO=true` 仅在空素材表中创建12条明确标注 DEMO 的记录，演示封面为项目生成的 SVG 插画，视频演示不包含真实视频。生产建议 `SEED_DEMO=false`。演示数据不会自动转换为真实素材，请删除后上传真实文件。
 
+本地 H5 要查看测试 ERP 中的账号和素材时，在 `.env.development.local` 设置 `MEDIA_API_URL=https://h5kanban-test.geeksdom.com.cn`，然后重启 `npm run dev`。本地前端通过 Vite 代理连接测试接口，登录、注册、素材预览与下载使用同一套测试数据；无需复制账号到本地数据库。移除该项可切回本地素材服务。此配置只用于电脑上的开发代理，不写入构建产物，也不影响正式站配置。
+
 ## 已有 ERP 接入
 
 目标源码：`C:/Users/Administrator/Desktop/huiyi-console-tpl`。已提供并应用以下扩展：
@@ -39,8 +41,9 @@ npm run dev
 - Series 固定为 `GR-Pro / GR-Ultra / GR-Air / Accessory / Phone Case / Car Mount` 六个值，支持多选，不再请求 ERP 系列接口或添加自定义系列。旧数据中已有的非预设系列继续回显、可移除。Type、Model、Source Type、Theme、Source、Aspect ratio、Vehicle Brand、Commercial Use Status 支持搜索、自定义和多选。Model 分页读取 `/api/products`，保留 ERP 原有部门数据范围。Product、SKU、Platform、Vehicle Brand Model、License Term 使用普通输入框。
 - Source Type 预置 `OFF / CTR / CTR-EDIT / CTR-MIX / BRAND-MIX / RAW / ADS`；Source 预置 `MIXED / RAW / OFF`。Theme 预置 `PRODUCT / FEATURE / RIDING / EXHBITION / MIXED / CLOSE-UP SHOT / INSTALLATION / EXHIBITION / REVIEW / QUICK_RELEASE / BRAND / LIFESTYLE / DAMPING / UNSORTED`，保留截图中两种展会拼写、合并重复项。Aspect ratio 预置 `9:16 / 16:9`，Vehicle Brand 预置 `BMW / KTM`，Commercial Use Status 预置 `Permitted / Social Media Only`。
 - 移除 Creator 输入框；上传、编辑或更新发布状态后，ERP 后端从已验证的登录账号自动记录 `operatorName`，列表显示最近一次操作人。独立管理端记录管理员账号。H5 详情不显示操作人。历史记录尚无操作人时显示 `—`，下次保存自动补齐。
-- 除 Type、Series、Model 外，新增元数据均为选填。接口使用 `sourceTypeTags / themeTags / sourceTags / aspectRatioTags / vehicleBrandTags / commercialUseStatusTags` 数组及 `vehicleBrandModel / licenseTerm` 字符串；保留旧标量字段为首个选项，兼容原数据和旧客户端。服务启动时自动补齐 SQLite / MySQL 字段；PATCH 未传的字段保持原值，空数组清空所选标签。
-- `/api/admin/metadata-options`（ERP 桥接 `/api/media-admin/metadata-options`）提供预设值和真实素材中的选项，包括草稿；Series 始终只返回六个预设值。已发布素材在 PC / H5 可按任一所选分类找到。同一分类内只计一次。
+- 分类及其他元数据均为选填，素材名称和上传文件必填。接口使用 `sourceTypeTags / themeTags / sourceTags / aspectRatioTags / vehicleBrandTags / commercialUseStatusTags` 数组及 `vehicleBrandModel / licenseTerm` 字符串；保留旧标量字段为首个选项，兼容原数据和旧客户端。服务启动时自动补齐 SQLite / MySQL 字段；PATCH 未传的字段保持原值，空数组清空所选标签。
+- `/api/admin/metadata-options`（ERP 桥接 `/api/media-admin/metadata-options`）提供预设值和真实素材中的选项，包括已下架素材；Series 始终只返回六个预设值。已发布素材在 PC / H5 可按任一所选分类找到，同一分类内只计一次；分类页面的 All assets 入口包含尚未分类的已发布素材。
+- 发布状态只显示「已发布」「已下架」，兼容已有数据库的 `published` / `draft` 值。列表发布、下架按钮直接更新状态；编辑按钮回显资料表单。「全部发布」调用 `POST /api/admin/assets/publish-all`，发布所有分页的已下架素材，保留元数据，更新本次操作人和时间；重复执行返回本次发布数 0。
 - H5 / PC 详情按上述顺序展示元数据（省略操作人），始终显示 ORIGINAL LINK 下载区域。真实素材通过带登录校验的接口下载原文件，读取文件成功并触发浏览器保存时显示绿色 `Downloaded: 文件名` 提示；请求失败显示错误，下载中按钮禁用。演示素材显示无原文件提示和禁用的下载按钮。小于768像素时，素材库、详情及登录注册字体在原尺寸上增加2px。
 - 本项目 Vue 文件以及新增的 ERP 集成页面统一按 `<template>`、`<script setup lang="ts">`、`<style scoped>` 排列；无局部样式的组件保留前两段。
 
@@ -71,7 +74,7 @@ node scripts/apply-erp.mjs /path/to/huiyi-console-tpl
 - `PASSWORD_ENCRYPTION_KEY` 为至少32字符的服务端密钥，首次 setup 自动生成，需与数据库一起妥善备份，不能写入 `VITE_*` 配置。旧环境未配置时沿用 `SESSION_SECRET`；已有密文后不要随意切换密钥。此前只保存哈希的账号需用户成功登录一次，或由管理员重设密码，之后才能查看。
 - H5 会话为 HttpOnly Cookie，8小时到期；生产开启 Secure。账号停用、删除或重置密码会撤销原会话。
 - 管理员登录和 H5 登录分离，H5 账号不能调用管理接口。
-- 草稿 / 下架素材不会在展示接口返回，原文件访问同样检查状态。已被用户下载的文件无法远程撤回。
+- 已下架素材不会在展示接口返回，原文件访问同样检查状态。已被用户下载的文件无法远程撤回。
 - 上传文件随机命名，检查魔数、大小和类型。支持 JPG、PNG、GIF、WebP、MP4、MOV、WebM；不接受上传 SVG / HTML。
 - MOV 播放取决于浏览器和编码，推荐 H.264/AAC MP4；提供播放失败提示及下载。管理页面已取消视频封面上传项，旧素材已有封面仍可展示；暂不包含视频转码与自动截帧。
 - 页面请求刷新后看到发布变更；无自动推送，也无需复制两份素材数据。
@@ -120,8 +123,8 @@ OSS_ACCESS_KEY_SECRET=填写专用RAM凭据
 
 - 在阿里云 RAM 给专用凭据授予此桶的 `oss:ListObjects`，可通过 `oss:Prefix` 限定为 `Images/`、`Videos/`。给这两个目录的对象授予 `oss:GetObject`，给 `ERP/*` 对象授予 `oss:PutObject`、`oss:GetObject`、`oss:DeleteObject`。密钥保存在素材服务环境变量中。素材服务按原有登录和发布状态读取对象，建议使用私有桶。
 - 在同区域阿里云服务器上可使用 `https://oss-cn-guangzhou-internal.aliyuncs.com`。如果阿里云账号受默认公网 Endpoint 限制，把 `OSS_ENDPOINT` 改为此桶已绑定且具备 HTTPS 证书的 OSS 自定义域名，同时设置 `OSS_CNAME=true`。这是后台用的 OSS 地址，PC/H5 仍使用展示站域名。
-- 在 ERP 打开「素材管理 → 导入 OSS 素材」。预览只扫描 `Images/` 和 `Videos/`，包括下级目录，跳过目录占位、空文件和不支持的扩展名。确认后点击「导入为草稿」。数据库保存 OSS 对象 Key 和文件信息，OSS 中的原件留在原目录。同一 Bucket 内的同一 Key 重复导入时跳过，保留已编辑的业务信息。
-- 历史草稿在 ERP 补齐内容类型、系列、型号后发布。SKU 等文本字段依据原素材表手动补录；操作人在保存时自动记录。删除历史素材只删除数据库登记，重新扫描时可再次导入原文件。
+- 在 ERP 打开「素材管理 → 导入 OSS 素材」。预览只扫描 `Images/` 和 `Videos/`，包括下级目录，跳过目录占位、空文件和不支持的扩展名。确认后点击「导入素材」。数据库保存 OSS 对象 Key 和文件信息，OSS 中的原件留在原目录。同一 Bucket 内的同一 Key 重复导入时跳过，保留已编辑的业务信息。
+- 新导入素材初始为已下架，可在列表直接发布或点击「全部发布」，无需先填写分类。Type、Series、Model、SKU 等字段可通过编辑补充，操作人在保存或切换状态时自动记录。删除历史素材只删除数据库登记，重新扫描时可再次导入原文件。
 - 以后在 ERP 上传时默认选中「发布」。保存成功后，文件位于 `ERP/Images/` 或 `ERP/Videos/`，PC / H5 刷新页面即可看到已发布记录。旧本地文件继续由 `uploads/` 提供，需和数据库一起备份。OSS 模式仍使用此目录临时接收和校验上传，需预留磁盘并保留写权限。
 
 Images 和 Videos 是两个目录，导入会扫描其中全部支持的文件。无需在阿里云控制台逐个导出链接或把整个目录下载到电脑；服务端通过 OSS 列表接口分页读取，数据库保存 Bucket、Key、原文件名、文件大小、类型和业务字段。图片和视频本体仍保存在 OSS，H5 通过素材接口预览及下载。宝塔服务器的 MySQL 与 OSS 配置步骤见 [素材接入说明](deploy/oss-import.md)。
@@ -149,8 +152,9 @@ npm start
 | GET /api/assets/:id | 详情 |
 | GET /api/assets/:id/download | 下载原文件 |
 | /api/admin/assets | 管理员列表、上传、更新、删除 |
-| GET /api/admin/metadata-options | 素材字段预设及已有真实素材选项（含草稿） |
-| GET / POST /api/admin/oss-import | 按 `prefix` 和可选 `cursor` 预览 / 写入一页历史草稿 |
+| POST /api/admin/assets/publish-all | 将所有分页的已下架素材发布，返回本次发布数量 |
+| GET /api/admin/metadata-options | 素材字段预设及已有真实素材选项（含已下架素材） |
+| GET / POST /api/admin/oss-import | 按 `prefix` 和可选 `cursor` 预览 / 写入一页历史素材，初始已下架 |
 | /api/admin/h5-accounts | 登录账号的增删改查 |
 | POST /api/admin/h5-accounts/:id/password | 管理员按需查看密码（ERP 对应 /api/media-admin/h5-accounts/:id/password） |
 

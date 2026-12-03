@@ -47,7 +47,9 @@ const assert = require('node:assert/strict');
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const requests = [],
-    writes = [];
+    writes = [],
+    uploads = [];
+  let publications = 0;
   // Fixture responses exercise real ERP components without reading a production database.
   const productRows = Array.from({ length: 51 }, (_, i) => ({
     id: i + 1,
@@ -132,7 +134,14 @@ const assert = require('node:assert/strict');
       };
     else if (pathname === '/api/media-admin/assets' && req.method() === 'GET')
       data = { items: [asset], total: 1, page: 1, pageSize: 12 };
-    else if (pathname === '/api/media-admin/assets/fixture-asset' && req.method() === 'PATCH') {
+    else if (pathname === '/api/media-admin/assets' && req.method() === 'POST') {
+      uploads.push(req.postDataBuffer());
+      data = asset;
+    } else if (pathname === '/api/media-admin/assets/publish-all' && req.method() === 'POST') {
+      publications++;
+      data = { published: asset.status === 'draft' ? 1 : 0 };
+      asset.status = 'published';
+    } else if (pathname === '/api/media-admin/assets/fixture-asset' && req.method() === 'PATCH') {
       const body = req.postDataJSON();
       writes.push(body);
       Object.assign(asset, body);
@@ -200,6 +209,12 @@ const assert = require('node:assert/strict');
     );
     assert.ok(!requests.some((req) => req.pathname === '/api/product-series'));
     assert.equal(await field('Creator / 创作者').count(), 0);
+    const namePreview = field('Product / 素材名称（自动生成）').getByRole('textbox');
+    assert.equal(await namePreview.getAttribute('readonly'), '');
+    assert.equal(
+      await namePreview.inputValue(),
+      'CTR_Lifestyle_GR-Pro_GR-MT51_SKU-51_IG_RIDING_RAW',
+    );
     const seriesInput = field('Series / 系列').getByRole('combobox');
     assert.deepEqual(await tags('Series / 系列'), ['GR-Pro']);
     await seriesInput.fill('Unwanted custom series');
@@ -250,12 +265,20 @@ const assert = require('node:assert/strict');
     await choose('Theme / 主题', 'REVIEW');
     await choose('Source / 来源', 'MIXED');
     await choose('Source Type / 来源类型', 'RAW');
+    const expectedName =
+      'CTR+RAW_Lifestyle+B-Roll_GR-Pro+GR-Ultra_GR-MW65+PP20+GR-MT51+Custom-model_ULTRA-65_Fixture-platform_RIDING+REVIEW_RAW+MIXED_9x16+16x9_BMW+KTM_Vehicle-model_Permitted+Social-Media-Only';
+    assert.equal(await namePreview.inputValue(), expectedName);
+    await field('License Term / 授权期限').getByRole('textbox').fill('Does not affect the name');
+    assert.equal(await namePreview.inputValue(), expectedName);
+    await field('License Term / 授权期限').getByRole('textbox').fill('2026-2027');
     const folder = path.resolve('test-results');
     fs.mkdirSync(folder, { recursive: true });
     await page.screenshot({ path: path.join(folder, 'erp-material-options.png'), fullPage: true });
     await page.getByRole('button', { name: '保存并发布' }).click();
     await page.getByRole('dialog').waitFor({ state: 'hidden' });
     assert.equal(writes.length, 1);
+    assert.equal(writes[0].name, expectedName);
+    assert.ok((await page.locator('.el-table__body-wrapper').innerText()).includes(expectedName));
     assert.deepEqual(writes[0].typeTags, ['Lifestyle', 'B-Roll']);
     assert.deepEqual(writes[0].seriesTags, ['GR-Pro', 'GR-Ultra']);
     assert.deepEqual(
@@ -275,6 +298,7 @@ const assert = require('node:assert/strict');
     assert.ok(!('creator' in writes[0]));
     assert.ok(!('operatorName' in writes[0]));
     await page.getByRole('button', { name: '编辑', exact: true }).click();
+    assert.equal(await namePreview.inputValue(), expectedName);
     assert.deepEqual(await tags('Type / 内容类型'), writes[0].typeTags);
     assert.deepEqual(await tags('Series / 系列'), writes[0].seriesTags);
     assert.deepEqual(await tags('Model / 型号'), writes[0].modelTags);
@@ -289,15 +313,64 @@ const assert = require('node:assert/strict');
       '2026-2027',
     );
     await page.getByRole('button', { name: '取消', exact: true }).click();
+    await page.getByRole('dialog').waitFor({ state: 'hidden' });
+    // Incomplete classification must not open the editor or block direct publication.
+    asset.typeTags = [];
+    asset.seriesTags = [];
+    asset.modelTags = [];
+    await page.getByRole('button', { name: '下架', exact: true }).click();
+    await page.getByRole('button', { name: '发布', exact: true }).waitFor();
+    assert.equal(asset.status, 'draft');
+    assert.equal(await page.getByRole('dialog').count(), 0);
+    await page.getByRole('button', { name: '发布', exact: true }).click();
+    await page.getByRole('button', { name: '下架', exact: true }).waitFor();
+    assert.equal(asset.status, 'published');
+    assert.deepEqual(writes.at(-1), { status: 'published' });
+    assert.equal(await page.getByRole('dialog').count(), 0);
+    await page.getByRole('button', { name: '编辑', exact: true }).click();
+    await page.getByRole('dialog').waitFor();
+    assert.deepEqual(await tags('Type / 内容类型'), []);
+    assert.deepEqual(await tags('Series / 系列'), []);
+    assert.deepEqual(await tags('Model / 型号'), []);
+    assert.equal(await field('SKU').getByRole('textbox').inputValue(), 'ULTRA-65');
+    await page.getByRole('button', { name: '取消', exact: true }).click();
+    await page.getByRole('dialog').waitFor({ state: 'hidden' });
+    await page.getByRole('button', { name: '下架', exact: true }).click();
+    await page.getByRole('button', { name: '发布', exact: true }).waitFor();
+    await page.getByRole('button', { name: '全部发布', exact: true }).click();
+    await page.getByRole('button', { name: '下架', exact: true }).waitFor();
+    assert.equal(publications, 1);
+    assert.equal(asset.status, 'published');
+    assert.equal(await page.getByRole('dialog').count(), 0);
+    assert.ok(!(await page.locator('.materials').innerText()).includes('草稿'));
     await page.getByRole('tab', { name: 'Videos 视频' }).click();
     assert.ok(
       requests.some(
         (req) => req.pathname === '/api/media-admin/assets' && req.search.includes('kind=video'),
       ),
     );
+    await page.getByRole('button', { name: '上传素材', exact: true }).click();
+    await page.getByRole('dialog').waitFor();
+    assert.equal(await namePreview.inputValue(), 'Lifestyle');
+    await page.locator('.el-dialog input[type="file"]').setInputFiles({
+      name: 'raw-original.png.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9kAAAAASUVORK5CYII=',
+        'base64',
+      ),
+    });
+    assert.equal(await namePreview.inputValue(), 'Lifestyle');
+    await choose('Source Type / 来源类型', 'CTR');
+    assert.equal(await namePreview.inputValue(), 'CTR_Lifestyle');
+    await page.getByRole('button', { name: '保存并发布', exact: true }).click();
+    await page.getByRole('dialog').waitFor({ state: 'hidden' });
+    assert.equal(uploads.length, 1);
+    assert.match(uploads[0].toString(), /name="name"\r\n\r\nCTR_Lifestyle\r\n/);
+    assert.match(uploads[0].toString(), /filename="raw-original\.png\.png"/);
     assert.deepEqual(errors, []);
     console.log(
-      'ERP component checks passed with fixtures: ordered columns, fixed series and keyboard handling, no Creator input, metadata multi-select, paginated ERP models, license text and saved field values.',
+      'ERP browser checks passed: live readonly name preview, ordered multi-select and blank fields, edit/save/list backfill, multipart upload naming, unchanged license/status behavior, and publication actions.',
     );
   } finally {
     await browser.close();

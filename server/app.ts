@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
-import { mkdir, open, rename, unlink } from 'node:fs/promises';
+import { mkdir, open, rename, stat, unlink } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { z } from 'zod';
 import { config } from './config.js';
@@ -39,6 +39,10 @@ import {
   type OssReader,
 } from './oss-storage.js';
 import { mountOssImport } from './oss-import.js';
+import { createVideoCoverCache } from './video-covers.js';
+import { createImagePreviewCache } from './image-previews.js';
+import { mountBatchDownloads } from './batch-downloads.js';
+import { assetDisplayName, assetDownloadName, originalAssetStem } from '../shared/asset-names.js';
 
 export async function createApp(
   oss: OssStorage | undefined = configuredOss(),
@@ -53,6 +57,15 @@ export async function createApp(
     throw new MediaStorageError(503, '素材服务尚未配置对应的 OSS 存储，请检查服务器配置');
   };
   const app = express();
+  const videoCover = createVideoCoverCache();
+  const imagePreview = createImagePreviewCache();
+  const deliveryOrigins = [
+    ...new Set(
+      [oss?.deliveryOrigin, importStorage?.deliveryOrigin].filter(
+        (origin): origin is string => !!origin,
+      ),
+    ),
+  ];
   // The deployed service accepts requests only from a local reverse proxy.
   app.set('trust proxy', 'loopback');
   app.use(
@@ -62,10 +75,11 @@ export async function createApp(
           defaultSrc: ["'self'"],
           scriptSrc: ["'self'"],
           styleSrc: ["'self'", "'unsafe-inline'"],
-          imgSrc: ["'self'", 'blob:', 'data:'],
-          mediaSrc: ["'self'", 'blob:'],
+          imgSrc: ["'self'", 'blob:', 'data:', ...deliveryOrigins],
+          mediaSrc: ["'self'", 'blob:', ...deliveryOrigins],
           connectSrc: ["'self'"],
           objectSrc: ["'none'"],
+          frameSrc: ["'self'", ...deliveryOrigins],
           frameAncestors: ["'self'"],
           upgradeInsecureRequests: config.production ? [] : null,
         },
@@ -73,6 +87,8 @@ export async function createApp(
       crossOriginEmbedderPolicy: false,
     }),
   );
+  // Large multi-select metadata also includes the full generated name in ERP saves.
+  app.use('/api/admin/assets', express.json({ limit: '512kb' }));
   app.use(express.json({ limit: '64kb' }));
   app.use('/api', protectOrigin);
   app.use('/api', (_req, res, next) => {
@@ -81,6 +97,7 @@ export async function createApp(
   });
   mountViewerAuth(app);
   app.use(['/api/assets', '/api/catalog', '/media', '/demo'], requireViewer);
+  mountBatchDownloads(app, readStorage);
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
   app.get('/api/auth/session', (req, res) =>
     res.json({ authenticated: isAdmin(req), username: isAdmin(req) ? config.username : null }),
@@ -158,9 +175,16 @@ export async function createApp(
   }
   app.get('/api/assets', (req, res) => list(req, res));
   app.get('/api/admin/assets', requireAdmin, (req, res) => list(req, res, true));
+  app.post('/api/admin/assets/publish-all', requireAdmin, async (req, res) => {
+    const published = await execute(
+      "UPDATE assets SET status='published', operatorName=?, updatedAt=? WHERE status='draft'",
+      [requestOperator(req), new Date().toISOString()],
+    );
+    res.json({ published });
+  });
   mountOssImport(app, importStorage);
   app.get('/api/admin/metadata-options', requireAdmin, async (_req, res) => {
-    // Include drafts, but exclude demonstration records from real dictionary suggestions.
+    // Include off-shelf assets, but exclude demonstration records from dictionary suggestions.
     const options: Record<string, string[]> = {};
     for (const field of tagFields) {
       if (field === 'series') {
@@ -194,28 +218,111 @@ export async function createApp(
       bytes: Number(row!.bytes || 0),
     });
   });
-  app.get('/api/assets/:id/download', async (req, res) => {
+  async function downloadableAsset(req: express.Request) {
     const [row] = await query('SELECT * FROM assets WHERE id = ?', [String(req.params.id)]);
     if (!row || (row.status !== 'published' && !isAdmin(req))) {
-      res.status(404).json({ message: '素材不存在或已下架' });
-      return;
+      throw new MediaStorageError(404, '素材不存在或已下架');
     }
     if (row.demo || !row.filename) {
-      res.status(400).json({ message: '演示素材不包含原始文件，请先上传真实素材' });
+      throw new MediaStorageError(400, '演示素材不包含原始文件，请先上传真实素材');
+    }
+    return row;
+  }
+  app.get('/api/assets/:id/download-link', async (req, res) => {
+    const row = await downloadableAsset(req);
+    let url = `/api/assets/${encodeURIComponent(row.id)}/download`;
+    if (row.ossKey) {
+      const storage = readStorage(row.ossBucket);
+      // Only read metadata here. Large originals go directly to the browser download manager.
+      const file = await storage.read(row.ossKey, { head: true });
+      file.stream?.destroy();
+      if (file.status < 200 || file.status >= 300)
+        throw new MediaStorageError(502, '原文件暂时无法访问，请稍后重试');
+      if (storage.signedUrl)
+        url = await storage.signedUrl(row.ossKey, {
+          mime: row.mime,
+          downloadName: assetDownloadName(row),
+        });
+    } else {
+      const file = await stat(path.join(config.uploadDir, path.basename(row.filename))).catch(
+        (error: NodeJS.ErrnoException) => {
+          if (error.code === 'ENOENT') throw new MediaStorageError(404, '原文件不存在');
+          throw error;
+        },
+      );
+      if (!file.isFile()) throw new MediaStorageError(404, '原文件不存在');
+    }
+    // Refresh well before the one-hour OSS signature expires. Never cache signed URLs.
+    res.json({ url, filename: assetDownloadName(row), refreshAfterSeconds: 300 });
+  });
+  app.get('/api/assets/:id/download', async (req, res) => {
+    const row = await downloadableAsset(req);
+    if (row.ossKey) {
+      const storage = readStorage(row.ossBucket);
+      if (storage.signedUrl && req.method === 'GET') {
+        res.set('Referrer-Policy', 'no-referrer').redirect(
+          302,
+          await storage.signedUrl(row.ossKey, {
+            mime: row.mime,
+            downloadName: assetDownloadName(row),
+          }),
+        );
+        return;
+      }
+      await sendOssFile(storage, req, res, row.ossKey, row.mime, assetDownloadName(row));
+    } else {
+      res.download(
+        path.join(config.uploadDir, path.basename(row.filename)),
+        assetDownloadName(row),
+      );
+    }
+  });
+  app.get('/api/assets/:id/cover', async (req, res) => {
+    const [row] = await query('SELECT * FROM assets WHERE id = ?', [String(req.params.id)]);
+    if (
+      !row ||
+      row.kind !== 'video' ||
+      !row.ossKey ||
+      (row.status !== 'published' && !isAdmin(req))
+    ) {
+      res.status(404).json({ message: '视频不存在或已下架' });
       return;
     }
-    if (row.ossKey) {
-      await sendOssFile(
-        readStorage(row.ossBucket),
-        req,
-        res,
-        row.ossKey,
-        row.mime,
-        row.originalName,
-      );
-    } else {
-      res.download(path.join(config.uploadDir, path.basename(row.filename)), row.originalName);
+    const storage = readStorage(row.ossBucket);
+    if (storage.signedUrl && req.method === 'GET') {
+      res
+        .set('Referrer-Policy', 'no-referrer')
+        .redirect(302, await storage.signedUrl(row.ossKey, { mime: 'image/jpeg', snapshot: true }));
+      return;
     }
+    const image = await videoCover(storage, row.ossKey);
+    res.type('image/jpeg').set('Cache-Control', 'private, no-store').send(image);
+  });
+  app.get('/api/assets/:id/preview', async (req, res) => {
+    const size = req.query.size ?? 'detail';
+    if (size !== 'card' && size !== 'detail') {
+      res.status(400).json({ message: '图片预览尺寸无效' });
+      return;
+    }
+    const [row] = await query('SELECT * FROM assets WHERE id = ?', [String(req.params.id)]);
+    if (
+      !row ||
+      row.kind !== 'image' ||
+      !row.ossKey ||
+      (row.status !== 'published' && !isAdmin(req))
+    ) {
+      res.status(404).json({ message: '图片不存在或已下架' });
+      return;
+    }
+    const storage = readStorage(row.ossBucket);
+    if (storage.signedUrl && req.method === 'GET') {
+      res
+        .set('Referrer-Policy', 'no-referrer')
+        .redirect(302, await storage.signedUrl(row.ossKey, { mime: 'image/webp', preview: size }));
+      return;
+    }
+    const image = await imagePreview(storage, row.ossKey, size);
+    res.type('image/webp').set('Cache-Control', 'private, no-store').send(image);
   });
   app.get('/api/assets/:id', async (req, res) => {
     const [row] = await query('SELECT * FROM assets WHERE id = ?', [String(req.params.id)]);
@@ -253,7 +360,14 @@ export async function createApp(
             path.extname(filename)
           ] || 'application/octet-stream'
         : row.mime;
-      await sendOssFile(readStorage(row.ossBucket), req, res, key, mime);
+      const storage = readStorage(row.ossBucket);
+      if (storage.signedUrl && req.method === 'GET') {
+        res
+          .set('Referrer-Policy', 'no-referrer')
+          .redirect(302, await storage.signedUrl(key, { mime }));
+        return;
+      }
+      await sendOssFile(storage, req, res, key, mime);
     } else {
       res.sendFile(path.join(config.uploadDir, filename));
     }
@@ -336,12 +450,16 @@ export async function createApp(
           const poster =
             cover && detectedCover ? await saveFile(cover, detectedCover, 'Covers') : null;
           const now = new Date().toISOString();
+          const originalName = Buffer.from(file.originalname, 'latin1')
+            .toString('utf8')
+            .slice(0, 255);
           const row = {
             id,
             ...metadata,
+            name: assetDisplayName(metadata, metadata.name || originalAssetStem(originalName)),
             filename: original.filename,
             coverFilename: poster?.filename ?? null,
-            originalName: Buffer.from(file.originalname, 'latin1').toString('utf8').slice(0, 255),
+            originalName,
             mime: detected.mime,
             size: file.size,
             demo: 0,
@@ -394,6 +512,7 @@ export async function createApp(
     }
     const updated = {
       ...values,
+      ...(values.name !== old.name && old.legacyName == null ? { legacyName: old.name } : {}),
       operatorName: requestOperator(req),
       updatedAt: new Date().toISOString(),
     };

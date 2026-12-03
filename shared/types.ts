@@ -40,6 +40,7 @@ export interface Asset {
   filename: string | null;
   coverFilename: string | null;
   originalName: string;
+  downloadName?: string;
   mime: string;
   size: number;
   createdAt: string;
@@ -47,6 +48,7 @@ export interface Asset {
   demo: boolean;
   url: string;
   coverUrl: string;
+  previewUrl?: string;
   importedFromOss: boolean;
 }
 export interface AssetPage {

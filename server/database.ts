@@ -1,8 +1,9 @@
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import mysql, { type Pool } from 'mysql2/promise';
+import mysql, { type Pool, type ResultSetHeader } from 'mysql2/promise';
 import { config } from './config.js';
+import { assetDisplayName } from '../shared/asset-names.js';
 export type Row = Record<string, any>;
 let sqlite: DatabaseSync | undefined;
 let pool: Pool | undefined;
@@ -15,10 +16,10 @@ export async function query(sql: string, params: (string | number | null)[] = []
 }
 export async function execute(sql: string, params: (string | number | null)[] = []) {
   if (pool) {
-    await pool.execute(sql, params);
-    return;
+    const [result] = await pool.execute<ResultSetHeader>(sql, params);
+    return result.affectedRows;
   }
-  sqlite!.prepare(sql).run(...params);
+  return Number(sqlite!.prepare(sql).run(...params).changes);
 }
 export async function initializeDatabase() {
   if (config.dbClient === 'mysql') {
@@ -37,7 +38,7 @@ export async function initializeDatabase() {
     sqlite.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
   } else throw new Error('DB_CLIENT must be sqlite or mysql');
   await execute(`CREATE TABLE IF NOT EXISTS assets (
-    id VARCHAR(36) PRIMARY KEY, name VARCHAR(200) NOT NULL, kind VARCHAR(10) NOT NULL,
+    id VARCHAR(36) PRIMARY KEY, name MEDIUMTEXT NOT NULL, kind VARCHAR(10) NOT NULL,
     type VARCHAR(100) NOT NULL, series VARCHAR(100) NOT NULL, model VARCHAR(100) NOT NULL,
     theme VARCHAR(200) NOT NULL, creator VARCHAR(100) NOT NULL, sku VARCHAR(100) NOT NULL,
     source VARCHAR(100) NOT NULL, platform VARCHAR(100) NOT NULL, status VARCHAR(20) NOT NULL,
@@ -70,6 +71,7 @@ export async function initializeDatabase() {
     commercialUseStatusTags: 'TEXT',
     licenseTerm: 'VARCHAR(200)',
     operatorName: 'VARCHAR(100)',
+    legacyName: 'MEDIUMTEXT',
   })) {
     if (columnNames.has(name)) continue;
     try {
@@ -79,6 +81,10 @@ export async function initializeDatabase() {
     }
   }
   if (pool) {
+    const nameColumn = assetColumns.find((row) => row.Field === 'name');
+    if (String(nameColumn?.Type).toLowerCase() !== 'mediumtext') {
+      await execute('ALTER TABLE assets MODIFY COLUMN name MEDIUMTEXT NOT NULL');
+    }
     const indexes = await query(
       "SHOW INDEX FROM assets WHERE Key_name = 'assets_oss_import_identity'",
     );
@@ -112,6 +118,27 @@ export async function initializeDatabase() {
     } catch (error) {
       if (!/duplicate column name/i.test(String(error))) throw error;
     }
+  }
+  await backfillAssetNames();
+}
+export async function backfillAssetNames() {
+  let cursor = '',
+    updated = 0;
+  for (;;) {
+    const rows = await query('SELECT * FROM assets WHERE demo=0 AND id > ? ORDER BY id LIMIT 200', [
+      cursor,
+    ]);
+    if (!rows.length) return updated;
+    for (const row of rows) {
+      const name = assetDisplayName(row, row.name);
+      if (name !== row.name) {
+        updated += await execute(
+          'UPDATE assets SET legacyName=COALESCE(legacyName,name), name=? WHERE id=? AND name=?',
+          [name, row.id, row.name],
+        );
+      }
+    }
+    cursor = rows.at(-1)!.id;
   }
 }
 export async function closeDatabase() {

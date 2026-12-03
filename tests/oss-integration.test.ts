@@ -146,7 +146,12 @@ test('historical import is scoped, paged and idempotent and preserves source obj
       headers: { ...admin, ...content },
       body: JSON.stringify(body),
     });
-  assert.equal((await update({ status: 'published' })).status, 400);
+  const withoutCategories = await update({ status: 'published' });
+  assert.equal(withoutCategories.status, 200);
+  const unclassified = await withoutCategories.json();
+  assert.deepEqual(unclassified.typeTags, []);
+  assert.deepEqual(unclassified.seriesTags, []);
+  assert.deepEqual(unclassified.modelTags, []);
   const published = await update({
     name: '已整理的素材',
     type: 'Product',
@@ -161,7 +166,7 @@ test('historical import is scoped, paged and idempotent and preserves source obj
   assert.equal((await (await write('Images/', first.nextCursor)).json()).alreadyImported, 1);
   assert.equal(
     (await query('SELECT name FROM assets WHERE id=?', [image!.id]))[0]?.name,
-    '已整理的素材',
+    'Product_GR-Pro_GR-MT11',
   );
   assert.equal((await fetch(media, { headers: viewer })).status, 200);
   assert.equal(
@@ -206,7 +211,10 @@ test('ERP video and cover must be stored before publication and support viewer R
   assert.equal(cover.status, 200);
   assert.equal(cover.headers.get('content-type'), 'image/png');
   const download = await fetch(`${base}/api/assets/${asset.id}/download`, { headers: viewer });
-  assert.match(download.headers.get('content-disposition')!, /attachment.*erp\.mp4/);
+  assert.match(
+    download.headers.get('content-disposition')!,
+    /attachment.*Installation_GR-Pro_GR-MT11\.mp4/,
+  );
   assert.deepEqual(Buffer.from(await download.arrayBuffer()), video);
   await fetch(`${base}/api/admin/assets/${asset.id}`, {
     method: 'PATCH',

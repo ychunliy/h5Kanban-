@@ -24,6 +24,8 @@ const png = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9kAAAAASUVORK5CYII=',
   'base64',
 );
+const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0xff, 0xd9]);
+const webp = Buffer.from('RIFF0000WEBPpreview');
 const video = Buffer.alloc(64);
 video.write('ftyp', 4);
 video.write('mp42', 8);
@@ -64,6 +66,20 @@ function fakeStorage(bucket: string, objects: Map<string, Buffer>): OssStorage {
             headers: { 'content-length': String(data.length) },
             stream: head ? undefined : Readable.from(data),
           };
+    },
+    async snapshot(key) {
+      calls.push({ bucket, operation: 'snapshot', key });
+      if (!objects.has(key)) throw new MediaStorageError(404, 'OSS 文件不存在');
+      return {
+        status: 200,
+        headers: { 'content-type': 'image/jpeg' },
+        stream: Readable.from(jpeg),
+      };
+    },
+    async preview(key, size) {
+      calls.push({ bucket, operation: `preview-${size}`, key });
+      if (!objects.has(key)) throw new MediaStorageError(404, 'OSS 文件不存在');
+      return { status: 200, headers: {}, stream: Readable.from(webp) };
     },
     async put(key, filename) {
       calls.push({ bucket, operation: 'put', key });
@@ -109,6 +125,8 @@ test('import source exposes only Images/Videos reads and requires complete optio
   assert.ok(!('remove' in reader));
   await assert.rejects(reader.list('ERP/'), { status: 400 });
   await assert.rejects(reader.read('EICMA-images/hidden.png', { head: false }), { status: 404 });
+  await assert.rejects(reader.snapshot!('EICMA-videos/hidden.mp4'), { status: 404 });
+  await assert.rejects(reader.preview!('EICMA-images/hidden.png', 'card'), { status: 404 });
   const keys = [
     'OSS_IMPORT_BUCKET',
     'OSS_IMPORT_ACCESS_KEY_ID',
@@ -163,6 +181,16 @@ test('original bucket imports to drafts, publishes, previews and downloads witho
     assert.equal(row!.ossBucket, 'grx-media-lib');
     assert.equal(row!.status, 'draft');
     const url = `${base}/media/${row!.filename}`;
+    const coverUrl = `${base}/api/assets/${row!.id}/cover`;
+    const previewUrl = `${base}/api/assets/${row!.id}/preview`;
+    if (key === sourceImage) {
+      assert.equal((await fetch(previewUrl)).status, 401);
+      assert.equal((await fetch(previewUrl, { headers: viewer })).status, 404);
+    }
+    if (key === sourceVideo) {
+      assert.equal((await fetch(coverUrl)).status, 401);
+      assert.equal((await fetch(coverUrl, { headers: viewer })).status, 404);
+    }
     assert.equal((await fetch(url, { headers: viewer })).status, 404);
     assert.deepEqual(Buffer.from(await (await fetch(url, { headers: admin })).arrayBuffer()), data);
     const published = await fetch(`${base}/api/admin/assets/${row!.id}`, {
@@ -176,6 +204,46 @@ test('original bucket imports to drafts, publishes, previews and downloads witho
       }),
     });
     assert.equal(published.status, 200);
+    if (key === sourceImage) {
+      const asset = await published.json();
+      assert.equal(asset.coverUrl, `/api/assets/${row!.id}/preview?size=card`);
+      assert.equal(asset.previewUrl, `/api/assets/${row!.id}/preview?size=detail`);
+      assert.equal(asset.url, `/media/${row!.filename}`);
+      for (const size of ['card', 'detail']) {
+        const preview = await fetch(`${previewUrl}?size=${size}`, { headers: viewer });
+        assert.equal(preview.status, 200);
+        assert.equal(preview.headers.get('content-type'), 'image/webp');
+        assert.match(preview.headers.get('cache-control')!, /private, no-store/);
+        assert.deepEqual(Buffer.from(await preview.arrayBuffer()), webp);
+        assert.equal((await fetch(`${previewUrl}?size=${size}`, { headers: viewer })).status, 200);
+        assert.equal(
+          calls.filter((call) => call.operation === `preview-${size}` && call.key === key).length,
+          1,
+        );
+      }
+      assert.equal((await fetch(`${previewUrl}?size=9000`, { headers: viewer })).status, 400);
+      await execute("UPDATE assets SET status='draft' WHERE id=?", [row!.id]);
+      assert.equal((await fetch(previewUrl, { headers: viewer })).status, 404);
+      await execute("UPDATE assets SET status='published' WHERE id=?", [row!.id]);
+    }
+    if (key === sourceVideo) {
+      assert.equal((await fetch(previewUrl, { headers: viewer })).status, 404);
+      const asset = await published.json();
+      assert.equal(asset.coverUrl, `/api/assets/${row!.id}/cover`);
+      const firstCover = await fetch(coverUrl, { headers: viewer });
+      assert.equal(firstCover.status, 200);
+      assert.equal(firstCover.headers.get('content-type'), 'image/jpeg');
+      assert.match(firstCover.headers.get('cache-control')!, /private/);
+      assert.deepEqual(Buffer.from(await firstCover.arrayBuffer()), jpeg);
+      assert.equal((await fetch(coverUrl, { headers: viewer })).status, 200);
+      assert.equal(
+        calls.filter((call) => call.operation === 'snapshot' && call.key === key).length,
+        1,
+      );
+      await execute("UPDATE assets SET status='draft' WHERE id=?", [row!.id]);
+      assert.equal((await fetch(coverUrl, { headers: viewer })).status, 404);
+      await execute("UPDATE assets SET status='published' WHERE id=?", [row!.id]);
+    }
     const head = await fetch(url, { method: 'HEAD', headers: viewer });
     assert.equal(head.status, 200);
     assert.equal(head.headers.get('content-length'), String(data.length));

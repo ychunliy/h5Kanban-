@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Asset, MetadataField } from '../shared/types.js';
 import { SERIES_OPTIONS } from '../shared/types.js';
+import { assetDisplayName, assetDownloadName } from '../shared/asset-names.js';
 import type { Row } from './database.js';
 import { config } from './config.js';
 const text = z.string().trim().max(100).default('');
@@ -79,7 +80,7 @@ export const metadataOptions: Partial<Record<MetadataField, string[]>> = {
   commercialUseStatus: ['Permitted', 'Social Media Only'],
 };
 
-const tagList = (label: string, required = false, maxLength = 100) =>
+const tagList = (maxLength = 100) =>
   z.preprocess(
     (value) => {
       // Multipart forms send JSON text; PATCH requests can send arrays directly.
@@ -92,25 +93,24 @@ const tagList = (label: string, required = false, maxLength = 100) =>
     },
     z
       .array(z.string().trim().min(1).max(maxLength))
-      .min(required ? 1 : 0, `请至少选择一个${label}`)
       .max(maxTagValues)
       .transform((values) => [
         ...new Map(values.map((value) => [value.toLowerCase(), value])).values(),
       ]),
   );
 export const metadataSchema = z.object({
-  name: z.string().trim().min(1, '请输入素材名称').max(200),
+  name: z.string().trim().max(200_000).default(''),
   kind: z.enum(['image', 'video']),
-  typeTags: tagList('内容类型', true),
-  seriesTags: tagList('系列', true),
-  modelTags: tagList('型号', true),
-  sourceTypeTags: tagList('来源类型'),
-  themeTags: tagList('主题', false, 200),
-  sourceTags: tagList('来源'),
-  aspectRatioTags: tagList('画幅比例'),
-  vehicleBrandTags: tagList('车辆品牌'),
+  typeTags: tagList(),
+  seriesTags: tagList(),
+  modelTags: tagList(),
+  sourceTypeTags: tagList(),
+  themeTags: tagList(200),
+  sourceTags: tagList(),
+  aspectRatioTags: tagList(),
+  vehicleBrandTags: tagList(),
   vehicleBrandModel: text,
-  commercialUseStatusTags: tagList('商用状态'),
+  commercialUseStatusTags: tagList(),
   licenseTerm: z.string().trim().max(200).default(''),
   creator: text,
   sku: text,
@@ -170,10 +170,11 @@ export function assetMetadata(body: unknown, existing: Row = {}) {
     result[key] = Array.isArray(value) ? JSON.stringify(value) : value;
   // Keep scalar fields for older clients while preserving all selections in JSON columns.
   for (const field of tagFields) result[field] = metadata[`${field}Tags`][0] || '';
+  result.name = assetDisplayName(metadata, existing.name || metadata.name || '');
   return result;
 }
 export function toAsset(row: Row): Asset {
-  const { ossBucket, ossKey, ossCoverKey, ossImportIdentity, ...fields } = row;
+  const { ossBucket, ossKey, ossCoverKey, ossImportIdentity, legacyName, ...fields } = row;
   const demo = !!Number(row.demo);
   const tags = Object.fromEntries(
     tagFields.map((field) => [`${field}Tags`, tagValues(row, field)]),
@@ -185,6 +186,8 @@ export function toAsset(row: Row): Asset {
     ...fields,
     ...scalars,
     ...tags,
+    name: demo ? row.name : assetDisplayName(row, row.name || row.originalName || 'asset'),
+    downloadName: assetDownloadName(row),
     vehicleBrandModel: row.vehicleBrandModel || '',
     licenseTerm: row.licenseTerm || '',
     operatorName: row.operatorName || '',
@@ -192,13 +195,19 @@ export function toAsset(row: Row): Asset {
     demo,
     importedFromOss: !!ossImportIdentity,
     url: demo ? (row.kind === 'image' ? `/demo/${row.id}.svg` : '') : `/media/${row.filename}`,
+    previewUrl:
+      !demo && row.kind === 'image' && ossKey ? `/api/assets/${row.id}/preview?size=detail` : '',
     coverUrl: demo
       ? `/demo/${row.id}.svg`
       : row.coverFilename
         ? `/media/${row.coverFilename}`
         : row.kind === 'image'
-          ? `/media/${row.filename}`
-          : '',
+          ? ossKey
+            ? `/api/assets/${row.id}/preview?size=card`
+            : `/media/${row.filename}`
+          : ossKey
+            ? `/api/assets/${row.id}/cover`
+            : '',
   } as Asset;
 }
 export function tagSql(field: TagField, alias: string) {

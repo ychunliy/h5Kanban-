@@ -47,6 +47,11 @@ test(
       // Check that existing tables and migration indexes can be initialized again.
       await db.closeDatabase();
       await db.initializeDatabase();
+      // Exercise upgrading the existing ERP media schema before storing long generated names.
+      await db.execute('ALTER TABLE assets MODIFY COLUMN name VARCHAR(200) NOT NULL');
+      await db.execute('ALTER TABLE assets DROP COLUMN legacyName');
+      await db.closeDatabase();
+      await db.initializeDatabase();
       const { createApp } = await import('../server/app.js');
       const { assetMetadata } = await import('../server/assets.js');
       const models = Array.from({ length: 49 }, (_, index) => `Model ${index + 1}`);
@@ -85,6 +90,18 @@ test(
       await add('published', 'published');
       await add('draft', 'draft');
       await add('legacy', 'published', true);
+      const [columns] = await connection.query<any[]>(`SHOW COLUMNS FROM ${database}.assets`);
+      assert.equal(columns.find((column) => column.Field === 'name').Type, 'mediumtext');
+      const longName = (await db.query('SELECT name FROM assets WHERE id=?', ['published']))[0]!
+        .name;
+      assert.ok(longName.length > 200);
+      assert.ok(longName.includes('Model-49'));
+      await db.execute("UPDATE assets SET name='Old material title' WHERE id='published'");
+      assert.equal(await db.backfillAssetNames(), 2);
+      const [renamed] = await db.query('SELECT * FROM assets WHERE id=?', ['published']);
+      assert.equal(renamed!.name, longName);
+      assert.equal(renamed!.legacyName, 'Old material title');
+      assert.equal(await db.backfillAssetNames(), 0);
       server = (await createApp()).listen(0, '127.0.0.1');
       await new Promise<void>((resolve) => server!.once('listening', resolve));
       const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
