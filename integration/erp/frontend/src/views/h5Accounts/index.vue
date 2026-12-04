@@ -2,7 +2,7 @@
   <section class="h5-accounts">
     <div class="page-heading">
       <div>
-        <h2>H5登录信息</h2>
+        <h2>登录信息</h2>
         <p>管理 PC / H5 素材库的登录账号。</p>
       </div>
       <el-button
@@ -116,7 +116,7 @@
     />
     <el-dialog
       v-model="visible"
-      :title="editing ? '编辑H5登录信息' : '新增H5登录账号'"
+      :title="editing ? '编辑登录信息' : '新增登录账号'"
       width="520px"
       :close-on-click-modal="!saving"
       :close-on-press-escape="!saving"

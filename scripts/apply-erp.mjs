@@ -66,18 +66,35 @@ edit('frontend/src/router/index.ts', (source) => {
       '  const currentRole = currentUser?.role',
       "  const currentRole = currentUser?.role\n\n  // 素材与 H5 账号管理仅限超级管理员和管理员\n  if (['/materials', '/h5-login-info'].includes(to.path) && !['super_admin', 'admin'].includes(currentRole || '')) {\n    next('/homeView')\n    return\n  }",
     );
-  return source;
+  return source.replace("title: 'H5登录信息'", "title: '登录信息'");
 });
 edit('frontend/src/layout/index.vue', (source) => {
+  const mediaMenu = [
+    '        <el-sub-menu v-if="canManageMedia" index="media-management">',
+    '          <template #title>素材管理</template>',
+    '          <el-menu-item index="/materials">素材管理</el-menu-item>',
+    '          <el-menu-item index="/h5-login-info">登录信息</el-menu-item>',
+    '        </el-sub-menu>',
+  ].join(source.includes('\r\n') ? '\r\n' : '\n');
   if (!source.includes('index="/materials"'))
     source = source.replace(
       '        <!-- <el-menu-item index="/inventory">',
-      '        <el-menu-item v-if="canManageMedia" index="/materials">素材管理</el-menu-item>\n        <el-menu-item v-if="canManageMedia" index="/h5-login-info">H5登录信息</el-menu-item>\n        <!-- <el-menu-item index="/inventory">',
+      `${mediaMenu}\n        <!-- <el-menu-item index="/inventory">`,
+    );
+  else if (!source.includes('index="media-management"'))
+    source = source.replace(
+      /^[ \t]*<el-menu-item v-if="canManageMedia" index="\/materials">素材管理<\/el-menu-item>\r?\n[ \t]*<el-menu-item v-if="canManageMedia" index="\/h5-login-info">(?:H5)?登录信息<\/el-menu-item>/m,
+      mediaMenu,
     );
   if (!source.includes('const canManageMedia'))
     source = source.replace(
       'const canManageOrg = computed',
       "const canManageMedia = computed(() => ['super_admin', 'admin'].includes(userInfo.value.role))\n\nconst canManageOrg = computed",
+    );
+  if (!source.includes("'/h5-login-info':"))
+    source = source.replace(
+      "  '/departments': { name: '部门管理', path: '/departments' }",
+      "  '/materials': { name: '素材管理', path: '/materials' },\n  '/h5-login-info': { name: '素材管理', path: '/materials' },\n  '/departments': { name: '部门管理', path: '/departments' }",
     );
   return source;
 });
