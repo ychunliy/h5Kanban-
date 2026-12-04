@@ -1,5 +1,7 @@
 # GRXPLORE 素材库
 
+H5 与现有 ERP 一起正式上线、保留已整理素材的完整操作见 [正式部署步骤](deploy/production.md)。
+
 Vue 3 + TypeScript + Vite 展示站，Express + TypeScript 素材服务，以及现有 ERP 的素材与 H5 账号管理扩展。PC、平板、手机共用页面，通过媒体查询适配。
 
 正式配置使用 `.env.production`，服务器测试站使用 `.env.staging`，本地测试使用 `.env.test`，原有 `.env` 继续用于本地开发。分别运行 `npm run setup:production`、`npm run setup:staging`、`npm run setup:test` 生成独立配置，再使用对应的 `start:production`、`start:staging`、`start:test` 启动。具体填写项与宝塔操作见 [环境配置说明](deploy/environments.md) 和 [测试站部署](deploy/staging.md)。
@@ -56,6 +58,8 @@ MEDIA_SERVICE_KEY=与素材服务ERP_SERVICE_KEY完全一致的随机长密钥
 
 使用 PM2 时请把这两个变量添加进 ERP 的 `ecosystem.config.js` 对应 `env`，重启时更新环境。密钥只在服务端传递，不能放进任何 `VITE_*` 环境变量。ERP 代理会流式传输上传内容，避免自动重试造成重复文件。
 
+上面的 3001 用于本地开发。当前服务器正式 H5 使用 3005，正式 ERP 的 `MEDIA_SERVICE_URL` 填 `http://127.0.0.1:3005`；3001 已由飞书签名服务使用。
+
 账号数据保存在素材数据库 `h5_accounts` 表，通过 ERP 页面统一管理。**生产配置 MySQL 时可使用宝塔 ERP 所在的同一个 MySQL 服务，并单独创建素材库和专用数据库账号。**没有复制 H5 登录账号到 ERP 员工 `users` 表。独立库便于隔离表名与权限，ERP 页面通过后端桥接访问。需要使用现有 ERP 数据库时，设置同一数据库名即可，部署前确认无同名 `assets`、`h5_accounts` 表。
 
 重复应用接入（仅在目标项目结构一致时）：
@@ -87,6 +91,8 @@ node scripts/apply-erp.mjs /path/to/huiyi-console-tpl
 
 ```dotenv
 NODE_ENV=production
+HOST=127.0.0.1
+PORT=3005
 PUBLIC_ORIGIN=https://h5kanban.geeksdom.com.cn
 ERP_ORIGIN=https://www.geeksdom.com.cn
 DB_CLIENT=mysql
@@ -101,7 +107,7 @@ SEED_DEMO=false
 `ADMIN_PASSWORD` 至少12位、`SESSION_SECRET` 至少32位，setup 已生成；保留随机 `ERP_SERVICE_KEY`，在 ERP 后端配置对应的 `MEDIA_SERVICE_KEY`。先备份数据库与密码加密密钥。后端启动时会创建素材表和账号表，给已有 `assets` 表补齐多选分类字段、OSS 字段与去重索引，给 `h5_accounts` 幂等增加 `passwordEncrypted` 列。旧素材的单个类型、系列和型号继续可用，无需重填。用于首次启动或升级的数据库账号需具备 `CREATE`、`ALTER`、`INDEX` 权限。升级密码查看功能时需同时更新并重启素材服务和 ERP 后端桥接路由，再更新两个前端。
 
 4. 源码部署先运行 `npm run build`；使用已构建的上传包可跳过构建。使用宝塔 Node 项目管理运行 `npm run start:production`，或在项目目录执行 `pm2 start deploy/ecosystem.config.cjs`。运行目录必须为项目根目录，让 `.env.production`、`public/`、`uploads/` 和打包文件正确定位。
-5. 宝塔新增网站 `h5kanban.geeksdom.com.cn`，配置 HTTPS 自动续期证书，使用 `deploy/nginx.conf.example` 转发到本机3001。**不要把 uploads 或 public/demo 单独配置成不校验登录的静态站点。**端口3001与MySQL只允许本机访问。
+5. 宝塔新增网站 `h5kanban.geeksdom.com.cn`，配置 HTTPS 自动续期证书，使用 `deploy/nginx.conf.example` 转发到本机3005。**不要把 uploads 或 public/demo 单独配置成不校验登录的静态站点。**端口3005与MySQL只允许本机访问。
 6. ERP 所在 Nginx 也需提高 `client_max_body_size 210m` 和上传请求超时到600秒；默认小限制会在请求到达接口前拒绝大视频。ERP 前端重新构建发布，重启 ERP 后端使新增路由和密钥生效。
 7. 登录 ERP，在「H5登录信息」创建访问账号，在「素材管理」上传并发布，用该账号登录素材站检查 PC 和手机。
 

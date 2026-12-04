@@ -19,7 +19,7 @@
 
 不要把 `.env.production` 中的密码和密钥发到聊天或提交到源码仓库。若线上已有账号与素材，升级时沿用原服务的 `PASSWORD_ENCRYPTION_KEY`、`SESSION_SECRET`、`ERP_SERVICE_KEY` 以及管理员密码，避免已有账号密码无法解密或 ERP 桥接失效。
 
-宝塔 Node 项目的启动命令选择 `npm run start:production`，运行目录为 `/www/wwwroot/grxplore-assets`，项目端口为 `3001`。使用 PM2 时，`deploy/ecosystem.config.cjs` 已指定 `APP_ENV=production`，会读取 `.env.production`。正式环境运行 HTTPS，Node 端口只由本机反向代理访问。
+宝塔 Node 项目的启动命令选择 `npm run start:production`，运行目录为 `/www/wwwroot/grxplore-assets`，项目端口为 `3005`。服务器上的 3001 已由飞书签名服务使用。使用 PM2 时，`deploy/ecosystem.config.cjs` 已指定 `APP_ENV=production`，会读取 `.env.production`。正式环境运行 HTTPS，Node 端口只由本机反向代理访问。
 
 上传包已含前端和后端构建文件：在服务器执行 `npm install --omit=dev` 即可安装运行依赖，无需在服务器重新构建。源码改动后则应在本地构建并更新上传包。每次解压升级都保留服务器现有 `.env.production`。
 

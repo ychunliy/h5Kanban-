@@ -86,7 +86,7 @@ test('environment setup isolates credentials, preserves existing files and selec
     const productionResult = evaluate('production');
     assert.equal(productionResult.status, 0, productionResult.stderr);
     const production = JSON.parse(productionResult.stdout.trim());
-    assert.equal(production.port, 3001);
+    assert.equal(production.port, 3005);
     assert.equal(production.production, true);
     assert.equal(production.dbClient, 'mysql');
     assert.equal(production.mediaStorage, 'oss');
