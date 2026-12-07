@@ -1,5 +1,6 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { verifiedRegistration } from './helpers/registration.js';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -91,7 +92,11 @@ before(async () => {
     const response = await fetch(base + '/api/viewer/register', {
       method: 'POST',
       headers: json,
-      body: JSON.stringify({ username, password: '123456' }),
+      body: JSON.stringify({
+        username,
+        password: '123456',
+        ...(await verifiedRegistration(username)),
+      }),
     });
     assert.equal(response.status, 201);
     const headers = { ...json, Cookie: response.headers.get('set-cookie')!.split(';')[0]! };

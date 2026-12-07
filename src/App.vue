@@ -41,5 +41,7 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { ArrowUpRight } from 'lucide-vue-next';
 const route = useRoute();
-const showChrome = computed(() => !['/', '/login', '/register'].includes(route.path));
+const showChrome = computed(
+  () => !['/', '/login', '/register', '/forgot-password', '/bind-email'].includes(route.path),
+);
 </script>

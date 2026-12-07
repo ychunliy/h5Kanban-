@@ -1,5 +1,6 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { verifiedRegistration } from './helpers/registration.js';
 import { mkdtemp, rm, unlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -64,7 +65,11 @@ before(async () => {
   const response = await fetch(`${base}/api/viewer/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
-    body: JSON.stringify({ username: 'delivery-check', password: '123456' }),
+    body: JSON.stringify({
+      username: 'delivery-check',
+      password: '123456',
+      ...(await verifiedRegistration('delivery-check')),
+    }),
   });
   assert.equal(response.status, 201);
   viewer = { Cookie: response.headers.get('set-cookie')!.split(';')[0]! };
@@ -135,6 +140,8 @@ test('browser delivery checks login and publication before redirecting, supports
     }
     const downloadCall = calls.find((call) => call.key === row.ossKey && call.options.downloadName);
     assert.equal(downloadCall?.options.downloadName, row.originalName);
+    const playbackCall = calls.find((call) => call.key === row.ossKey && call.options.inlineName);
+    assert.equal(playbackCall?.options.inlineName, downloadLink.filename);
     await execute("UPDATE assets SET status='draft' WHERE id=?", [row.id]);
     assert.equal((await fetch(prepareUrl, { headers: viewer })).status, 404);
     for (const url of urls)
@@ -252,6 +259,20 @@ test('V4 delivery URLs use a public HTTPS endpoint, fixed transforms and safe at
   );
   assert.equal(playback.searchParams.has('response-content-type'), false);
   assert.equal(playback.searchParams.get('response-content-disposition'), 'inline');
+  const namedPlayback = new URL(
+    await storage.signedUrl!('Videos/a.mp4', {
+      mime: 'video/mp4',
+      inlineName: 'Lifestyle_GR-Pro_GR-MT7+GR-MT13_展会_OFF.mp4',
+    }),
+  );
+  assert.equal(namedPlayback.searchParams.get('x-oss-expires'), '3600');
+  const inlineDisposition = namedPlayback.searchParams.get('response-content-disposition')!;
+  assert.ok(inlineDisposition.startsWith('inline;'));
+  assert.ok(
+    inlineDisposition.includes(
+      `filename*=UTF-8''${encodeURIComponent('Lifestyle_GR-Pro_GR-MT7+GR-MT13_展会_OFF.mp4')}`,
+    ),
+  );
   assert.equal(snapshot.searchParams.has('response-content-type'), false);
   assert.equal(snapshot.searchParams.get('x-oss-expires'), '300');
   assert.equal(snapshot.searchParams.get('x-oss-process'), 'video/snapshot,t_0,f_jpg,w_480,m_fast');

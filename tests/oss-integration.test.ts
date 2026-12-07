@@ -1,5 +1,6 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { verifiedRegistration } from './helpers/registration.js';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -94,6 +95,7 @@ before(async () => {
     headers: { ...content, 'X-Requested-With': 'GRXMedia' },
     body: JSON.stringify({
       username: 'oss-viewer',
+      ...(await verifiedRegistration('oss-viewer')),
       displayName: '素材库访客',
       password: '123456',
       confirmPassword: '123456',

@@ -41,13 +41,23 @@
             :class="{ spinning: loading }"
           />
         </button>
-        <button
-          class="ref-icon ref-logout"
-          :aria-label="t('common.logout')"
-          @click="logout"
-        >
-          <LogOut :size="16" />
-        </button>
+        <div class="ref-account-actions">
+          <RouterLink
+            v-if="!emailVerified"
+            class="ref-icon"
+            to="/bind-email"
+            :aria-label="t('auth.bindEmail')"
+            :title="t('auth.bindEmail')"
+            ><Mail :size="16"
+          /></RouterLink>
+          <button
+            class="ref-icon ref-logout"
+            :aria-label="t('common.logout')"
+            @click="logout"
+          >
+            <LogOut :size="16" />
+          </button>
+        </div>
       </div>
       <nav
         class="ref-breadcrumb"
@@ -308,6 +318,7 @@ import {
   X,
   FolderOpen,
   LogOut,
+  Mail,
 } from 'lucide-vue-next';
 import type { Asset, AssetPage, Catalog } from '../../shared/types';
 import { api } from '../api';
@@ -315,6 +326,16 @@ import AssetCard from '../components/AssetCard.vue';
 import AssetDetail from '../components/AssetDetail.vue';
 
 const { t } = useI18n();
+const emailVerified = ref(true);
+onMounted(async () => {
+  try {
+    emailVerified.value =
+      (await api<{ user: { emailVerified: boolean } | null }>('/api/viewer/session')).user
+        ?.emailVerified ?? true;
+  } catch {
+    /* The route guard handles authentication failures. */
+  }
+});
 const route = useRoute(),
   router = useRouter();
 const search = ref(String(route.query.q || '')),

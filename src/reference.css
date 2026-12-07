@@ -68,6 +68,11 @@
   margin-left: auto;
   background: transparent;
 }
+.ref-account-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
 .ref-breadcrumb {
   display: flex;
   align-items: center;
@@ -574,7 +579,7 @@
   }
   .ref-topbar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 32px;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 16px;
   }
   .ref-title {
@@ -603,6 +608,11 @@
   .ref-refresh {
     grid-column: 2;
     grid-row: 2;
+    justify-self: end;
+  }
+  .ref-account-actions {
+    grid-column: 2;
+    grid-row: 1;
   }
   .ref-logout {
     grid-column: 2;

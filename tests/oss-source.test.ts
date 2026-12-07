@@ -1,5 +1,6 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { verifiedRegistration } from './helpers/registration.js';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -108,7 +109,11 @@ before(async () => {
   const response = await fetch(`${base}/api/viewer/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
-    body: JSON.stringify({ username: 'source-viewer', password: '123456' }),
+    body: JSON.stringify({
+      username: 'source-viewer',
+      password: '123456',
+      ...(await verifiedRegistration('source-viewer')),
+    }),
   });
   assert.equal(response.status, 201);
   viewer = { Cookie: response.headers.get('set-cookie')!.split(';')[0]! };

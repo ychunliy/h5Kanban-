@@ -125,15 +125,7 @@
             class="ref-original"
             :aria-label="t('detail.originalDownload')"
           >
-            <h3>{{ t('detail.originalLink') }}</h3>
             <template v-if="!asset.demo && asset.url"
-              ><a
-                class="ref-original-link"
-                :href="originalLink"
-                :title="originalLink"
-                target="_blank"
-                rel="noopener noreferrer"
-                >{{ originalLink }}</a
               ><a
                 class="ref-download"
                 :href="downloadUrl || undefined"
@@ -168,26 +160,6 @@
               </a>
               <p class="ref-download-help">
                 {{ t('detail.saveHelp') }}
-              </p>
-              <div class="ref-download-fallbacks">
-                <a
-                  :href="originalLink"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >{{ t('detail.openOriginal') }}</a
-                >
-                <button
-                  type="button"
-                  @click="copyOriginalLink"
-                >
-                  {{ t('detail.copyOriginal') }}
-                </button>
-              </div>
-              <p
-                v-if="copyManually"
-                class="ref-download-help"
-              >
-                {{ t('detail.manualCopy') }}
               </p>
               <iframe
                 ref="downloadFrame"
@@ -274,8 +246,7 @@ const downloading = ref(false),
   downloadNotice = ref(''),
   downloadFailed = ref(false),
   downloadPreparing = ref(false),
-  downloadUrl = ref(''),
-  copyManually = ref(false);
+  downloadUrl = ref('');
 const downloadFrame = ref<HTMLIFrameElement>();
 const downloadFrameName = `asset-download-${props.asset.id}`;
 let noticeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -381,19 +352,7 @@ function checkDownloadResponse() {
     }
   } catch {
     // Cross-origin file transfers cannot report completion to this page.
-    // The browser owns download status; keep the visible fallback actions available.
-  }
-}
-async function copyOriginalLink() {
-  try {
-    await navigator.clipboard.writeText(originalLink.value);
-    if (disposed) return;
-    copyManually.value = false;
-    showDownloadNotice('detail.copied');
-  } catch {
-    if (disposed) return;
-    copyManually.value = true;
-    showDownloadNotice('detail.copyDenied', true);
+    // The browser owns download status.
   }
 }
 const originalLink = computed(() =>
@@ -492,19 +451,6 @@ onUnmounted(() => {
   font-size: 13px;
   line-height: 1.7;
 }
-.ref-download-fallbacks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 18px;
-  margin-top: 10px;
-  font-size: 13px;
-}
-.ref-download-fallbacks a,
-.ref-download-fallbacks button {
-  padding: 4px 0;
-  color: #2563eb;
-  text-decoration: underline;
-}
 .download-notice {
   position: fixed;
   top: 20px;
@@ -547,8 +493,7 @@ onUnmounted(() => {
   color: #b91c1c;
 }
 @media (max-width: 767px) {
-  .ref-download-help,
-  .ref-download-fallbacks {
+  .ref-download-help {
     font-size: 15px;
   }
   .download-notice {

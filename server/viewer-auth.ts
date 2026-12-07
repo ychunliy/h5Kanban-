@@ -7,6 +7,14 @@ import { config } from './config.js';
 import { execute, query, type Row } from './database.js';
 import { equal, isAdmin, requireAdmin } from './auth.js';
 import { decryptPassword, encryptPassword } from './password-vault.js';
+import type { EmailSender } from './email.js';
+import {
+  emailSchema,
+  codeSchema,
+  issueEmailCode,
+  consumeEmailCode,
+  EmailCodeError,
+} from './email-codes.js';
 const scryptAsync = promisify(scrypt);
 export async function hashPassword(password: string) {
   const salt = randomBytes(16).toString('hex');
@@ -72,6 +80,8 @@ function account(row: Row) {
     createdAt,
     updatedAt,
     enabled: !!Number(row.enabled),
+    email: row.email || null,
+    emailVerified: !!row.emailVerifiedAt,
   };
 }
 function adminAccount(row: Row) {
@@ -94,6 +104,8 @@ const registrationSchema = accountSchema
   .pick({ username: true, displayName: true })
   .extend({
     password: passwordSchema,
+    email: emailSchema,
+    ...codeSchema.shape,
     confirmPassword: z.string().max(128).optional(),
   })
   .refine(
@@ -109,7 +121,135 @@ function setViewerCookie(res: Response, row: Row) {
     path: '/',
   });
 }
-export function mountViewerAuth(app: Express) {
+async function checkIdentity(username: string, email: string, exceptId = '') {
+  const [conflict] = await query(
+    'SELECT id FROM h5_accounts WHERE id<>? AND (LOWER(username)=? OR LOWER(email)=? OR LOWER(username)=? OR LOWER(email)=?)',
+    [exceptId, username, email, email, username],
+  );
+  if (conflict) throw new EmailCodeError(409, '用户名或邮箱已被使用，请更换后重试');
+}
+export function mountViewerAuth(app: Express, emailSender?: EmailSender) {
+  const mailLimit = rateLimit({
+    windowMs: 3600_000,
+    limit: 20,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: { message: '验证码发送过于频繁，请稍后重试' },
+  });
+  const verificationLimit = rateLimit({
+    windowMs: 15 * 60_000,
+    limit: 20,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: { message: '验证尝试过多，请稍后重试' },
+  });
+  app.post('/api/viewer/register/code', mailLimit, async (req, res) => {
+    const input = z
+      .object({ username: accountSchema.shape.username, email: emailSchema })
+      .parse(req.body);
+    await checkIdentity(input.username, input.email);
+    res.json(await issueEmailCode(emailSender, 'register', input.email));
+  });
+  app.post('/api/viewer/password/code', mailLimit, async (req, res) => {
+    const input = z
+      .object({ username: accountSchema.shape.username, email: emailSchema })
+      .parse(req.body);
+    const [row] = await query(
+      'SELECT * FROM h5_accounts WHERE username=? AND email=? AND emailVerifiedAt IS NOT NULL AND enabled=1',
+      [input.username, input.email],
+    );
+    // Identical responses for missing, disabled and unmatched accounts.
+    res.json(
+      await issueEmailCode(
+        emailSender,
+        'reset',
+        input.email,
+        row ? { id: row.id, sessionVersion: Number(row.sessionVersion) } : undefined,
+        !!row,
+      ),
+    );
+  });
+  app.post('/api/viewer/password/reset', verificationLimit, async (req, res) => {
+    const input = z
+      .object({
+        username: accountSchema.shape.username,
+        email: emailSchema,
+        password: passwordSchema,
+        ...codeSchema.shape,
+      })
+      .parse(req.body);
+    const [row] = await query(
+      'SELECT * FROM h5_accounts WHERE username=? AND email=? AND emailVerifiedAt IS NOT NULL AND enabled=1',
+      [input.username, input.email],
+    );
+    if (!row) throw new EmailCodeError(400, '验证码无效或已过期，请重新获取');
+    await consumeEmailCode(input.challengeId, input.code, 'reset', input.email, {
+      id: row.id,
+      sessionVersion: Number(row.sessionVersion),
+    });
+    const hash = await hashPassword(input.password);
+    const changed = await execute(
+      'UPDATE h5_accounts SET passwordHash=?,passwordEncrypted=?,sessionVersion=sessionVersion+1,updatedAt=? WHERE id=? AND sessionVersion=? AND email=? AND enabled=1',
+      [
+        hash,
+        encryptPassword(input.password),
+        new Date().toISOString(),
+        row.id,
+        row.sessionVersion,
+        input.email,
+      ],
+    );
+    if (!changed) throw new EmailCodeError(400, '验证码无效或已过期，请重新获取');
+    res.clearCookie('grx_viewer', { path: '/' });
+    res.json({ ok: true });
+  });
+  app.post('/api/viewer/email/code', mailLimit, async (req, res) => {
+    const row = await getViewer(req);
+    if (!row) {
+      res.status(401).json({ message: '请先登录素材库' });
+      return;
+    }
+    if (row.emailVerifiedAt)
+      throw new EmailCodeError(409, '此账号已绑定邮箱，如需更换请联系管理员');
+    const input = z.object({ email: emailSchema, password: passwordSchema }).parse(req.body);
+    if (!(await verifyPassword(input.password, row.passwordHash)))
+      throw new EmailCodeError(400, '当前密码不正确');
+    await checkIdentity(row.username, input.email, row.id);
+    res.json(
+      await issueEmailCode(emailSender, 'bind', input.email, {
+        id: row.id,
+        sessionVersion: Number(row.sessionVersion),
+      }),
+    );
+  });
+  app.post('/api/viewer/email/bind', verificationLimit, async (req, res) => {
+    const row = await getViewer(req);
+    if (!row) {
+      res.status(401).json({ message: '请先登录素材库' });
+      return;
+    }
+    if (row.emailVerifiedAt)
+      throw new EmailCodeError(409, '此账号已绑定邮箱，如需更换请联系管理员');
+    const input = z.object({ email: emailSchema, ...codeSchema.shape }).parse(req.body);
+    await checkIdentity(row.username, input.email, row.id);
+    await consumeEmailCode(input.challengeId, input.code, 'bind', input.email, {
+      id: row.id,
+      sessionVersion: Number(row.sessionVersion),
+    });
+    const now = new Date().toISOString();
+    try {
+      const changed = await execute(
+        'UPDATE h5_accounts SET email=?,emailVerifiedAt=?,updatedAt=? WHERE id=? AND sessionVersion=? AND emailVerifiedAt IS NULL AND enabled=1',
+        [input.email, now, now, row.id, row.sessionVersion],
+      );
+      if (!changed) throw new EmailCodeError(400, '验证码无效或已过期，请重新获取');
+    } catch (error) {
+      if (/(UNIQUE|Duplicate entry)/i.test(String(error)))
+        throw new EmailCodeError(409, '用户名或邮箱已被使用，请更换后重试');
+      throw error;
+    }
+    res.json({ ok: true });
+  });
   app.get('/api/viewer/session', async (req, res) => {
     const user = await getViewer(req);
     res.json({ authenticated: !!user, user: user ? account(user) : null });
@@ -129,17 +269,21 @@ export function mountViewerAuth(app: Express) {
         return;
       }
       const input = registrationSchema.parse(req.body);
+      await checkIdentity(input.username, input.email);
+      await consumeEmailCode(input.challengeId, input.code, 'register', input.email);
       const id = randomUUID(),
         now = new Date().toISOString();
       try {
         await execute(
-          'INSERT INTO h5_accounts (id,username,displayName,passwordHash,passwordEncrypted,enabled,sessionVersion,remark,lastLoginAt,createdAt,updatedAt) VALUES (?,?,?,?,?,1,1,?,?,?,?)',
+          'INSERT INTO h5_accounts (id,username,displayName,passwordHash,passwordEncrypted,email,emailVerifiedAt,enabled,sessionVersion,remark,lastLoginAt,createdAt,updatedAt) VALUES (?,?,?,?,?,?,?,1,1,?,?,?,?)',
           [
             id,
             input.username,
             input.displayName || input.username,
             await hashPassword(input.password),
             encryptPassword(input.password),
+            input.email,
+            now,
             '用户自主注册',
             now,
             now,
@@ -173,11 +317,13 @@ export function mountViewerAuth(app: Express) {
         return;
       }
       const input = z
-        .object({ username: z.string().trim().max(80), password: z.string().max(128) })
+        .object({ username: z.string().trim().max(254), password: z.string().max(128) })
         .parse(req.body);
-      const [row] = await query('SELECT * FROM h5_accounts WHERE username=?', [
-        input.username.toLowerCase(),
-      ]);
+      const rows = await query(
+        'SELECT * FROM h5_accounts WHERE LOWER(username)=? OR (email=? AND emailVerifiedAt IS NOT NULL)',
+        [input.username.toLowerCase(), input.username.toLowerCase()],
+      );
+      const row = rows.length === 1 ? rows[0] : undefined;
       // Perform the same expensive hash operation for unknown and known usernames.
       const valid = await verifyPassword(
         input.password,
@@ -205,11 +351,12 @@ export function mountViewerAuth(app: Express) {
     const q = `%${String(req.query.q || '')
       .toLowerCase()
       .slice(0, 100)}%`;
-    const where = ' WHERE (LOWER(username) LIKE ? OR LOWER(displayName) LIKE ?)';
-    const [count] = await query(`SELECT COUNT(*) AS total FROM h5_accounts${where}`, [q, q]);
+    const where =
+      ' WHERE (LOWER(username) LIKE ? OR LOWER(displayName) LIKE ? OR LOWER(email) LIKE ?)';
+    const [count] = await query(`SELECT COUNT(*) AS total FROM h5_accounts${where}`, [q, q, q]);
     const rows = await query(
       `SELECT * FROM h5_accounts${where} ORDER BY createdAt DESC LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`,
-      [q, q],
+      [q, q, q],
     );
     res.json({ items: rows.map(adminAccount), total: Number(count!.total), page, pageSize });
   });
@@ -239,6 +386,7 @@ export function mountViewerAuth(app: Express) {
   app.post('/api/admin/h5-accounts', requireAdmin, async (req, res) => {
     const values = accountSchema.parse(req.body),
       password = passwordSchema.parse(req.body.password);
+    await checkIdentity(values.username, '');
     const now = new Date().toISOString(),
       id = randomUUID();
     try {
@@ -274,6 +422,7 @@ export function mountViewerAuth(app: Express) {
       return;
     }
     const values = accountSchema.parse({ ...old, enabled: !!Number(old.enabled), ...req.body });
+    await checkIdentity(values.username, old.email || '', id);
     const hash = req.body.password
       ? await hashPassword(passwordSchema.parse(req.body.password))
       : old.passwordHash;

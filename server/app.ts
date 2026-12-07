@@ -43,10 +43,13 @@ import { createVideoCoverCache } from './video-covers.js';
 import { createImagePreviewCache } from './image-previews.js';
 import { mountBatchDownloads } from './batch-downloads.js';
 import { assetDisplayName, assetDownloadName, originalAssetStem } from '../shared/asset-names.js';
+import { configuredEmailSender, type EmailSender } from './email.js';
+import { EmailCodeError } from './email-codes.js';
 
 export async function createApp(
   oss: OssStorage | undefined = configuredOss(),
   importSource: OssReader | undefined = configuredOssImport(oss),
+  emailSender: EmailSender | undefined = configuredEmailSender(),
 ) {
   await mkdir(config.uploadDir, { recursive: true });
   const uploadStorage = config.mediaStorage === 'oss' ? requireOss(oss) : undefined;
@@ -95,7 +98,7 @@ export async function createApp(
     res.setHeader('Cache-Control', 'private, no-store');
     next();
   });
-  mountViewerAuth(app);
+  mountViewerAuth(app, emailSender);
   app.use(['/api/assets', '/api/catalog', '/media', '/demo'], requireViewer);
   mountBatchDownloads(app, readStorage);
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
@@ -348,8 +351,16 @@ export async function createApp(
       return;
     }
     res.setHeader('Cache-Control', 'private, no-store');
+    const isCover = filename === row.coverFilename;
+    const inlineName = isCover ? undefined : assetDownloadName(row);
+    if (inlineName) {
+      res.attachment(inlineName);
+      res.set(
+        'Content-Disposition',
+        res.get('Content-Disposition')!.replace(/^attachment/, 'inline'),
+      );
+    }
     if (row.ossKey) {
-      const isCover = filename === row.coverFilename;
       const key = isCover ? row.ossCoverKey : row.ossKey;
       if (!key) {
         res.sendStatus(404);
@@ -364,7 +375,7 @@ export async function createApp(
       if (storage.signedUrl && req.method === 'GET') {
         res
           .set('Referrer-Policy', 'no-referrer')
-          .redirect(302, await storage.signedUrl(key, { mime }));
+          .redirect(302, await storage.signedUrl(key, { mime, inlineName }));
         return;
       }
       await sendOssFile(storage, req, res, key, mime);
@@ -564,7 +575,7 @@ export async function createApp(
         next(err);
         return;
       }
-      if (err instanceof MediaStorageError) {
+      if (err instanceof MediaStorageError || err instanceof EmailCodeError) {
         res.status(err.status).json({ message: err.message });
         return;
       }

@@ -71,6 +71,8 @@ export interface Catalog {
   demo: boolean;
 }
 export interface H5Account {
+  email: string | null;
+  emailVerified: boolean;
   passwordAvailable: boolean;
   id: string;
   username: string;

@@ -106,10 +106,15 @@ test(
       await new Promise<void>((resolve) => server!.once('listening', resolve));
       const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
       const admin = { 'X-ERP-Service-Key': process.env.ERP_SERVICE_KEY! };
+      const { verifiedRegistration } = await import('./helpers/registration.js');
       const register = await fetch(`${base}/api/viewer/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
-        body: JSON.stringify({ username: 'mysql-viewer', password: '123456' }),
+        body: JSON.stringify({
+          username: 'mysql-viewer',
+          password: '123456',
+          ...(await verifiedRegistration('mysql-viewer')),
+        }),
       });
       assert.equal(register.status, 201);
       const viewer = { Cookie: register.headers.get('set-cookie')!.split(';')[0]! };

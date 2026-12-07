@@ -4,6 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { Server } from 'node:http';
+import { verifiedRegistration } from './helpers/registration.js';
 const folder = await mkdtemp(path.join(tmpdir(), 'grx-media-test-'));
 process.env.SQLITE_PATH = path.join(folder, 'test.sqlite');
 process.env.UPLOAD_DIR = path.join(folder, 'uploads');
@@ -49,7 +50,11 @@ test('reject non-video ISO containers presented as MP4', () => {
   assert.equal(detectMedia(bytes)?.mime, 'video/mp4');
 });
 test('self registration validates input, creates only viewer access and appears in ERP account management', async () => {
-  const registration = { username: 'Self.Partner', password: '123456' };
+  const registration = {
+    username: 'Self.Partner',
+    password: '123456',
+    ...(await verifiedRegistration('Self.Partner')),
+  };
   const post = (body: Record<string, unknown>, extra: Record<string, string> = {}) =>
     fetch(`${base}/api/viewer/register`, {
       method: 'POST',
@@ -101,7 +106,7 @@ test('self registration validates input, creates only viewer access and appears 
   );
   response = await post({ ...registration, username: 'self.partner' });
   assert.equal(response.status, 409);
-  assert.match((await response.json()).message, /已存在/);
+  assert.match((await response.json()).message, /已被使用/);
   const adminHeaders = {
     'Content-Type': 'application/json',
     'X-Requested-With': 'GRXMedia',
@@ -140,6 +145,7 @@ test('password viewing requires admin access, follows resets and recovers legacy
   };
   const response = await post('/api/viewer/register', {
     username: 'password-view',
+    ...(await verifiedRegistration('password-view')),
     password: '123456',
   });
   assert.equal(response.status, 201);

@@ -16,6 +16,8 @@ const router = createRouter({
     { path: '/', component: Library, meta: { viewer: true } },
     { path: '/login', component: Login },
     { path: '/register', component: Login },
+    { path: '/forgot-password', component: Login },
+    { path: '/bind-email', component: Login, meta: { viewer: true } },
     { path: '/admin', component: Admin },
     { path: '/admin/h5-accounts', component: Accounts },
     { path: '/materials', redirect: '/admin' },
@@ -25,7 +27,7 @@ const router = createRouter({
 router.beforeEach(async (to, from) => {
   if (!to.meta.viewer) return;
   // Opening or reloading the library starts at Home; browsing within it keeps filters.
-  if (to.fullPath !== '/' && (from === START_LOCATION || from.path !== to.path))
+  if (to.path === '/' && to.fullPath !== '/' && (from === START_LOCATION || from.path !== to.path))
     return { path: '/', replace: true };
   try {
     const session = await api<{ authenticated: boolean }>('/api/viewer/session');

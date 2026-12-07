@@ -59,7 +59,7 @@
             <div class="search-box">
               <Search :size="17" /><input
                 v-model="q"
-                placeholder="搜索登录名，回车查询"
+                placeholder="搜索登录名或邮箱，回车查询"
                 aria-label="搜索H5账号"
               />
             </div>
@@ -100,6 +100,7 @@
             <thead>
               <tr>
                 <th>登录名</th>
+                <th>邮箱</th>
                 <th>密码</th>
                 <th>状态</th>
                 <th>最近登录</th>
@@ -113,6 +114,7 @@
                 :key="account.id"
               >
                 <td>{{ account.username }}</td>
+                <td>{{ account.email || '未绑定' }}</td>
                 <td>
                   <span>{{ account.passwordAvailable ? '••••••' : '尚未记录' }}</span
                   ><button

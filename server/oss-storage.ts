@@ -19,6 +19,7 @@ export type ImagePreviewSize = 'card' | 'detail';
 export interface MediaDeliveryOptions {
   mime: string;
   downloadName?: string;
+  inlineName?: string;
   preview?: ImagePreviewSize;
   snapshot?: boolean;
 }
@@ -224,15 +225,16 @@ export function objectReader(
           'response-cache-control': 'private, no-store',
           'x-oss-range-behavior': 'standard',
         };
-        if (options.downloadName) {
-          const name = options.downloadName.replace(/[\r\n]/g, '').slice(0, 240);
+        const filename = options.downloadName || options.inlineName;
+        if (filename) {
+          const name = filename.replace(/[\r\n]/g, '').slice(0, 240);
           const fallback = name.replace(/[^a-zA-Z0-9._ -]/g, '_') || 'download';
           const encoded = encodeURIComponent(name).replace(
             /[!'()*]/g,
             (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`,
           );
           queries['response-content-disposition'] =
-            `attachment; filename="${fallback}"; filename*=UTF-8''${encoded}`;
+            `${options.downloadName ? 'attachment' : 'inline'}; filename="${fallback}"; filename*=UTF-8''${encoded}`;
         } else queries['response-content-disposition'] = 'inline';
         if (options.preview) queries['x-oss-process'] = imagePreviewProcess(options.preview);
         else if (options.snapshot)

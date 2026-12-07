@@ -51,4 +51,12 @@ export const config = {
   mediaStorage: process.env.MEDIA_STORAGE || 'local',
   maxBytes: number(process.env.MAX_UPLOAD_MB, 200) * 1024 * 1024,
   seed: process.env.SEED_DEMO === 'true',
+  mail: {
+    host: process.env.SMTP_HOST || '',
+    port: number(process.env.SMTP_PORT, 465),
+    secure: process.env.SMTP_SECURE !== 'false',
+    user: process.env.SMTP_USER || '',
+    password: process.env.SMTP_PASSWORD || '',
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || '',
+  },
 };

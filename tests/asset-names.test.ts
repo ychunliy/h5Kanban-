@@ -216,6 +216,13 @@ test('upload and edit generate server-authoritative names and keep original file
   const download = await fetch(`${base}/api/assets/${asset.id}/download`, { headers: admin });
   assert.match(download.headers.get('content-disposition')!, /OFF_GR-MT7_9x16_R-1250-GS\.png/);
   assert.deepEqual(Buffer.from(await download.arrayBuffer()), png);
+  const playback = await fetch(`${base}${asset.url}`, { headers: admin });
+  assert.equal(playback.status, 200);
+  assert.match(
+    playback.headers.get('content-disposition')!,
+    /inline;.*OFF_GR-MT7_9x16_R-1250-GS\.png/,
+  );
+  assert.deepEqual(Buffer.from(await playback.arrayBuffer()), png);
   const [stored] = await query('SELECT * FROM assets WHERE id=?', [asset.id]);
   assert.equal(stored!.filename, asset.filename);
   assert.equal(stored!.originalName, asset.originalName);

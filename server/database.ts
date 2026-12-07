@@ -112,13 +112,40 @@ export async function initializeDatabase() {
   const accountColumns = pool
     ? await query('SHOW COLUMNS FROM h5_accounts')
     : await query('PRAGMA table_info(h5_accounts)');
-  if (!accountColumns.some((row) => (row.Field || row.name) === 'passwordEncrypted')) {
+  for (const [name, definition] of Object.entries({
+    passwordEncrypted: 'TEXT',
+    email: 'VARCHAR(254)',
+    emailVerifiedAt: 'VARCHAR(30)',
+  })) {
+    if (accountColumns.some((row) => (row.Field || row.name) === name)) continue;
     try {
-      await execute('ALTER TABLE h5_accounts ADD COLUMN passwordEncrypted TEXT');
+      await execute(`ALTER TABLE h5_accounts ADD COLUMN ${name} ${definition}`);
     } catch (error) {
       if (!/duplicate column name/i.test(String(error))) throw error;
     }
   }
+  if (pool) {
+    const indexes = await query("SHOW INDEX FROM h5_accounts WHERE Key_name='h5_accounts_email'");
+    if (!indexes.length) {
+      try {
+        await execute('CREATE UNIQUE INDEX h5_accounts_email ON h5_accounts (email)');
+      } catch (error) {
+        if (!/duplicate key name/i.test(String(error))) throw error;
+      }
+    }
+  } else {
+    await execute('CREATE UNIQUE INDEX IF NOT EXISTS h5_accounts_email ON h5_accounts (email)');
+  }
+  await execute(`CREATE TABLE IF NOT EXISTS h5_email_codes (
+    id VARCHAR(36) PRIMARY KEY, purpose VARCHAR(16) NOT NULL,
+    email VARCHAR(254) NOT NULL, accountId VARCHAR(36), sessionVersion INTEGER,
+    codeHash VARCHAR(64) NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+    createdAt BIGINT NOT NULL, expiresAt BIGINT NOT NULL
+  )`);
+  await execute(`CREATE TABLE IF NOT EXISTS h5_email_sends (
+    email VARCHAR(254) PRIMARY KEY, lastSentAt BIGINT NOT NULL,
+    windowStart BIGINT NOT NULL, sentCount INTEGER NOT NULL
+  )`);
   await backfillAssetNames();
 }
 export async function backfillAssetNames() {
