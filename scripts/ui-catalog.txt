@@ -1,0 +1,988 @@
+# UI source|English|French|Italian|German|Spanish|Japanese
+语言|Language|Langue|Lingua|Sprache|Idioma|言語
+首页|Home|Accueil|Home|Startseite|Inicio|ホーム
+产品管理|Products|Produits|Prodotti|Produkte|Productos|製品管理
+任务管理|Tasks|Tâches|Attività|Aufgaben|Tareas|タスク管理
+订单管理|Orders|Commandes|Ordini|Bestellungen|Pedidos|注文管理
+C端订单|Consumer orders|Commandes particuliers|Ordini al dettaglio|Privatkundenbestellungen|Pedidos de particulares|一般注文
+B端订单|Business orders|Commandes entreprises|Ordini aziendali|Geschäftskundenbestellungen|Pedidos de empresas|法人注文
+店铺数据|Store analytics|Analyse des boutiques|Analisi negozi|Shopstatistiken|Análisis de tiendas|店舗分析
+物流管理|Logistics|Logistique|Logistica|Logistik|Logística|物流管理
+素材管理|Asset management|Gestion des médias|Gestione risorse|Medienverwaltung|Gestión de recursos|素材管理
+登录信息|Library accounts|Comptes bibliothèque|Account libreria|Bibliothekskonten|Cuentas de biblioteca|ライブラリアカウント
+库存管理|Inventory|Stock|Inventario|Bestand|Inventario|在庫管理
+部门管理|Departments|Services|Reparti|Abteilungen|Departamentos|部署管理
+权限管理|Access management|Gestion des accès|Gestione accessi|Zugriffsverwaltung|Gestión de acceso|権限管理
+个人中心|My profile|Mon profil|Il mio profilo|Mein Profil|Mi perfil|プロフィール
+退出登录|Sign out|Déconnexion|Esci|Abmelden|Cerrar sesión|ログアウト
+登录|Sign in|Connexion|Accedi|Anmelden|Iniciar sesión|ログイン
+登录中...|Signing in…|Connexion…|Accesso…|Anmeldung…|Iniciando sesión…|ログイン中…
+欢迎登录|Welcome|Bienvenue|Benvenuto|Willkommen|Bienvenido|ようこそ
+业务管理平台|Business management|Gestion d’entreprise|Gestione aziendale|Unternehmensverwaltung|Gestión empresarial|業務管理システム
+产品 · 订单 · 物流，一站式协同管理|Products, orders and logistics in one workspace|Produits, commandes et logistique en un seul espace|Prodotti, ordini e logistica in un unico spazio|Produkte, Bestellungen und Logistik an einem Ort|Productos, pedidos y logística en un solo espacio|製品・注文・物流を一元管理
+请使用您的账号登录管理系统|Sign in with your account|Connectez-vous avec votre compte|Accedi con il tuo account|Melden Sie sich mit Ihrem Konto an|Inicia sesión con tu cuenta|アカウントでログインしてください
+用户名|Username|Nom d’utilisateur|Nome utente|Benutzername|Usuario|ユーザー名
+用户名或邮箱|Username or email|Identifiant ou e-mail|Nome utente o email|Benutzername oder E-Mail|Usuario o correo|ユーザー名またはメール
+账号|Account|Compte|Account|Konto|Cuenta|アカウント
+邮箱|Email|E-mail|Email|E-Mail|Correo electrónico|メールアドレス
+密码|Password|Mot de passe|Password|Passwort|Contraseña|パスワード
+新密码|New password|Nouveau mot de passe|Nuova password|Neues Passwort|Nueva contraseña|新しいパスワード
+确认密码|Confirm password|Confirmer le mot de passe|Conferma password|Passwort bestätigen|Confirmar contraseña|パスワード確認
+手机号|Phone number|Téléphone|Telefono|Telefonnummer|Teléfono|電話番号
+姓名|Name|Nom|Nome|Name|Nombre|氏名
+真实姓名|Full name|Nom complet|Nome completo|Vollständiger Name|Nombre completo|氏名
+角色|Role|Rôle|Ruolo|Rolle|Rol|ロール
+角色名称|Role name|Nom du rôle|Nome ruolo|Rollenname|Nombre del rol|ロール名
+角色标识|Role identifier|Identifiant du rôle|Identificativo ruolo|Rollenkennung|Identificador del rol|ロール識別子
+角色权限|Role permissions|Droits des rôles|Permessi dei ruoli|Rollenberechtigungen|Permisos de roles|ロール権限
+超级管理员|Super administrator|Super administrateur|Super amministratore|Superadministrator|Superadministrador|最高管理者
+管理员|Administrator|Administrateur|Amministratore|Administrator|Administrador|管理者
+素材管理员|Asset administrator|Administrateur médias|Amministratore risorse|Medienadministrator|Administrador de recursos|素材管理者
+普通用户|User|Utilisateur|Utente|Benutzer|Usuario|一般ユーザー
+账号管理|Accounts|Comptes|Account|Konten|Cuentas|アカウント管理
+账号状态|Account status|État du compte|Stato account|Kontostatus|Estado de la cuenta|アカウント状態
+账号数|Accounts|Comptes|Account|Konten|Cuentas|アカウント数
+等待授权|Awaiting access|En attente d’accès|In attesa di accesso|Warten auf Freigabe|Esperando acceso|権限付与待ち
+尚未授权|No access assigned|Aucun accès attribué|Nessun accesso assegnato|Kein Zugriff zugewiesen|Sin acceso asignado|未承認
+可访问模块|Accessible modules|Modules accessibles|Moduli accessibili|Zugängliche Module|Módulos accesibles|アクセス可能な機能
+模块|Module|Module|Modulo|Modul|Módulo|機能
+模块预览|Module preview|Aperçu des modules|Anteprima moduli|Modulvorschau|Vista previa de módulos|機能プレビュー
+全部权限|Full access|Tous les droits|Accesso completo|Voller Zugriff|Acceso completo|全権限
+设置权限|Set permissions|Définir les droits|Imposta permessi|Berechtigungen festlegen|Establecer permisos|権限設定
+设置角色权限|Set role permissions|Définir les droits du rôle|Imposta permessi ruolo|Rollenberechtigungen festlegen|Establecer permisos del rol|ロール権限設定
+保存权限|Save permissions|Enregistrer les droits|Salva permessi|Berechtigungen speichern|Guardar permisos|権限を保存
+此角色尚未分配模块|No modules assigned to this role|Aucun module attribué à ce rôle|Nessun modulo assegnato al ruolo|Dieser Rolle sind keine Module zugewiesen|Este rol no tiene módulos asignados|このロールに機能が割り当てられていません
+当前账号尚未分配模块，请联系管理员|No modules assigned. Contact an administrator.|Aucun module attribué. Contactez un administrateur.|Nessun modulo assegnato. Contatta un amministratore.|Keine Module zugewiesen. Administrator kontaktieren.|Sin módulos asignados. Contacta al administrador.|機能が割り当てられていません。管理者にお問い合わせください。
+管理 ERP 账号，以及每个角色可以访问的模块。|Manage ERP accounts and module access for each role.|Gérez les comptes ERP et l’accès aux modules par rôle.|Gestisci account ERP e accesso ai moduli per ruolo.|ERP-Konten und Modulzugriff je Rolle verwalten.|Gestiona cuentas ERP y acceso a módulos por rol.|ERPアカウントとロールごとの機能権限を管理します。
+勾选角色可访问的模块；未勾选的菜单和接口将禁止访问。|Select the modules this role can access.|Sélectionnez les modules accessibles à ce rôle.|Seleziona i moduli accessibili al ruolo.|Zugängliche Module für diese Rolle auswählen.|Selecciona los módulos accesibles para este rol.|このロールがアクセスできる機能を選択してください。
+权限管理仅限超级管理员。更改模块权限会立即限制后端访问；用户切换页面或刷新后，菜单同步更新。模块内原有操作权限和部门范围仍然生效。|Only super administrators can manage access. Changes apply to API access immediately; menus update on navigation or refresh. Existing operation and department restrictions still apply.|Seuls les super administrateurs gèrent les accès. Les droits API sont appliqués immédiatement et les menus à la navigation ou à l’actualisation. Les restrictions d’action et de service restent actives.|Solo i super amministratori gestiscono gli accessi. Le modifiche API sono immediate; i menu si aggiornano navigando o ricaricando. Restano validi i limiti operativi e di reparto.|Nur Superadministratoren verwalten Zugriffe. API-Änderungen gelten sofort; Menüs werden beim Navigieren oder Neuladen aktualisiert. Bestehende Aktions- und Abteilungsrechte gelten weiterhin.|Solo los superadministradores gestionan el acceso. La API aplica los cambios al instante y los menús al navegar o recargar. Siguen vigentes las restricciones de acciones y departamentos.|最高管理者のみ権限を管理できます。API権限は即時反映され、メニューはページ移動や再読み込み時に更新されます。既存の操作権限と部署範囲も適用されます。
+部门|Department|Service|Reparto|Abteilung|Departamento|部署
+所属部门|Department|Service de rattachement|Reparto di appartenenza|Zugehörige Abteilung|Departamento asignado|所属部署
+部门名称|Department name|Nom du service|Nome reparto|Abteilungsname|Nombre del departamento|部署名
+上级部门|Parent department|Service parent|Reparto superiore|Übergeordnete Abteilung|Departamento superior|上位部署
+部门管理员|Department manager|Responsable du service|Responsabile reparto|Abteilungsleiter|Responsable del departamento|部署管理者
+组织架构|Organization|Organisation|Organizzazione|Organisation|Organización|組織構成
+不选则为顶级部门|Leave empty for a top-level department|Laissez vide pour un service racine|Lascia vuoto per un reparto principale|Für oberste Ebene leer lassen|Deja vacío para un departamento principal|未選択の場合は最上位部署になります
+可稍后设置|Can be set later|Peut être défini plus tard|Impostabile in seguito|Kann später festgelegt werden|Se puede establecer después|後で設定できます
+无部门|No department|Aucun service|Nessun reparto|Keine Abteilung|Sin departamento|部署なし
+全部部门|All departments|Tous les services|Tutti i reparti|Alle Abteilungen|Todos los departamentos|すべての部署
+全部用户|All users|Tous les utilisateurs|Tutti gli utenti|Alle Benutzer|Todos los usuarios|すべてのユーザー
+（含下级部门）|(including subdepartments)|(sous-services inclus)|(inclusi sottoreparti)|(einschließlich Unterabteilungen)|(incluidos subdepartamentos)|（下位部署を含む）
+用户|User|Utilisateur|Utente|Benutzer|Usuario|ユーザー
+启用|Enable|Activer|Abilita|Aktivieren|Activar|有効
+停用|Disable|Désactiver|Disabilita|Deaktivieren|Desactivar|無効
+状态|Status|État|Stato|Status|Estado|状態
+操作|Actions|Actions|Azioni|Aktionen|Acciones|操作
+操作人|Operator|Opérateur|Operatore|Bearbeiter|Operador|操作担当者
+查看|View|Voir|Visualizza|Ansehen|Ver|表示
+编辑|Edit|Modifier|Modifica|Bearbeiten|Editar|編集
+删除|Delete|Supprimer|Elimina|Löschen|Eliminar|削除
+新增|Add|Ajouter|Aggiungi|Hinzufügen|Añadir|追加
+添加|Add|Ajouter|Aggiungi|Hinzufügen|Añadir|追加
+创建|Create|Créer|Crea|Erstellen|Crear|作成
+保存|Save|Enregistrer|Salva|Speichern|Guardar|保存
+保存修改|Save changes|Enregistrer les modifications|Salva modifiche|Änderungen speichern|Guardar cambios|変更を保存
+保存账号|Save account|Enregistrer le compte|Salva account|Konto speichern|Guardar cuenta|アカウントを保存
+取消|Cancel|Annuler|Annulla|Abbrechen|Cancelar|キャンセル
+确定|Confirm|Confirmer|Conferma|Bestätigen|Confirmar|確認
+确认|Confirm|Confirmer|Conferma|Bestätigen|Confirmar|確認
+关闭|Close|Fermer|Chiudi|Schließen|Cerrar|閉じる
+重试|Retry|Réessayer|Riprova|Erneut versuchen|Reintentar|再試行
+刷新|Refresh|Actualiser|Aggiorna|Aktualisieren|Actualizar|更新
+搜索|Search|Rechercher|Cerca|Suchen|Buscar|検索
+查询|Search|Rechercher|Cerca|Suchen|Buscar|検索
+返回列表|Back to list|Retour à la liste|Torna all’elenco|Zurück zur Liste|Volver a la lista|一覧へ戻る
+详情|Details|Détails|Dettagli|Details|Detalles|詳細
+预览|Preview|Aperçu|Anteprima|Vorschau|Vista previa|プレビュー
+全部|All|Tout|Tutti|Alle|Todos|すべて
+全部状态|All statuses|Tous les états|Tutti gli stati|Alle Status|Todos los estados|すべての状態
+是|Yes|Oui|Sì|Ja|Sí|はい
+否|No|Non|No|Nein|No|いいえ
+未知|Unknown|Inconnu|Sconosciuto|Unbekannt|Desconocido|不明
+未设置|Not set|Non défini|Non impostato|Nicht festgelegt|Sin establecer|未設定
+未绑定|Not linked|Non associé|Non collegato|Nicht verknüpft|Sin vincular|未連携
+尚未记录|Not recorded|Non enregistré|Non registrato|Nicht erfasst|Sin registrar|未記録
+尚未登录|Never signed in|Jamais connecté|Mai effettuato accesso|Noch nie angemeldet|Nunca inició sesión|ログイン履歴なし
+未登录|Not signed in|Non connecté|Non connesso|Nicht angemeldet|Sin sesión|未ログイン
+最后登录|Last sign-in|Dernière connexion|Ultimo accesso|Letzte Anmeldung|Último acceso|最終ログイン
+最近登录|Last sign-in|Dernière connexion|Ultimo accesso|Letzte Anmeldung|Último acceso|最終ログイン
+创建时间|Created at|Date de création|Data creazione|Erstellt am|Fecha de creación|作成日時
+更新时间|Updated at|Mis à jour le|Ultimo aggiornamento|Aktualisiert am|Actualizado el|更新日時
+最后更新|Last updated|Dernière mise à jour|Ultimo aggiornamento|Zuletzt aktualisiert|Última actualización|最終更新
+描述|Description|Description|Descrizione|Beschreibung|Descripción|説明
+说明|Description|Description|Descrizione|Beschreibung|Descripción|説明
+备注|Notes|Notes|Note|Notizen|Notas|備考
+备注（1）|Notes (1)|Notes (1)|Note (1)|Notizen (1)|Notas (1)|備考（1）
+备注（2）|Notes (2)|Notes (2)|Note (2)|Notizen (2)|Notas (2)|備考（2）
+排序|Sort order|Ordre de tri|Ordinamento|Sortierung|Orden|表示順
+提示|Notice|Information|Avviso|Hinweis|Aviso|お知らせ
+警告|Warning|Avertissement|Avviso|Warnung|Advertencia|警告
+删除确认|Confirm deletion|Confirmer la suppression|Conferma eliminazione|Löschen bestätigen|Confirmar eliminación|削除確認
+确定删除|Delete|Supprimer|Elimina|Löschen|Eliminar|削除する
+确认操作|Confirm action|Confirmer l’action|Conferma azione|Aktion bestätigen|Confirmar acción|操作確認
+退出确认|Confirm sign-out|Confirmer la déconnexion|Conferma uscita|Abmelden bestätigen|Confirmar cierre de sesión|ログアウト確認
+确定要退出登录吗？|Sign out now?|Se déconnecter ?|Vuoi uscire?|Jetzt abmelden?|¿Cerrar sesión?|ログアウトしますか？
+确定要停用该用户吗？|Disable this user?|Désactiver cet utilisateur ?|Disabilitare questo utente?|Diesen Benutzer deaktivieren?|¿Desactivar este usuario?|このユーザーを無効にしますか？
+确定要启用该用户吗？|Enable this user?|Activer cet utilisateur ?|Abilitare questo utente?|Diesen Benutzer aktivieren?|¿Activar este usuario?|このユーザーを有効にしますか？
+确定{p0}账号 {p1}？|{p0} account {p1}?|{p0} le compte {p1} ?|{p0} l’account {p1}?|Konto {p1}: {p0}?|¿{p0} la cuenta {p1}?|アカウント {p1} を「{p0}」にしますか？
+确定{p0}账号「{p1}」？|{p0} account {p1}?|{p0} le compte {p1} ?|{p0} l’account {p1}?|Konto {p1}: {p0}?|¿{p0} la cuenta {p1}?|アカウント {p1} を「{p0}」にしますか？
+确定删除用户「{p0}」吗？此操作无法撤销。|Delete user {p0}? This cannot be undone.|Supprimer {p0} ? Action irréversible.|Eliminare {p0}? Operazione irreversibile.|Benutzer {p0} löschen? Dies kann nicht rückgängig gemacht werden.|¿Eliminar a {p0}? No se puede deshacer.|ユーザー {p0} を削除しますか？元に戻せません。
+确定删除角色“{p0}”？|Delete role {p0}?|Supprimer le rôle {p0} ?|Eliminare il ruolo {p0}?|Rolle {p0} löschen?|¿Eliminar el rol {p0}?|ロール {p0} を削除しますか？
+确定删除部门「{p0}」吗？部门下存在用户或子部门时无法删除。|Delete department {p0}? Remove its users and subdepartments first.|Supprimer le service {p0} ? Retirez d’abord ses utilisateurs et sous-services.|Eliminare il reparto {p0}? Rimuovi prima utenti e sottoreparti.|Abteilung {p0} löschen? Zuerst Benutzer und Unterabteilungen entfernen.|¿Eliminar {p0}? Primero elimina sus usuarios y subdepartamentos.|部署 {p0} を削除しますか？所属ユーザーや下位部署がある場合は削除できません。
+编辑 / 重置密码|Edit / reset password|Modifier / réinitialiser|Modifica / reimposta password|Bearbeiten / Passwort zurücksetzen|Editar / restablecer contraseña|編集／パスワード再設定
+重置密码（留空不修改）|Reset password (leave blank to keep)|Réinitialiser (vide pour conserver)|Reimposta password (vuoto per mantenere)|Passwort zurücksetzen (leer: beibehalten)|Restablecer contraseña (vacío: conservar)|パスワード再設定（空欄で変更なし）
+留空则不修改密码|Leave blank to keep password|Laissez vide pour conserver|Lascia vuoto per mantenere|Leer lassen, um Passwort beizubehalten|Deja vacío para conservar|空欄の場合は変更しません
+留空保留原密码|Leave blank to keep password|Laissez vide pour conserver|Lascia vuoto per mantenere|Leer lassen, um Passwort beizubehalten|Deja vacío para conservar|空欄の場合は変更しません
+至少6位|At least 6 characters|Au moins 6 caractères|Almeno 6 caratteri|Mindestens 6 Zeichen|Al menos 6 caracteres|6文字以上
+两次输入的密码不一致|Passwords do not match|Les mots de passe diffèrent|Le password non coincidono|Passwörter stimmen nicht überein|Las contraseñas no coinciden|パスワードが一致しません
+邮箱格式不正确|Invalid email address|Adresse e-mail invalide|Email non valida|Ungültige E-Mail-Adresse|Correo no válido|メールアドレスの形式が正しくありません
+请输入正确的邮箱格式|Enter a valid email address|Saisissez un e-mail valide|Inserisci un’email valida|Gültige E-Mail-Adresse eingeben|Introduce un correo válido|有効なメールアドレスを入力してください
+密码至少6位|Password must contain at least 6 characters|Le mot de passe doit contenir au moins 6 caractères|La password deve contenere almeno 6 caratteri|Das Passwort muss mindestens 6 Zeichen enthalten|La contraseña debe tener al menos 6 caracteres|パスワードは6文字以上にしてください
+密码至少需要6位|Password must contain at least 6 characters|Le mot de passe doit contenir au moins 6 caractères|La password deve contenere almeno 6 caratteri|Das Passwort muss mindestens 6 Zeichen enthalten|La contraseña debe tener al menos 6 caracteres|パスワードは6文字以上にしてください
+用户名长度在 3 到 20 个字符|Username must be 3–20 characters|Le nom doit contenir 3 à 20 caractères|Il nome deve contenere 3–20 caratteri|Benutzername muss 3–20 Zeichen enthalten|El usuario debe tener entre 3 y 20 caracteres|ユーザー名は3～20文字にしてください
+3到20位小写英文、数字或下划线，以字母开头|3–20 lowercase letters, digits or underscores; start with a letter|3 à 20 lettres minuscules, chiffres ou tirets bas ; commencez par une lettre|3–20 lettere minuscole, cifre o trattini bassi; inizia con una lettera|3–20 Kleinbuchstaben, Ziffern oder Unterstriche; mit Buchstaben beginnen|3–20 letras minúsculas, números o guiones bajos; empieza con letra|小文字英字・数字・_の3～20文字、先頭は英字
+例如 material_team|For example: material_team|Exemple : material_team|Esempio: material_team|Beispiel: material_team|Ejemplo: material_team|例：material_team
+字母、数字、_、.、@、-|Letters, numbers, _, ., @, -|Lettres, chiffres, _, ., @, -|Lettere, numeri, _, ., @, -|Buchstaben, Ziffern, _, ., @, -|Letras, números, _, ., @, -|英数字、_、.、@、-
+登录已失效，请重新登录|Session expired. Sign in again.|Session expirée. Reconnectez-vous.|Sessione scaduta. Accedi di nuovo.|Sitzung abgelaufen. Erneut anmelden.|Sesión caducada. Inicia sesión de nuevo.|セッションが切れました。再ログインしてください。
+用户名/邮箱或密码错误|Incorrect username, email or password|Identifiant, e-mail ou mot de passe incorrect|Nome utente, email o password errati|Benutzername, E-Mail oder Passwort falsch|Usuario, correo o contraseña incorrectos|ユーザー名・メールまたはパスワードが違います
+网络连接失败，请检查后端服务是否启动|Connection failed. Check the server.|Connexion impossible. Vérifiez le serveur.|Connessione non riuscita. Controlla il server.|Verbindung fehlgeschlagen. Server prüfen.|Error de conexión. Comprueba el servidor.|接続できません。サーバーを確認してください。
+登录接口不存在，请检查后端配置|Sign-in service not found. Check the server configuration.|Service de connexion introuvable. Vérifiez la configuration.|Servizio di accesso non trovato. Verifica la configurazione.|Anmeldedienst nicht gefunden. Serverkonfiguration prüfen.|Servicio de acceso no encontrado. Revisa la configuración.|ログインサービスが見つかりません。サーバー設定を確認してください。
+服务器错误 ({p0})，请稍后重试|Server error ({p0}). Try again later.|Erreur serveur ({p0}). Réessayez plus tard.|Errore server ({p0}). Riprova più tardi.|Serverfehler ({p0}). Später erneut versuchen.|Error del servidor ({p0}). Reintenta más tarde.|サーバーエラー（{p0}）。後で再試行してください。
+请求超时，请检查网络连接|Request timed out. Check your connection.|Délai dépassé. Vérifiez la connexion.|Richiesta scaduta. Controlla la connessione.|Zeitüberschreitung. Verbindung prüfen.|Tiempo agotado. Comprueba la conexión.|タイムアウトしました。接続を確認してください。
+请求超时，请稍后重试|Request timed out. Try again later.|Délai dépassé. Réessayez plus tard.|Richiesta scaduta. Riprova più tardi.|Zeitüberschreitung. Später erneut versuchen.|Tiempo agotado. Reintenta más tarde.|タイムアウトしました。後で再試行してください。
+操作失败，请稍后重试|Action failed. Try again later.|Échec de l’action. Réessayez plus tard.|Operazione non riuscita. Riprova più tardi.|Aktion fehlgeschlagen. Später erneut versuchen.|Error en la acción. Reintenta más tarde.|操作に失敗しました。後で再試行してください。
+确认{p0}|Confirm {p0}|Confirmer {p0}|Conferma {p0}|{p0} bestätigen|Confirmar {p0}|{p0}を確認
+搜索用户名、邮箱或手机号|Search username, email or phone|Rechercher nom, e-mail ou téléphone|Cerca nome, email o telefono|Name, E-Mail oder Telefon suchen|Buscar usuario, correo o teléfono|ユーザー名・メール・電話番号で検索
+用户名 / 邮箱 / 手机号|Username / email / phone|Nom / e-mail / téléphone|Nome / email / telefono|Benutzername / E-Mail / Telefon|Usuario / correo / teléfono|ユーザー名／メール／電話番号
+控制台概览|Dashboard|Tableau de bord|Pannello di controllo|Übersicht|Panel de control|ダッシュボード
+欢迎回来！这是您的产品管理控制面板|Welcome back to your product dashboard|Bienvenue dans votre tableau de bord produits|Bentornato nel pannello prodotti|Willkommen in Ihrer Produktübersicht|Bienvenido a tu panel de productos|製品管理ダッシュボードへようこそ
+产品总数|Total products|Total des produits|Prodotti totali|Produkte gesamt|Total de productos|製品総数
+分类数量|Categories|Catégories|Categorie|Kategorien|Categorías|カテゴリ数
+有库存|In stock|En stock|Disponibile|Vorrätig|Con existencias|在庫あり
+今日更新|Updated today|Mis à jour aujourd’hui|Aggiornati oggi|Heute aktualisiert|Actualizados hoy|本日の更新
+快速操作|Quick actions|Actions rapides|Azioni rapide|Schnellaktionen|Acciones rápidas|クイック操作
+产品列表|Product list|Liste des produits|Elenco prodotti|Produktliste|Lista de productos|製品一覧
+最近更新的产品|Recently updated products|Produits récemment mis à jour|Prodotti aggiornati di recente|Kürzlich aktualisierte Produkte|Productos actualizados recientemente|最近更新された製品
+查看全部|View all|Tout voir|Visualizza tutto|Alle anzeigen|Ver todo|すべて表示
+产品分类分布|Products by category|Produits par catégorie|Prodotti per categoria|Produkte nach Kategorie|Productos por categoría|カテゴリ別製品
+库存状态统计|Inventory summary|Résumé du stock|Riepilogo inventario|Bestandsübersicht|Resumen de inventario|在庫状況
+库存不足|Low stock|Stock faible|Scorte ridotte|Niedriger Bestand|Existencias bajas|在庫不足
+无库存|Out of stock|Rupture de stock|Esaurito|Nicht vorrätig|Sin existencias|在庫なし
+库存充足|Sufficient stock|Stock suffisant|Scorte sufficienti|Ausreichender Bestand|Existencias suficientes|在庫十分
+缺货|Out of stock|Rupture de stock|Esaurito|Nicht vorrätig|Agotado|欠品
+品名|Product name|Nom du produit|Nome prodotto|Produktname|Nombre del producto|品名
+产品类型|Product type|Type de produit|Tipo prodotto|Produkttyp|Tipo de producto|製品種別
+销售状态|Sales status|État des ventes|Stato vendita|Verkaufsstatus|Estado de venta|販売状態
+在售|On sale|En vente|In vendita|Im Verkauf|A la venta|販売中
+停售|Discontinued|Vente arrêtée|Fuori vendita|Verkauf eingestellt|Retirado de venta|販売停止
+预售|Preorder|Précommande|Preordine|Vorbestellung|Preventa|予約販売
+待定|Undecided|À définir|Da definire|Unentschieden|Por decidir|未定
+配件|Accessories|Accessoires|Accessori|Zubehör|Accesorios|アクセサリー
+工具|Tools|Outils|Strumenti|Werkzeuge|Herramientas|工具
+原料|Raw materials|Matières premières|Materie prime|Rohstoffe|Materias primas|原材料
+设备|Equipment|Équipement|Attrezzature|Ausrüstung|Equipamiento|設備
+基础资料|Basic information|Informations de base|Informazioni di base|Grunddaten|Información básica|基本情報
+基本信息|Basic information|Informations de base|Informazioni di base|Grunddaten|Información básica|基本情報
+产品编号|Product code|Code produit|Codice prodotto|Produktcode|Código de producto|製品コード
+系列|Series|Série|Serie|Serie|Serie|シリーズ
+系列编号|Series code|Code série|Codice serie|Seriencode|Código de serie|シリーズコード
+产品状态|Product status|État du produit|Stato prodotto|Produktstatus|Estado del producto|製品状態
+EAN码|EAN|EAN|EAN|EAN|EAN|EANコード
+美国条形码编号|US barcode|Code-barres américain|Codice a barre USA|US-Barcode|Código de barras de EE. UU.|米国バーコード
+海关编码|Customs code|Code douanier|Codice doganale|Zolltarifnummer|Código aduanero|関税コード
+产品名称|Product name|Nom du produit|Nome prodotto|Produktname|Nombre del producto|製品名
+英文产品名称|English product name|Nom anglais du produit|Nome prodotto in inglese|Englischer Produktname|Nombre del producto en inglés|製品英語名
+产品包装英文名称|English packaging name|Nom anglais de l’emballage|Nome imballaggio in inglese|Englischer Verpackungsname|Nombre del embalaje en inglés|パッケージ英語名
+型号|Model|Modèle|Modello|Modell|Modelo|型番
+价格信息|Pricing|Tarification|Prezzi|Preise|Precios|価格情報
+中国零售价|China retail price|Prix de détail Chine|Prezzo al dettaglio Cina|Einzelhandelspreis China|Precio minorista China|中国小売価格
+美国（USD）|US (USD)|États-Unis (USD)|USA (USD)|USA (USD)|EE. UU. (USD)|米国（USD）
+欧洲（€）|Europe (€)|Europe (€)|Europa (€)|Europa (€)|Europa (€)|欧州（€）
+成本|Cost|Coût|Costo|Kosten|Coste|原価
+成本（1）|Cost (1)|Coût (1)|Costo (1)|Kosten (1)|Coste (1)|原価（1）
+建议销售价|Suggested retail price|Prix de vente conseillé|Prezzo consigliato|Empfohlener Verkaufspreis|Precio de venta sugerido|推奨販売価格
+建议销售价（1）|Suggested retail price (1)|Prix conseillé (1)|Prezzo consigliato (1)|Empfohlener Preis (1)|Precio sugerido (1)|推奨販売価格（1）
+竞对参考价|Competitor price|Prix concurrent|Prezzo concorrente|Wettbewerbspreis|Precio de competencia|競合参考価格
+海外竞对参考价-美（quadlock）|US competitor price (Quad Lock)|Prix concurrent US (Quad Lock)|Prezzo concorrente USA (Quad Lock)|US-Wettbewerbspreis (Quad Lock)|Precio competidor EE. UU. (Quad Lock)|米国競合価格（Quad Lock）
+海外竞对参考价-美（sp）|US competitor price (SP)|Prix concurrent US (SP)|Prezzo concorrente USA (SP)|US-Wettbewerbspreis (SP)|Precio competidor EE. UU. (SP)|米国競合価格（SP）
+规格参数|Specifications|Caractéristiques|Specifiche|Technische Daten|Especificaciones|仕様
+适配车型|Compatible vehicles|Véhicules compatibles|Veicoli compatibili|Kompatible Fahrzeuge|Vehículos compatibles|適合車種
+产品卖点|Product highlights|Points forts|Punti di forza|Produktvorteile|Características destacadas|製品の特長
+标准配置（改进后需要修改）|Standard equipment (update after changes)|Équipement standard (à actualiser)|Dotazione standard (aggiornare dopo modifiche)|Standardausstattung (nach Änderungen aktualisieren)|Equipamiento estándar (actualizar tras cambios)|標準構成（改良後に更新）
+标准配置|Standard equipment|Équipement standard|Dotazione standard|Standardausstattung|Equipamiento estándar|標準構成
+生产工艺|Manufacturing process|Procédé de fabrication|Processo produttivo|Herstellungsverfahren|Proceso de fabricación|製造工程
+材料|Material|Matériau|Materiale|Material|Material|材質
+颜色|Color|Couleur|Colore|Farbe|Color|色
+产品净重（KG）|Net weight (kg)|Poids net (kg)|Peso netto (kg)|Nettogewicht (kg)|Peso neto (kg)|正味重量（kg）
+毛重（KG）（包含产品，包装）|Gross weight incl. packaging (kg)|Poids brut avec emballage (kg)|Peso lordo con imballaggio (kg)|Bruttogewicht inkl. Verpackung (kg)|Peso bruto con embalaje (kg)|梱包込み重量（kg）
+整箱毛重（KG）|Carton gross weight (kg)|Poids brut du carton (kg)|Peso lordo cartone (kg)|Bruttogewicht Karton (kg)|Peso bruto de caja (kg)|箱総重量（kg）
+产品净重|Net weight|Poids net|Peso netto|Nettogewicht|Peso neto|正味重量
+毛重|Gross weight|Poids brut|Peso lordo|Bruttogewicht|Peso bruto|総重量
+整箱毛重|Carton gross weight|Poids brut du carton|Peso lordo cartone|Bruttogewicht Karton|Peso bruto de caja|箱総重量
+包装信息|Packaging|Emballage|Imballaggio|Verpackung|Embalaje|梱包情報
+包装规格（MM）|Package size (mm)|Dimensions emballage (mm)|Dimensioni imballaggio (mm)|Verpackungsmaße (mm)|Dimensiones del embalaje (mm)|梱包寸法（mm）
+内小箱规格（MM）|Inner box size (mm)|Dimensions boîte intérieure (mm)|Dimensioni scatola interna (mm)|Innenkartonmaße (mm)|Dimensiones caja interior (mm)|内箱寸法（mm）
+外大箱规格（MM）|Outer carton size (mm)|Dimensions carton extérieur (mm)|Dimensioni cartone esterno (mm)|Außenkartonmaße (mm)|Dimensiones caja exterior (mm)|外箱寸法（mm）
+包装规格|Package size|Dimensions emballage|Dimensioni imballaggio|Verpackungsmaße|Dimensiones del embalaje|梱包寸法
+内小箱规格|Inner box size|Dimensions boîte intérieure|Dimensioni scatola interna|Innenkartonmaße|Dimensiones caja interior|内箱寸法
+外大箱规格|Outer carton size|Dimensions carton extérieur|Dimensioni cartone esterno|Außenkartonmaße|Dimensiones caja exterior|外箱寸法
+内箱装箱数量|Inner box quantity|Quantité boîte intérieure|Quantità scatola interna|Menge Innenkarton|Cantidad caja interior|内箱入数
+外箱装箱数量|Outer carton quantity|Quantité carton extérieur|Quantità cartone esterno|Menge Außenkarton|Cantidad caja exterior|外箱入数
+装箱数量|Packing quantity|Quantité par carton|Quantità imballo|Verpackungsmenge|Cantidad por caja|梱包数量
+内箱SKU代码（ICS）|Inner box SKU (ICS)|SKU boîte intérieure (ICS)|SKU scatola interna (ICS)|Innenkarton-SKU (ICS)|SKU caja interior (ICS)|内箱SKU（ICS）
+外箱SKU代码(MCS)|Outer carton SKU (MCS)|SKU carton extérieur (MCS)|SKU cartone esterno (MCS)|Außenkarton-SKU (MCS)|SKU caja exterior (MCS)|外箱SKU（MCS）
+内纸箱条形码（ICB）|Inner carton barcode (ICB)|Code-barres carton intérieur (ICB)|Codice a barre cartone interno (ICB)|Innenkarton-Barcode (ICB)|Código de barras caja interior (ICB)|内箱バーコード（ICB）
+产品供应中|Supply status|État d’approvisionnement|Stato fornitura|Lieferstatus|Estado de suministro|供給状態
+供应状态|Supply status|État d’approvisionnement|Stato fornitura|Lieferstatus|Estado de suministro|供給状態
+供应中|Available|Disponible|Disponibile|Lieferbar|Disponible|供給中
+停产|Discontinued|Arrêté|Fuori produzione|Eingestellt|Descatalogado|生産終了
+待上市|Coming soon|À venir|In arrivo|Demnächst|Próximamente|発売予定
+在线产品|Active product|Produit actif|Prodotto attivo|Aktives Produkt|Producto activo|公開中
+未在线产品|Inactive product|Produit inactif|Prodotto inattivo|Inaktives Produkt|Producto inactivo|未公開
+清货待下架|Clearance|Liquidation|Liquidazione|Abverkauf|Liquidación|在庫処分
+强制淘汰|Retired|Retiré|Ritirato|Ausgemustert|Retirado|廃止
+可定制|Customizable|Personnalisable|Personalizzabile|Anpassbar|Personalizable|カスタマイズ可能
+产品图片|Product image|Image du produit|Immagine prodotto|Produktbild|Imagen del producto|製品画像
+品牌包装图片|Branded packaging image|Image emballage de marque|Immagine imballaggio del marchio|Markenverpackungsbild|Imagen del embalaje de marca|ブランド梱包画像
+上传产品图片|Upload product image|Importer une image produit|Carica immagine prodotto|Produktbild hochladen|Subir imagen del producto|製品画像をアップロード
+上传品牌包装图片|Upload packaging image|Importer une image d’emballage|Carica immagine imballaggio|Verpackungsbild hochladen|Subir imagen del embalaje|梱包画像をアップロード
+暂无产品图片|No product image|Aucune image produit|Nessuna immagine prodotto|Kein Produktbild|Sin imagen del producto|製品画像なし
+暂无品牌包装图片|No packaging image|Aucune image d’emballage|Nessuna immagine imballaggio|Kein Verpackungsbild|Sin imagen del embalaje|梱包画像なし
+保存产品|Save product|Enregistrer le produit|Salva prodotto|Produkt speichern|Guardar producto|製品を保存
+报关信息|Customs information|Informations douanières|Informazioni doganali|Zollinformationen|Información aduanera|通関情報
+导出Excel|Export Excel|Exporter Excel|Esporta Excel|Excel exportieren|Exportar Excel|Excel出力
+管理系列|Manage series|Gérer les séries|Gestisci serie|Serien verwalten|Gestionar series|シリーズ管理
+产品系列管理|Product series|Séries de produits|Serie prodotti|Produktserien|Series de productos|製品シリーズ管理
+全部系列|All series|Toutes les séries|Tutte le serie|Alle Serien|Todas las series|すべてのシリーズ
+暂无系列|No series|Aucune série|Nessuna serie|Keine Serien|Sin series|シリーズなし
+系列名称|Series name|Nom de série|Nome serie|Serienname|Nombre de serie|シリーズ名
+系列名称不能为空|Series name is required|Le nom de série est obligatoire|Il nome serie è obbligatorio|Serienname ist erforderlich|El nombre de serie es obligatorio|シリーズ名を入力してください
+按产品名称或SKU|Product name or SKU|Nom du produit ou SKU|Nome prodotto o SKU|Produktname oder SKU|Nombre del producto o SKU|製品名またはSKU
+请输入产品名称或SKU搜索|Search product name or SKU|Rechercher nom de produit ou SKU|Cerca nome prodotto o SKU|Produktname oder SKU suchen|Buscar nombre de producto o SKU|製品名またはSKUで検索
+输入新系列名称，如 MM系列|Enter a series name, e.g. MM|Nom d’une série, ex. MM|Nome della serie, es. MM|Seriennamen eingeben, z. B. MM|Nombre de serie, p. ej. MM|シリーズ名を入力（例：MM）
+确定删除系列「{p0}」吗？|Delete series {p0}?|Supprimer la série {p0} ?|Eliminare la serie {p0}?|Serie {p0} löschen?|¿Eliminar la serie {p0}?|シリーズ {p0} を削除しますか？
+确定要删除该产品吗？此操作无法撤销|Delete this product? This cannot be undone.|Supprimer ce produit ? Action irréversible.|Eliminare il prodotto? Operazione irreversibile.|Produkt löschen? Dies kann nicht rückgängig gemacht werden.|¿Eliminar este producto? No se puede deshacer.|この製品を削除しますか？元に戻せません。
+修改成功，已同步更新 {p0} 个产品|Updated {p0} products|{p0} produits mis à jour|{p0} prodotti aggiornati|{p0} Produkte aktualisiert|{p0} productos actualizados|{p0}件の製品を更新しました
+仅支持 jpg/png/webp 格式的图片|Only JPG, PNG and WebP images are supported|Images JPG, PNG et WebP uniquement|Solo immagini JPG, PNG e WebP|Nur JPG-, PNG- und WebP-Bilder|Solo imágenes JPG, PNG y WebP|JPG・PNG・WebP画像のみ対応
+图片大小不能超过 5MB|Image must be smaller than 5 MB|L’image doit faire moins de 5 Mo|L’immagine deve essere inferiore a 5 MB|Bild muss kleiner als 5 MB sein|La imagen debe ser menor de 5 MB|画像は5MB以下にしてください
+入库|Stock in|Entrée en stock|Carico|Wareneingang|Entrada|入庫
+出库|Stock out|Sortie de stock|Scarico|Warenausgang|Salida|出庫
+入库登记|Stock entry|Enregistrer une entrée|Registrazione carico|Wareneingang erfassen|Registrar entrada|入庫登録
+库存状态|Stock status|État du stock|Stato scorte|Bestandsstatus|Estado del inventario|在庫状態
+库存详情|Inventory details|Détails du stock|Dettagli inventario|Bestandsdetails|Detalles del inventario|在庫詳細
+所属仓库|Warehouse|Entrepôt|Magazzino|Lager|Almacén|倉庫
+仓库|Warehouse|Entrepôt|Magazzino|Lager|Almacén|倉庫
+主仓库|Main warehouse|Entrepôt principal|Magazzino principale|Hauptlager|Almacén principal|主倉庫
+备用仓库|Backup warehouse|Entrepôt secondaire|Magazzino secondario|Ersatzlager|Almacén secundario|予備倉庫
+海外仓|Overseas warehouse|Entrepôt à l’étranger|Magazzino estero|Auslandslager|Almacén exterior|海外倉庫
+当前库存|Current stock|Stock actuel|Scorte attuali|Aktueller Bestand|Existencias actuales|現在庫
+安全库存|Safety stock|Stock de sécurité|Scorta di sicurezza|Sicherheitsbestand|Existencias de seguridad|安全在庫
+锁定库存|Reserved stock|Stock réservé|Scorte riservate|Reservierter Bestand|Existencias reservadas|引当在庫
+可用库存|Available stock|Stock disponible|Scorte disponibili|Verfügbarer Bestand|Existencias disponibles|利用可能在庫
+操作数量|Quantity|Quantité|Quantità|Menge|Cantidad|操作数量
+按品名或SKU|Product name or SKU|Nom du produit ou SKU|Nome prodotto o SKU|Produktname oder SKU|Nombre del producto o SKU|品名またはSKU
+按仓库|Warehouse|Entrepôt|Magazzino|Lager|Almacén|倉庫別
+关键词|Keyword|Mot-clé|Parola chiave|Suchbegriff|Palabra clave|キーワード
+请输入关键词搜索|Search by keyword|Rechercher par mot-clé|Cerca per parola chiave|Nach Suchbegriff suchen|Buscar por palabra clave|キーワードで検索
+数量|Quantity|Quantité|Quantità|Menge|Cantidad|数量
+入库操作|Stock entry|Entrée en stock|Carico di magazzino|Wareneingang|Entrada de existencias|入庫操作
+出库操作|Stock withdrawal|Sortie de stock|Scarico di magazzino|Warenausgang|Salida de existencias|出庫操作
+订单|Order|Commande|Ordine|Bestellung|Pedido|注文
+订单号|Order number|Numéro de commande|Numero ordine|Bestellnummer|Número de pedido|注文番号
+线上订单号|Online order number|Numéro de commande en ligne|Numero ordine online|Online-Bestellnummer|Número de pedido en línea|オンライン注文番号
+订单详情|Order details|Détails de la commande|Dettagli ordine|Bestelldetails|Detalles del pedido|注文詳細
+B端订单详情|Business order details|Détails commande entreprise|Dettagli ordine aziendale|Geschäftsbestelldetails|Detalles del pedido empresarial|法人注文詳細
+订单数|Orders|Commandes|Ordini|Bestellungen|Pedidos|注文数
+订单量|Orders|Commandes|Ordini|Bestellungen|Pedidos|注文数
+订单总数|Total orders|Total des commandes|Ordini totali|Bestellungen gesamt|Total de pedidos|総注文数
+总订单|Total orders|Total des commandes|Ordini totali|Bestellungen gesamt|Total de pedidos|総注文数
+订单金额|Order amount|Montant commande|Importo ordine|Bestellbetrag|Importe del pedido|注文金額
+订单总额|Order total|Total commande|Totale ordine|Bestellsumme|Total del pedido|注文総額
+实付金额|Amount paid|Montant payé|Importo pagato|Gezahlter Betrag|Importe pagado|支払金額
+退款金额|Refund amount|Montant remboursé|Importo rimborsato|Erstattungsbetrag|Importe reembolsado|返金額
+商品件数|Item quantity|Quantité d’articles|Quantità articoli|Artikelmenge|Cantidad de artículos|商品数量
+件数|Items|Articles|Articoli|Artikel|Artículos|点数
+平台|Platform|Plateforme|Piattaforma|Plattform|Plataforma|プラットフォーム
+店铺名称|Store name|Nom de boutique|Nome negozio|Shopname|Nombre de tienda|店舗名
+店铺|Store|Boutique|Negozio|Shop|Tienda|店舗
+数据同步日期|Sync date|Date de synchronisation|Data sincronizzazione|Synchronisationsdatum|Fecha de sincronización|同期日
+归一化状态|Normalized status|État normalisé|Stato normalizzato|Normalisierter Status|Estado normalizado|標準化状態
+是否计入业绩|Included in performance|Inclus dans la performance|Incluso nei risultati|In Leistung enthalten|Incluido en resultados|業績集計対象
+计入业绩|Count in performance|Inclure dans la performance|Includi nei risultati|In Leistung einbeziehen|Incluir en resultados|業績に含める
+计入|Include|Inclure|Includi|Einbeziehen|Incluir|含める
+不计入|Exclude|Exclure|Escludi|Ausschließen|Excluir|除外
+时间进度|Timeline|Chronologie|Cronologia|Zeitverlauf|Cronología|タイムライン
+下单|Placed|Passée|Ordinato|Aufgegeben|Realizado|注文
+付款|Paid|Payée|Pagato|Bezahlt|Pagado|支払い
+发货|Shipped|Expédiée|Spedito|Versandt|Enviado|発送
+下单时间|Order date|Date de commande|Data ordine|Bestelldatum|Fecha del pedido|注文日時
+买家信息|Buyer information|Informations acheteur|Informazioni acquirente|Käuferinformationen|Información del comprador|購入者情報
+客户 / 收件人|Customer / recipient|Client / destinataire|Cliente / destinatario|Kunde / Empfänger|Cliente / destinatario|顧客／受取人
+买家账号|Buyer account|Compte acheteur|Account acquirente|Käuferkonto|Cuenta del comprador|購入者アカウント
+省份|Province|Province|Provincia|Provinz|Provincia|省・都道府県
+省份/地区|Province / region|Province / région|Provincia / regione|Provinz / Region|Provincia / región|省／地域
+金额明细|Amount breakdown|Détail des montants|Dettaglio importi|Betragsaufteilung|Desglose de importes|金額内訳
+币种|Currency|Devise|Valuta|Währung|Moneda|通貨
+运费|Shipping fee|Frais de livraison|Spese di spedizione|Versandkosten|Gastos de envío|送料
+折扣|Discount|Remise|Sconto|Rabatt|Descuento|割引
+物流信息|Shipping information|Informations de livraison|Informazioni spedizione|Versandinformationen|Información de envío|配送情報
+物流单号|Tracking number|Numéro de suivi|Numero tracciamento|Sendungsnummer|Número de seguimiento|追跡番号
+物流公司|Shipping company|Transporteur|Corriere|Versandunternehmen|Transportista|配送会社
+平台原始数据|Original platform data|Données plateforme d’origine|Dati originali piattaforma|Originale Plattformdaten|Datos originales de plataforma|プラットフォーム元データ
+展开查看原始字段（来自 {p0}）|Expand original fields (from {p0})|Afficher les champs d’origine ({p0})|Espandi campi originali (da {p0})|Originalfelder anzeigen (von {p0})|Ver campos originales (de {p0})|元フィールドを展開（{p0}）
+字段|Field|Champ|Campo|Feld|Campo|フィールド
+值|Value|Valeur|Valore|Wert|Valor|値
+订单状态|Order status|État commande|Stato ordine|Bestellstatus|Estado del pedido|注文状態
+待付款|Awaiting payment|En attente de paiement|In attesa di pagamento|Zahlung ausstehend|Pendiente de pago|支払待ち
+待发货|Awaiting shipment|En attente d’expédition|In attesa di spedizione|Versand ausstehend|Pendiente de envío|発送待ち
+已发货|Shipped|Expédié|Spedito|Versandt|Enviado|発送済み
+已完成|Completed|Terminé|Completato|Abgeschlossen|Completado|完了
+已取消|Cancelled|Annulé|Annullato|Storniert|Cancelado|キャンセル済み
+其他|Other|Autre|Altro|Sonstige|Otro|その他
+订单不存在或已被删除|Order not found or deleted|Commande introuvable ou supprimée|Ordine inesistente o eliminato|Bestellung nicht gefunden oder gelöscht|Pedido no encontrado o eliminado|注文が存在しないか削除されています
+订单号 / 客户 / 买家账号 / 物流单号 / 店铺|Order / customer / buyer / tracking / store|Commande / client / acheteur / suivi / boutique|Ordine / cliente / acquirente / tracciamento / negozio|Bestellung / Kunde / Käufer / Sendung / Shop|Pedido / cliente / comprador / seguimiento / tienda|注文番号／顧客／購入者／追跡番号／店舗
+订单 {p0}|Order {p0}|Commande {p0}|Ordine {p0}|Bestellung {p0}|Pedido {p0}|注文 {p0}
+订单备注|Order notes|Notes de commande|Note ordine|Bestellnotizen|Notas del pedido|注文備考
+业务日期|Business date|Date commerciale|Data operazione|Geschäftsdatum|Fecha comercial|取引日
+业务开始日期|Business start date|Début de période commerciale|Data inizio operazione|Geschäftsbeginn|Fecha inicial comercial|取引開始日
+业务结束日期|Business end date|Fin de période commerciale|Data fine operazione|Geschäftsende|Fecha final comercial|取引終了日
+下单开始日期|Order start date|Date de début commande|Data inizio ordine|Bestelldatum von|Fecha inicial del pedido|注文開始日
+下单结束日期|Order end date|Date de fin commande|Data fine ordine|Bestelldatum bis|Fecha final del pedido|注文終了日
+单据编号|Document number|Numéro de document|Numero documento|Belegnummer|Número de documento|伝票番号
+单据类型|Document type|Type de document|Tipo documento|Belegtyp|Tipo de documento|伝票種別
+单据状态|Document status|État du document|Stato documento|Belegstatus|Estado del documento|伝票状態
+销售业务员|Salesperson|Commercial|Commerciale|Vertriebsmitarbeiter|Vendedor|営業担当者
+业务员|Sales representative|Représentant commercial|Rappresentante vendite|Vertriebsmitarbeiter|Representante de ventas|営業担当者
+供应商|Supplier|Fournisseur|Fornitore|Lieferant|Proveedor|仕入先
+采购订单号|Purchase order number|Numéro de bon d’achat|Numero ordine acquisto|Bestellnummer Einkauf|Número de orden de compra|発注番号
+新老客户|Customer type|Type de client|Tipo cliente|Kundentyp|Tipo de cliente|顧客区分
+新客户|New customer|Nouveau client|Nuovo cliente|Neukunde|Cliente nuevo|新規顧客
+老客户|Existing customer|Client existant|Cliente esistente|Bestandskunde|Cliente existente|既存顧客
+交货方式|Delivery method|Mode de livraison|Metodo consegna|Liefermethode|Método de entrega|納品方法
+客户信息|Customer information|Informations client|Informazioni cliente|Kundeninformationen|Información del cliente|顧客情報
+客户|Customer|Client|Cliente|Kunde|Cliente|顧客
+客户名称|Customer name|Nom du client|Nome cliente|Kundenname|Nombre del cliente|顧客名
+地区|Region|Région|Regione|Region|Región|地域
+客户来源|Customer source|Origine du client|Origine cliente|Kundenquelle|Origen del cliente|顧客獲得元
+客户邮箱|Customer email|E-mail client|Email cliente|Kunden-E-Mail|Correo del cliente|顧客メール
+发货情况|Shipment status|État de livraison|Stato spedizione|Versandstatus|Estado de envío|出荷状況
+国家|Country|Pays|Paese|Land|País|国
+城市|City|Ville|Città|Stadt|Ciudad|市区町村
+收货地址|Delivery address|Adresse de livraison|Indirizzo consegna|Lieferadresse|Dirección de entrega|配送先住所
+收货人 / 电话 / 地址|Recipient / phone / address|Destinataire / téléphone / adresse|Destinatario / telefono / indirizzo|Empfänger / Telefon / Adresse|Destinatario / teléfono / dirección|受取人／電話番号／住所
+商品明细|Order items|Articles commandés|Articoli ordine|Bestellpositionen|Artículos del pedido|商品明細
+明细|Items|Articles|Articoli|Positionen|Artículos|明細
+行号|Line number|Numéro de ligne|Numero riga|Zeilennummer|Número de línea|行番号
+物料编号|Item code|Code article|Codice articolo|Artikelnummer|Código de artículo|品目コード
+物料名称|Item name|Nom de l’article|Nome articolo|Artikelname|Nombre del artículo|品目名
+规格型号|Specification / model|Spécification / modèle|Specifica / modello|Spezifikation / Modell|Especificación / modelo|仕様／型番
+销售单价|Unit sales price|Prix unitaire|Prezzo unitario|Verkaufspreis pro Einheit|Precio unitario|販売単価
+毛利|Gross profit|Marge brute|Margine lordo|Bruttogewinn|Beneficio bruto|粗利益
+毛利率|Gross margin|Taux de marge|Margine lordo|Bruttomarge|Margen bruto|粗利益率
+价税合计|Total incl. tax|Total TTC|Totale IVA inclusa|Gesamt inkl. Steuer|Total con impuestos|税込合計
+销售数量|Quantity sold|Quantité vendue|Quantità venduta|Verkaufte Menge|Cantidad vendida|販売数量
+统计口径|Reporting basis|Base de calcul|Base di calcolo|Berechnungsbasis|Base del informe|集計基準
+B 端月报销售订单|Monthly business sales orders|Commandes entreprises mensuelles|Ordini aziendali mensili|Monatliche Geschäftskundenbestellungen|Pedidos empresariales mensuales|法人月次販売注文
+单据编号 / 采购单号 / 客户 / 收货地址 / 业务员|Document / purchase order / customer / address / salesperson|Document / achat / client / adresse / commercial|Documento / acquisto / cliente / indirizzo / commerciale|Beleg / Einkauf / Kunde / Adresse / Vertrieb|Documento / compra / cliente / dirección / vendedor|伝票／発注番号／顧客／住所／営業担当
+标准订单|Standard order|Commande standard|Ordine standard|Standardbestellung|Pedido estándar|標準注文
+非标订单|Custom order|Commande sur mesure|Ordine personalizzato|Sonderbestellung|Pedido personalizado|特注注文
+样板订单|Sample order|Commande échantillon|Ordine campione|Musterbestellung|Pedido de muestra|サンプル注文
+外采订单|External purchase order|Commande d’achat externe|Ordine acquisto esterno|Externe Beschaffung|Pedido de compra externo|外部調達注文
+模具订单|Mold order|Commande de moule|Ordine stampo|Formenbestellung|Pedido de molde|金型注文
+GR订单|GR order|Commande GR|Ordine GR|GR-Bestellung|Pedido GR|GR注文
+店铺数据概览|Store overview|Aperçu des boutiques|Panoramica negozi|Shopübersicht|Resumen de tiendas|店舗データ概要
+各店铺订单与销售表现概览|Orders and sales across stores|Commandes et ventes par boutique|Ordini e vendite per negozio|Bestellungen und Umsatz je Shop|Pedidos y ventas por tienda|店舗ごとの注文・売上実績
+近 7 天|Last 7 days|7 derniers jours|Ultimi 7 giorni|Letzte 7 Tage|Últimos 7 días|過去7日間
+近 30 天|Last 30 days|30 derniers jours|Ultimi 30 giorni|Letzte 30 Tage|Últimos 30 días|過去30日間
+近 90 天|Last 90 days|90 derniers jours|Ultimi 90 giorni|Letzte 90 Tage|Últimos 90 días|過去90日間
+较上一周期|vs. previous period|vs période précédente|rispetto al periodo precedente|ggü. Vorperiode|frente al período anterior|前期間比
+店铺表现|Store performance|Performance des boutiques|Risultati negozi|Shopleistung|Rendimiento de tiendas|店舗実績
+按销售额排序|Sorted by revenue|Trié par chiffre d’affaires|Ordinato per fatturato|Nach Umsatz sortiert|Ordenado por ingresos|売上順
+订单状态分布|Order status breakdown|Répartition des états|Distribuzione stati ordini|Bestellstatusverteilung|Distribución de estados|注文状態の内訳
+订单趋势|Order trend|Tendance des commandes|Andamento ordini|Bestelltrend|Tendencia de pedidos|注文推移
+销售额|Revenue|Chiffre d’affaires|Fatturato|Umsatz|Ingresos|売上
+收货地区 TOP 6|Top 6 delivery regions|6 principales régions de livraison|Prime 6 regioni di consegna|Top 6 Lieferregionen|6 principales regiones de entrega|配送地域上位6位
+按订单数|By order count|Par nombre de commandes|Per numero ordini|Nach Bestellanzahl|Por número de pedidos|注文数別
+各店铺订单趋势|Order trends by store|Tendances par boutique|Andamento ordini per negozio|Bestelltrends je Shop|Tendencias de pedidos por tienda|店舗別注文推移
+客单价分布|Order value distribution|Répartition des paniers|Distribuzione valore ordini|Bestellwertverteilung|Distribución del valor de pedidos|客単価分布
+按订单实付金额分档|Based on paid order amounts|Selon les montants payés|In base agli importi pagati|Nach gezahltem Bestellbetrag|Según importes pagados|実支払金額で分類
+主价格带|Main price range|Tranche de prix principale|Fascia di prezzo principale|Hauptpreisbereich|Rango de precios principal|主な価格帯
+全部平台|All platforms|Toutes les plateformes|Tutte le piattaforme|Alle Plattformen|Todas las plataformas|すべてのプラットフォーム
+全部店铺|All stores|Toutes les boutiques|Tutti i negozi|Alle Shops|Todas las tiendas|すべての店舗
+平均客单价|Average order value|Panier moyen|Valore medio ordine|Durchschnittlicher Bestellwert|Valor medio del pedido|平均客単価
+退款率|Refund rate|Taux de remboursement|Tasso rimborsi|Erstattungsquote|Tasa de reembolso|返金率
+运单号|Tracking number|Numéro de suivi|Numero tracciamento|Sendungsnummer|Número de seguimiento|配送伝票番号
+关联订单号|Related order number|Commande associée|Numero ordine collegato|Zugehörige Bestellnummer|Número de pedido relacionado|関連注文番号
+承运商|Carrier|Transporteur|Corriere|Frachtführer|Transportista|配送業者
+物流状态|Shipping status|État livraison|Stato spedizione|Versandstatus|Estado del envío|配送状態
+待揽收|Awaiting pickup|En attente d’enlèvement|In attesa di ritiro|Abholung ausstehend|Pendiente de recogida|集荷待ち
+运输中|In transit|En transit|In transito|Unterwegs|En tránsito|配送中
+已签收|Delivered|Livré|Consegnato|Zugestellt|Entregado|配達済み
+异常|Exception|Anomalie|Anomalia|Ausnahme|Incidencia|異常
+请输入运单号或订单号搜索|Search tracking or order number|Rechercher suivi ou commande|Cerca tracciamento o ordine|Sendungs- oder Bestellnummer suchen|Buscar seguimiento o pedido|配送伝票番号または注文番号で検索
+导入|Import|Importer|Importa|Importieren|Importar|インポート
+导入范围|Import range|Période d’import|Intervallo importazione|Importzeitraum|Rango de importación|取込範囲
+当天|Today|Aujourd’hui|Oggi|Heute|Hoy|当日
+当月|This month|Ce mois|Questo mese|Dieser Monat|Este mes|当月
+点击或拖拽文件到此处|Click or drop files here|Cliquez ou déposez les fichiers ici|Fai clic o trascina i file qui|Klicken oder Dateien hier ablegen|Haz clic o arrastra archivos aquí|クリックまたはファイルをドロップ
+支持一次选择多个文件，自动识别平台|Select multiple files; platforms are detected automatically|Plusieurs fichiers acceptés, plateforme détectée automatiquement|Più file accettati; rilevamento automatico piattaforma|Mehrere Dateien möglich; Plattform automatisch erkannt|Admite varios archivos y detecta la plataforma|複数ファイルを選択でき、プラットフォームを自動認識します
+导入完成|Import complete|Import terminé|Importazione completata|Import abgeschlossen|Importación completa|取込完了
+本次成功处理|Successfully processed|Traité avec succès|Elaborati correttamente|Erfolgreich verarbeitet|Procesados correctamente|今回処理済み
+开始导入|Start import|Lancer l’import|Avvia importazione|Import starten|Iniciar importación|取込開始
+导入 C 端订单|Import consumer orders|Importer les commandes particuliers|Importa ordini al dettaglio|Privatkundenbestellungen importieren|Importar pedidos de particulares|一般注文を取込
+导入 B 端订单|Import business orders|Importer les commandes entreprises|Importa ordini aziendali|Geschäftsbestellungen importieren|Importar pedidos empresariales|法人注文を取込
+一次最多上传 20 个文件|Upload up to 20 files at a time|20 fichiers maximum à la fois|Massimo 20 file alla volta|Bis zu 20 Dateien gleichzeitig|Hasta 20 archivos a la vez|一度に最大20ファイル
+请先选择要导入的文件|Select files to import first|Sélectionnez les fichiers à importer|Seleziona prima i file da importare|Zuerst Dateien zum Import auswählen|Selecciona primero los archivos|先に取込ファイルを選択してください
+请查看导入结果|Review the import results|Consultez les résultats d’import|Controlla i risultati importazione|Importergebnisse prüfen|Revisa los resultados|取込結果を確認してください
+本次导入|This import|Cet import|Questa importazione|Dieser Import|Esta importación|今回の取込
+缺少订单日期跳过|Skipped: missing order date|Ignoré : date manquante|Ignorato: data ordine mancante|Übersprungen: Bestelldatum fehlt|Omitido: falta fecha del pedido|注文日なしでスキップ
+范围外跳过|Skipped: outside range|Ignoré : hors période|Ignorato: fuori intervallo|Übersprungen: außerhalb Zeitraum|Omitido: fuera de rango|範囲外でスキップ
+重复文件，已跳过|Duplicate file skipped|Fichier en double ignoré|File duplicato ignorato|Doppelte Datei übersprungen|Archivo duplicado omitido|重複ファイルをスキップ
+范围基准日：|Range reference date:|Date de référence :|Data di riferimento:|Bezugsdatum:|Fecha de referencia:|範囲基準日：
+文件第 {p0} 行|File row {p0}|Ligne {p0} du fichier|Riga {p0} del file|Dateizeile {p0}|Fila {p0} del archivo|ファイルの{p0}行目
+识别 {p0} 单|Detected {p0} orders|{p0} commandes détectées|Rilevati {p0} ordini|{p0} Bestellungen erkannt|{p0} pedidos detectados|{p0}件の注文を検出
+单，无变化|orders unchanged|commandes inchangées|ordini invariati|Bestellungen unverändert|pedidos sin cambios|件、変更なし
+单，更新|orders updated|commandes mises à jour|ordini aggiornati|Bestellungen aktualisiert|pedidos actualizados|件、更新
+单，异常|orders with errors|commandes en erreur|ordini con errori|Bestellungen mit Fehlern|pedidos con errores|件、異常
+单， 冲突或重复跳过|orders skipped: conflicts or duplicates|commandes ignorées : conflits ou doublons|ordini ignorati: conflitti o duplicati|Bestellungen übersprungen: Konflikte oder Duplikate|pedidos omitidos: conflictos o duplicados|件、競合・重複でスキップ
+；写入或更新金额|; amount inserted or updated|; montant inséré ou actualisé|; importo inserito o aggiornato|; Betrag eingefügt oder aktualisiert|; importe insertado o actualizado|；登録・更新金額
+看板|Board|Tableau|Bacheca|Board|Tablero|ボード
+列表|List|Liste|Elenco|Liste|Lista|一覧
+任务|Task|Tâche|Attività|Aufgabe|Tarea|タスク
+新建任务|New task|Nouvelle tâche|Nuova attività|Neue Aufgabe|Nueva tarea|タスク作成
+添加任务|Add task|Ajouter une tâche|Aggiungi attività|Aufgabe hinzufügen|Añadir tarea|タスク追加
+任务标题|Task title|Titre de tâche|Titolo attività|Aufgabentitel|Título de tarea|タスク名
+任务描述|Task description|Description de tâche|Descrizione attività|Aufgabenbeschreibung|Descripción de tarea|タスクの説明
+任务详情|Task details|Détails de tâche|Dettagli attività|Aufgabendetails|Detalles de tarea|タスク詳細
+编辑任务|Edit task|Modifier la tâche|Modifica attività|Aufgabe bearbeiten|Editar tarea|タスク編集
+任务数|Tasks|Tâches|Attività|Aufgaben|Tareas|タスク数
+分类|Category|Catégorie|Categoria|Kategorie|Categoría|カテゴリ
+分类名称|Category name|Nom de catégorie|Nome categoria|Kategoriename|Nombre de categoría|カテゴリ名
+分类管理|Categories|Catégories|Categorie|Kategorien|Categorías|カテゴリ管理
+新建分类|New category|Nouvelle catégorie|Nuova categoria|Neue Kategorie|Nueva categoría|カテゴリ作成
+编辑分类|Edit category|Modifier la catégorie|Modifica categoria|Kategorie bearbeiten|Editar categoría|カテゴリ編集
++ 新建分类|+ New category|+ Nouvelle catégorie|+ Nuova categoria|+ Neue Kategorie|+ Nueva categoría|+ カテゴリ作成
+编号|Code|Code|Codice|Code|Código|番号
+编号前缀|Code prefix|Préfixe du code|Prefisso codice|Codepräfix|Prefijo de código|番号の接頭辞
+如 BCSJ|For example: BCSJ|Exemple : BCSJ|Esempio: BCSJ|Beispiel: BCSJ|Ejemplo: BCSJ|例：BCSJ
+所属分类|Category|Catégorie|Categoria|Kategorie|Categoría|所属カテゴリ
+全部分类|All categories|Toutes les catégories|Tutte le categorie|Alle Kategorien|Todas las categorías|すべてのカテゴリ
+全部负责人|All assignees|Tous les responsables|Tutti gli assegnatari|Alle Verantwortlichen|Todos los responsables|すべての担当者
+搜索标题/编号|Search title / code|Rechercher titre / code|Cerca titolo / codice|Titel / Code suchen|Buscar título / código|タイトル／番号で検索
+暂无分类，请先由超级管理员创建分类|No categories. Ask a super administrator to create one.|Aucune catégorie. Demandez à un super administrateur d’en créer une.|Nessuna categoria. Chiedi a un super amministratore di crearla.|Keine Kategorien. Superadministrator muss eine erstellen.|Sin categorías. Pide al superadministrador que cree una.|カテゴリがありません。最高管理者に作成を依頼してください。
+去创建分类|Create a category|Créer une catégorie|Crea categoria|Kategorie erstellen|Crear categoría|カテゴリを作成
+暂无任务|No tasks|Aucune tâche|Nessuna attività|Keine Aufgaben|Sin tareas|タスクなし
+负责人|Assignee|Responsable|Assegnatario|Verantwortlicher|Responsable|担当者
+未指派|Unassigned|Non attribué|Non assegnato|Nicht zugewiesen|Sin asignar|未割当
+创建人|Created by|Créateur|Creato da|Erstellt von|Creado por|作成者
+截止日期|Due date|Échéance|Scadenza|Fälligkeitsdatum|Fecha límite|期限
+优先级|Priority|Priorité|Priorità|Priorität|Prioridad|優先度
+低|Low|Faible|Bassa|Niedrig|Baja|低
+中|Medium|Moyenne|Media|Mittel|Media|中
+高|High|Élevée|Alta|Hoch|Alta|高
+紧急|Urgent|Urgente|Urgente|Dringend|Urgente|緊急
+低优先级|Low priority|Priorité faible|Priorità bassa|Niedrige Priorität|Prioridad baja|低優先度
+中优先级|Medium priority|Priorité moyenne|Priorità media|Mittlere Priorität|Prioridad media|中優先度
+高优先级|High priority|Priorité élevée|Priorità alta|Hohe Priorität|Prioridad alta|高優先度
+待开始|Not started|À démarrer|Da iniziare|Nicht begonnen|Sin iniciar|未着手
+进行中|In progress|En cours|In corso|In Bearbeitung|En curso|進行中
+已阻塞|Blocked|Bloqué|Bloccato|Blockiert|Bloqueado|ブロック中
+协作人|Collaborators|Collaborateurs|Collaboratori|Mitwirkende|Colaboradores|協力者
+关注人|Followers|Abonnés|Osservatori|Beobachter|Seguidores|フォロワー
+系统|System|Système|Sistema|System|Sistema|システム
+活动日志|Activity log|Journal d’activité|Registro attività|Aktivitätsprotokoll|Registro de actividad|アクティビティログ
+父任务|Parent task|Tâche parente|Attività principale|Übergeordnete Aufgabe|Tarea principal|親タスク
+子任务|Subtasks|Sous-tâches|Sottoattività|Unteraufgaben|Subtareas|サブタスク
++ 添加子任务|+ Add subtask|+ Ajouter une sous-tâche|+ Aggiungi sottoattività|+ Unteraufgabe hinzufügen|+ Añadir subtarea|+ サブタスク追加
+暂无子任务|No subtasks|Aucune sous-tâche|Nessuna sottoattività|Keine Unteraufgaben|Sin subtareas|サブタスクなし
+留空表示独立任务|Leave blank for a standalone task|Laissez vide pour une tâche indépendante|Lascia vuoto per un’attività indipendente|Für eigenständige Aufgabe leer lassen|Deja vacío para una tarea independiente|空欄の場合は独立したタスク
+一句话说清楚要做什么|Describe the task in one sentence|Décrivez la tâche en une phrase|Descrivi l’attività in una frase|Aufgabe in einem Satz beschreiben|Describe la tarea en una frase|タスクを一文で説明してください
+详细说明（可选）|Details (optional)|Détails (facultatif)|Dettagli (facoltativi)|Details (optional)|Detalles (opcional)|詳細（任意）
+可选择多个协作者|Select multiple collaborators|Sélectionnez plusieurs collaborateurs|Seleziona più collaboratori|Mehrere Mitwirkende auswählen|Selecciona varios colaboradores|複数の協力者を選択できます
+选择日期|Select date|Sélectionner une date|Seleziona data|Datum auswählen|Seleccionar fecha|日付を選択
+子任务功能：编辑父任务时切换到父任务后可创建，或在列表新建时指定 parent_task_id|Create a subtask by selecting a parent task in the task form.|Créez une sous-tâche en sélectionnant une tâche parente dans le formulaire.|Crea una sottoattività selezionando un’attività principale nel modulo.|Unteraufgabe durch Auswahl einer übergeordneten Aufgabe erstellen.|Crea una subtarea seleccionando una tarea principal en el formulario.|フォームで親タスクを指定してサブタスクを作成できます。
+确定删除任务「{p0}」吗？子任务也会被删除。|Delete task {p0} and its subtasks?|Supprimer la tâche {p0} et ses sous-tâches ?|Eliminare {p0} e le sue sottoattività?|Aufgabe {p0} und Unteraufgaben löschen?|¿Eliminar {p0} y sus subtareas?|タスク {p0} とサブタスクを削除しますか？
+确定删除分类「{p0}」吗？{p1}|Delete category {p0}? {p1}|Supprimer la catégorie {p0} ? {p1}|Eliminare la categoria {p0}? {p1}|Kategorie {p0} löschen? {p1}|¿Eliminar la categoría {p0}? {p1}|カテゴリ {p0} を削除しますか？{p1}
+该分类下还有 {p0} 个任务，需先迁移或删除。|Move or delete the {p0} tasks in this category first.|Déplacez ou supprimez d’abord les {p0} tâches de cette catégorie.|Sposta o elimina prima le {p0} attività della categoria.|Zuerst die {p0} Aufgaben dieser Kategorie verschieben oder löschen.|Primero mueve o elimina las {p0} tareas de esta categoría.|先にこのカテゴリの{p0}件のタスクを移動または削除してください。
+已移动到「{p0}」|Moved to {p0}|Déplacé vers {p0}|Spostato in {p0}|Nach {p0} verschoben|Movido a {p0}|{p0} に移動しました
+请输入内容...|Enter content…|Saisir du contenu…|Inserisci contenuto…|Inhalt eingeben…|Introduce contenido…|内容を入力…
+素材库|Media library|Bibliothèque médias|Libreria multimediale|Medienbibliothek|Biblioteca multimedia|素材ライブラリ
+素材|Asset|Média|Risorsa|Medium|Recurso|素材
+素材总数|Total assets|Total des médias|Risorse totali|Medien gesamt|Total de recursos|素材総数
+素材列表|Asset list|Liste des médias|Elenco risorse|Medienliste|Lista de recursos|素材一覧
+素材预览|Asset preview|Aperçu du média|Anteprima risorsa|Medienvorschau|Vista previa del recurso|素材プレビュー
+上传素材|Upload assets|Importer des médias|Carica risorse|Medien hochladen|Subir recursos|素材アップロード
+上传新素材|Upload new asset|Importer un média|Carica nuova risorsa|Neues Medium hochladen|Subir nuevo recurso|新規素材アップロード
+编辑素材|Edit asset|Modifier le média|Modifica risorsa|Medium bearbeiten|Editar recurso|素材編集
+上传时间|Uploaded at|Importé le|Caricato il|Hochgeladen am|Fecha de subida|アップロード日時
+发布状态|Publication status|État de publication|Stato pubblicazione|Veröffentlichungsstatus|Estado de publicación|公開状態
+已发布|Published|Publié|Pubblicato|Veröffentlicht|Publicado|公開済み
+已下架|Unpublished|Non publié|Non pubblicato|Unveröffentlicht|Sin publicar|非公開
+发布|Publish|Publier|Pubblica|Veröffentlichen|Publicar|公開
+下架|Unpublish|Dépublier|Ritira|Veröffentlichung aufheben|Retirar|非公開にする
+全部发布|Publish all|Tout publier|Pubblica tutto|Alle veröffentlichen|Publicar todos|すべて公開
+全部发布状态|All publication statuses|Tous les états de publication|Tutti gli stati pubblicazione|Alle Veröffentlichungsstatus|Todos los estados de publicación|すべての公開状態
+全部素材|All assets|Tous les médias|Tutte le risorse|Alle Medien|Todos los recursos|すべての素材
+图片|Images|Images|Immagini|Bilder|Imágenes|画像
+视频|Videos|Vidéos|Video|Videos|Vídeos|動画
+类型|Type|Type|Tipo|Typ|Tipo|種別
+系列 / 型号|Series / model|Série / modèle|Serie / modello|Serie / Modell|Serie / modelo|シリーズ／型番
+文件类型|File type|Type de fichier|Tipo file|Dateityp|Tipo de archivo|ファイル種類
+文件总大小|Total file size|Taille totale|Dimensione totale|Gesamtdateigröße|Tamaño total|ファイル合計サイズ
+上传进度|Upload progress|Progression d’import|Avanzamento caricamento|Uploadfortschritt|Progreso de subida|アップロード進捗
+选择图片或视频|Select an image or video|Choisir une image ou vidéo|Seleziona immagine o video|Bild oder Video auswählen|Seleccionar imagen o vídeo|画像または動画を選択
+默认单文件最大 200MB；推荐 MP4 视频，可兼容手机浏览器。|Default limit: 200 MB per file. MP4 is recommended for mobile browsers.|Limite : 200 Mo par fichier. MP4 recommandé sur mobile.|Limite: 200 MB per file. MP4 consigliato per browser mobili.|Standardlimit: 200 MB je Datei. MP4 für Mobilgeräte empfohlen.|Límite: 200 MB por archivo. Se recomienda MP4 para móviles.|既定で1ファイル200MBまで。モバイル対応にはMP4を推奨します。
+单文件默认最大 200MB，可在服务器配置中调整|Default limit: 200 MB per file; configurable on the server|Limite par défaut : 200 Mo par fichier, réglable sur le serveur|Limite predefinito: 200 MB per file, configurabile sul server|Standardlimit: 200 MB je Datei, am Server konfigurierbar|Límite predeterminado: 200 MB por archivo, configurable en el servidor|既定で1ファイル200MBまで。サーバーで変更できます
+文件已传输，正在校验和保存…|Upload complete. Validating and saving…|Transfert terminé. Validation et enregistrement…|Caricamento completato. Verifica e salvataggio…|Übertragung abgeschlossen. Prüfen und speichern…|Subida completa. Validando y guardando…|転送完了。検証・保存中…
+上传、整理与发布品牌图片和视频，PC / H5 素材库共用一份数据。|Upload, organize and publish brand media shared by desktop and mobile libraries.|Importez, classez et publiez les médias partagés entre ordinateur et mobile.|Carica, organizza e pubblica i media condivisi tra desktop e mobile.|Markenmedien für Desktop und Mobilgeräte hochladen, ordnen und veröffentlichen.|Sube, organiza y publica recursos compartidos entre escritorio y móvil.|ブランド画像・動画を管理し、PC・モバイル共通ライブラリに公開します。
+管理每一份品牌素材，发布后同步展示。|Manage brand assets and publish them to the library.|Gérez les médias de marque et publiez-les dans la bibliothèque.|Gestisci le risorse del marchio e pubblicale nella libreria.|Markenmedien verwalten und in der Bibliothek veröffentlichen.|Gestiona recursos de marca y publícalos en la biblioteca.|ブランド素材を管理し、ライブラリに公開します。
+暂无素材|No assets|Aucun média|Nessuna risorsa|Keine Medien|Sin recursos|素材なし
+暂无素材，请上传第一份素材|No assets. Upload your first one.|Aucun média. Importez le premier.|Nessuna risorsa. Carica la prima.|Keine Medien. Laden Sie das erste hoch.|Sin recursos. Sube el primero.|素材がありません。最初の素材をアップロードしてください。
+上传第一份图片或视频，开始整理品牌素材。|Upload your first image or video to get started.|Importez votre première image ou vidéo.|Carica la prima immagine o il primo video.|Laden Sie Ihr erstes Bild oder Video hoch.|Sube tu primera imagen o vídeo.|最初の画像または動画をアップロードしてください。
+搜索名称、系列、型号或 SKU|Search name, series, model or SKU|Rechercher nom, série, modèle ou SKU|Cerca nome, serie, modello o SKU|Name, Serie, Modell oder SKU suchen|Buscar nombre, serie, modelo o SKU|名前・シリーズ・型番・SKUで検索
+搜索管理素材|Search managed assets|Rechercher les médias gérés|Cerca risorse gestite|Verwaltete Medien suchen|Buscar recursos gestionados|管理素材を検索
+筛选发布状态|Filter publication status|Filtrer par publication|Filtra stato pubblicazione|Veröffentlichungsstatus filtern|Filtrar estado de publicación|公開状態で絞り込む
+名称由已填写的字段自动生成|Name is generated from completed fields|Le nom est généré depuis les champs renseignés|Nome generato dai campi compilati|Name wird aus ausgefüllten Feldern erzeugt|El nombre se genera con los campos completados|入力フィールドから名称を自動生成します
+选择下方字段后自动生成|Generated after selecting fields below|Généré après sélection des champs|Generato selezionando i campi sotto|Nach Auswahl der Felder automatisch erzeugt|Se genera al seleccionar los campos inferiores|下のフィールドを選択すると自動生成
+按字段顺序生成；空值跳过，多选用 + 连接。未填写字段时保留原名称。|Fields are joined in order; empty fields are skipped and multiple values use +. The original name is kept if fields are empty.|Champs joints dans l’ordre, valeurs vides ignorées et choix multiples séparés par +. Le nom d’origine est conservé si tout est vide.|Campi uniti in ordine; quelli vuoti sono ignorati e i valori multipli usano +. Se tutti vuoti, resta il nome originale.|Felder werden der Reihe nach verbunden; leere übersprungen, Mehrfachwerte mit +. Ohne Angaben bleibt der Originalname.|Se unen los campos en orden, se omiten vacíos y se usa + para varios valores. Si están vacíos se conserva el nombre original.|フィールド順に連結し、空欄は省略、複数値は+で接続します。未入力の場合は元の名称を保持します。
+左右滚动查看全部字段。系列使用固定选项，其他标签可多选和创建；操作人由系统自动记录。|Scroll horizontally for all fields. Series use preset options; other tags allow multiple or new values. Operators are recorded automatically.|Défilez horizontalement. Séries prédéfinies, autres tags multiples ou nouveaux. Opérateur enregistré automatiquement.|Scorri orizzontalmente. Serie predefinite, altri tag multipli o nuovi. Operatore registrato automaticamente.|Horizontal scrollen. Serien sind vorgegeben; andere Tags sind mehrfach wählbar oder neu anlegbar. Bearbeiter wird automatisch erfasst.|Desplázate horizontalmente. Series predefinidas y otras etiquetas múltiples o nuevas. Operador registrado automáticamente.|横スクロールで全項目を表示。シリーズは固定選択、他のタグは複数選択・新規作成可能。操作担当者は自動記録します。
+查找或创建选项|Find or create an option|Rechercher ou créer une option|Cerca o crea opzione|Option suchen oder erstellen|Buscar o crear opción|選択肢を検索・作成
+查找或输入选项|Find or enter an option|Rechercher ou saisir une option|Cerca o inserisci opzione|Option suchen oder eingeben|Buscar o introducir opción|選択肢を検索・入力
+选择预设选项|Select a preset option|Choisir une option prédéfinie|Seleziona opzione predefinita|Vorgegebene Option auswählen|Seleccionar opción predefinida|既定の選択肢を選択
+重新加载选项|Reload options|Recharger les options|Ricarica opzioni|Optionen neu laden|Recargar opciones|選択肢を再読込
+导入 OSS 素材|Import OSS assets|Importer des médias OSS|Importa risorse OSS|OSS-Medien importieren|Importar recursos OSS|OSS素材を取込
+导入素材|Import assets|Importer des médias|Importa risorse|Medien importieren|Importar recursos|素材を取込
+导入来源：|Import source:|Source d’import :|Origine importazione:|Importquelle:|Origen de importación:|取込元：
+重新预览|Preview again|Nouvel aperçu|Nuova anteprima|Erneut Vorschau anzeigen|Vista previa de nuevo|再プレビュー
+可导入|Ready to import|Prêt à importer|Pronto per importare|Importierbar|Listo para importar|取込可能
+已扫描|Scanned|Analysé|Scansionato|Gescannt|Escaneado|スキャン済み
+本次已导入|Imported this time|Importé cette fois|Importati ora|Diesmal importiert|Importados esta vez|今回取込済み
+。新记录初始为已下架，可在列表直接发布或全部发布，分类可稍后补充。|. New records start unpublished. Publish from the list and add categories later.|. Les nouveaux médias ne sont pas publiés. Publiez depuis la liste et classez-les ensuite.|. I nuovi record non sono pubblicati. Pubblicali dall’elenco e aggiungi categorie dopo.|. Neue Einträge sind unveröffentlicht. In der Liste veröffentlichen und später kategorisieren.|. Los nuevos registros quedan sin publicar. Publica desde la lista y añade categorías después.|。新規記録は非公開です。一覧から公開でき、分類は後で追加できます。
+{p0}。已导入的素材会保留，可以重新预览并继续导入。|{p0}. Imported assets are kept. Preview again to continue.|{p0}. Les médias importés sont conservés. Relancez l’aperçu pour continuer.|{p0}. Le risorse importate restano salvate. Ripeti l’anteprima per continuare.|{p0}. Importierte Medien bleiben erhalten. Erneute Vorschau zum Fortfahren.|{p0}. Los recursos importados se conservan. Repite la vista previa para continuar.|{p0}。取込済み素材は保持されます。再プレビューして続行できます。
+已导入 {p0} 条素材，状态为已下架|Imported {p0} assets as unpublished|{p0} médias importés sans publication|Importate {p0} risorse non pubblicate|{p0} Medien unveröffentlicht importiert|{p0} recursos importados sin publicar|{p0}件の素材を非公開で取り込みました
+已发布 {p0} 条素材，H5 / PC 素材库刷新后即可看到|Published {p0} assets. Refresh the library to view.|{p0} médias publiés. Actualisez la bibliothèque.|Pubblicate {p0} risorse. Aggiorna la libreria.|{p0} Medien veröffentlicht. Bibliothek aktualisieren.|{p0} recursos publicados. Actualiza la biblioteca.|{p0}件を公開しました。ライブラリを更新してください
+已发布 {p0} 条素材，展示端刷新后即可看到。|Published {p0} assets. Refresh the library to view.|{p0} médias publiés. Actualisez la bibliothèque.|Pubblicate {p0} risorse. Aggiorna la libreria.|{p0} Medien veröffentlicht. Bibliothek aktualisieren.|{p0} recursos publicados. Actualiza la biblioteca.|{p0}件を公開しました。ライブラリを更新してください。
+全部素材均已发布|All assets are published|Tous les médias sont publiés|Tutte le risorse sono pubblicate|Alle Medien sind veröffentlicht|Todos los recursos están publicados|すべての素材は公開済みです
+素材已发布|Asset published|Média publié|Risorsa pubblicata|Medium veröffentlicht|Recurso publicado|素材を公開しました
+素材已下架|Asset unpublished|Média dépublié|Risorsa ritirata|Medium unveröffentlicht|Recurso retirado|素材を非公開にしました
+素材已删除|Asset deleted|Média supprimé|Risorsa eliminata|Medium gelöscht|Recurso eliminado|素材を削除しました
+已保存，素材处于已下架状态|Saved as unpublished|Enregistré sans publication|Salvato non pubblicato|Unveröffentlicht gespeichert|Guardado sin publicar|非公開で保存しました
+素材已发布，展示端刷新后即可看到。|Asset published. Refresh the library to view.|Média publié. Actualisez la bibliothèque.|Risorsa pubblicata. Aggiorna la libreria.|Medium veröffentlicht. Bibliothek aktualisieren.|Recurso publicado. Actualiza la biblioteca.|公開しました。ライブラリを更新してください。
+素材已发布，H5 / PC 素材库刷新后即可看到|Asset published. Refresh the library to view.|Média publié. Actualisez la bibliothèque.|Risorsa pubblicata. Aggiorna la libreria.|Medium veröffentlicht. Bibliothek aktualisieren.|Recurso publicado. Actualiza la biblioteca.|公開しました。ライブラリを更新してください
+素材已下架，展示端将不再提供此素材。|Asset unpublished and hidden from the library.|Média dépublié et masqué dans la bibliothèque.|Risorsa ritirata e nascosta dalla libreria.|Medium unveröffentlicht und in Bibliothek ausgeblendet.|Recurso retirado y oculto en la biblioteca.|非公開にし、ライブラリに表示されなくなりました。
+素材已保存，当前为已下架状态。|Asset saved as unpublished.|Média enregistré sans publication.|Risorsa salvata non pubblicata.|Medium unveröffentlicht gespeichert.|Recurso guardado sin publicar.|素材を非公開で保存しました。
+素材已有选项加载失败，可重试或输入新值。|Options could not load. Retry or enter new values.|Options indisponibles. Réessayez ou saisissez de nouvelles valeurs.|Impossibile caricare opzioni. Riprova o inserisci nuovi valori.|Optionen konnten nicht geladen werden. Erneut versuchen oder neue Werte eingeben.|No se cargaron las opciones. Reintenta o introduce valores nuevos.|選択肢を読み込めません。再試行または新しい値を入力してください。
+ERP 型号下拉加载失败，请重试，也可手动输入。|ERP models could not load. Retry or enter manually.|Modèles ERP indisponibles. Réessayez ou saisissez manuellement.|Modelli ERP non disponibili. Riprova o inserisci manualmente.|ERP-Modelle konnten nicht geladen werden. Erneut versuchen oder manuell eingeben.|No se cargaron los modelos ERP. Reintenta o introduce manualmente.|ERP型番を読み込めません。再試行または手動入力してください。
+请先选择素材文件|Select an asset file first|Sélectionnez un fichier média|Seleziona prima un file|Zuerst Mediendatei auswählen|Selecciona primero un archivo|先に素材ファイルを選択してください
+请选择素材文件|Select an asset file|Sélectionnez un fichier média|Seleziona un file|Mediendatei auswählen|Selecciona un archivo|素材ファイルを選択してください
+保存并发布|Save and publish|Enregistrer et publier|Salva e pubblica|Speichern und veröffentlichen|Guardar y publicar|保存して公開
+查看展示站|View library|Voir la bibliothèque|Visualizza libreria|Bibliothek ansehen|Ver biblioteca|ライブラリを表示
+进入工作台|Enter workspace|Ouvrir l’espace|Apri area di lavoro|Arbeitsbereich öffnen|Abrir espacio|管理画面へ
+登录素材管理|Sign in to asset management|Connexion à la gestion médias|Accedi alla gestione risorse|Bei Medienverwaltung anmelden|Acceder a gestión de recursos|素材管理にログイン
+使用管理员账号进入工作台|Use an administrator account|Utilisez un compte administrateur|Usa un account amministratore|Administratorkonto verwenden|Usa una cuenta de administrador|管理者アカウントでログイン
+每一份素材，|Every asset,|Chaque média,|Ogni risorsa,|Jedes Medium,|Cada recurso,|すべての素材を、
+都有条理。|organized.|bien organisé.|in ordine.|gut geordnet.|organizado.|整理して管理。
+上传、整理与发布，|Upload, organize and publish.|Importez, classez et publiez.|Carica, organizza e pubblica.|Hochladen, ordnen und veröffentlichen.|Sube, organiza y publica.|アップロード・整理・公開。
+让好内容从这里出发。|Great content starts here.|Le bon contenu commence ici.|I grandi contenuti iniziano qui.|Gute Inhalte beginnen hier.|El buen contenido empieza aquí.|魅力的なコンテンツをここから。
+本地账号在首次设置时生成，保存在项目的 .env 中。|The local account is created during initial setup.|Le compte local est créé à la configuration initiale.|L’account locale viene creato alla prima configurazione.|Das lokale Konto wird bei der Ersteinrichtung erstellt.|La cuenta local se crea en la configuración inicial.|ローカルアカウントは初期設定時に作成されます。
+ERP 统一登录将在接入现有后台时配置。|ERP sign-in is configured when connecting the backend.|La connexion ERP est configurée lors du raccordement.|L’accesso ERP viene configurato collegando il backend.|ERP-Anmeldung wird beim Anbinden eingerichtet.|El acceso ERP se configura al conectar el servidor.|ERP連携時に統合ログインを設定します。
+当前为独立素材工作台。接入现有 ERP 后，将沿用后台菜单与登录权限；产品关联需要对接 ERP 产品接口。|Standalone asset workspace. ERP integration uses existing access permissions and product APIs.|Espace médias autonome. L’intégration ERP utilise les accès et API produits existants.|Area risorse autonoma. L’integrazione ERP usa permessi e API prodotti esistenti.|Eigenständiger Medienbereich. ERP-Anbindung nutzt bestehende Rechte und Produkt-APIs.|Espacio de recursos independiente. La integración ERP usa permisos y API de productos existentes.|独立した素材管理画面です。ERP連携時には既存の権限と製品APIを利用します。
+H5登录信息|Library accounts|Comptes bibliothèque|Account libreria|Bibliothekskonten|Cuentas de biblioteca|ライブラリアカウント
+统一管理 PC／H5 素材库的访问账号。|Manage accounts for desktop and mobile libraries.|Gérez les comptes des bibliothèques ordinateur et mobile.|Gestisci account per librerie desktop e mobile.|Konten für Desktop- und Mobilbibliotheken verwalten.|Gestiona cuentas de bibliotecas de escritorio y móvil.|PC・モバイル共通のライブラリアカウントを管理します。
+管理 PC / H5 素材库的登录账号。|Manage accounts for desktop and mobile libraries.|Gérez les comptes des bibliothèques ordinateur et mobile.|Gestisci account per librerie desktop e mobile.|Konten für Desktop- und Mobilbibliotheken verwalten.|Gestiona cuentas de bibliotecas de escritorio y móvil.|PC・モバイル共通のライブラリアカウントを管理します。
+请先登录管理员工作台|Sign in to the admin workspace first|Connectez-vous à l’espace administrateur|Accedi prima all’area amministratore|Zuerst im Verwaltungsbereich anmelden|Accede primero al espacio de administración|先に管理画面にログインしてください
+管理员登录|Administrator sign-in|Connexion administrateur|Accesso amministratore|Administratoranmeldung|Acceso de administrador|管理者ログイン
+访问账号|Access accounts|Comptes d’accès|Account di accesso|Zugangskonten|Cuentas de acceso|アクセスアカウント
+登录名|Login name|Identifiant|Nome accesso|Anmeldename|Nombre de acceso|ログイン名
+查看密码|View password|Voir le mot de passe|Mostra password|Passwort anzeigen|Ver contraseña|パスワードを表示
+新增登录账号|Add library account|Ajouter un compte bibliothèque|Aggiungi account libreria|Bibliothekskonto hinzufügen|Añadir cuenta de biblioteca|ライブラリアカウント追加
+编辑登录信息|Edit account|Modifier le compte|Modifica account|Konto bearbeiten|Editar cuenta|ログイン情報を編集
+暂无登录账号|No accounts|Aucun compte|Nessun account|Keine Konten|Sin cuentas|アカウントなし
+暂无H5账号，请先新增登录账号|No library accounts. Add one first.|Aucun compte bibliothèque. Ajoutez-en un.|Nessun account libreria. Aggiungine uno.|Keine Bibliothekskonten. Zuerst Konto hinzufügen.|Sin cuentas de biblioteca. Añade una.|ライブラリアカウントがありません。追加してください。
+新增账号后，用户即可登录素材库。|New accounts can sign in to the library.|Les nouveaux comptes peuvent se connecter à la bibliothèque.|I nuovi account possono accedere alla libreria.|Neue Konten können sich in der Bibliothek anmelden.|Las cuentas nuevas pueden acceder a la biblioteca.|追加したアカウントでライブラリにログインできます。
+搜索登录名|Search login name|Rechercher un identifiant|Cerca nome accesso|Anmeldename suchen|Buscar nombre de acceso|ログイン名で検索
+搜索登录名或邮箱，回车查询|Search login or email, then press Enter|Identifiant ou e-mail, puis Entrée|Nome accesso o email, poi Invio|Anmeldename oder E-Mail, dann Enter|Nombre o correo, pulsa Intro|ログイン名またはメールを入力しEnter
+搜索H5账号|Search library accounts|Rechercher les comptes|Cerca account libreria|Bibliothekskonten suchen|Buscar cuentas de biblioteca|ライブラリアカウントを検索
+点击“查看密码”可查看该账号密码。|Select View password to reveal the password.|Sélectionnez Voir le mot de passe pour l’afficher.|Seleziona Mostra password per visualizzarla.|Passwort anzeigen wählen, um es einzusehen.|Selecciona Ver contraseña para mostrarla.|「パスワードを表示」で確認できます。
+旧密码尚未记录，用户重新登录一次或重置密码后即可查看|Password not recorded. It becomes available after sign-in or reset.|Mot de passe non enregistré. Disponible après connexion ou réinitialisation.|Password non registrata. Disponibile dopo accesso o reimpostazione.|Passwort nicht erfasst. Nach Anmeldung oder Zurücksetzen verfügbar.|Contraseña sin registrar. Disponible tras acceso o restablecimiento.|未記録です。再ログインまたは再設定後に確認できます。
+重置密码后，账号原有的登录会立即失效。|Resetting the password immediately revokes existing sessions.|La réinitialisation révoque immédiatement les sessions.|Reimpostando la password si revocano subito le sessioni.|Zurücksetzen widerruft bestehende Sitzungen sofort.|El restablecimiento revoca las sesiones al instante.|再設定すると既存のログインが直ちに無効になります。
+账号信息已更新；重置密码或停用账号会立即撤销原登录。|Account updated. Password resets or disabling revoke existing sessions.|Compte mis à jour. Réinitialisation ou désactivation révoque les sessions.|Account aggiornato. Reimpostazione o disabilitazione revoca le sessioni.|Konto aktualisiert. Zurücksetzen oder Deaktivieren widerruft Sitzungen.|Cuenta actualizada. Restablecer o desactivar revoca las sesiones.|更新しました。パスワード再設定・無効化で既存ログインが失効します。
+账号已创建，可以用于登录 PC／H5 素材库。|Account created for desktop and mobile libraries.|Compte créé pour les bibliothèques ordinateur et mobile.|Account creato per librerie desktop e mobile.|Konto für Desktop- und Mobilbibliothek erstellt.|Cuenta creada para bibliotecas de escritorio y móvil.|PC・モバイル共通のアカウントを作成しました。
+正在保存…|Saving…|Enregistrement…|Salvataggio…|Speichern…|Guardando…|保存中…
+正在发布…|Publishing…|Publication…|Pubblicazione…|Veröffentlichen…|Publicando…|公開中…
+正在加载素材…|Loading assets…|Chargement des médias…|Caricamento risorse…|Medien werden geladen…|Cargando recursos…|素材読込中…
+正在检查登录状态…|Checking session…|Vérification de session…|Verifica sessione…|Sitzung wird geprüft…|Comprobando sesión…|ログイン状態を確認中…
+正在登录…|Signing in…|Connexion…|Accesso…|Anmeldung…|Iniciando sesión…|ログイン中…
+正在读取…|Reading…|Lecture…|Lettura…|Lesen…|Leyendo…|読込中…
+读取中…|Loading…|Chargement…|Caricamento…|Laden…|Cargando…|読込中…
+编辑中|Editing|Modification|Modifica|Bearbeitung|Editando|編集中
+上一页|Previous|Précédent|Precedente|Zurück|Anterior|前へ
+下一页|Next|Suivant|Successivo|Weiter|Siguiente|次へ
+共|Total|Total|Totale|Gesamt|Total|合計
+个素材|assets|médias|risorse|Medien|recursos|件の素材
+个账号|accounts|comptes|account|Konten|cuentas|アカウント
+个部门|departments|services|reparti|Abteilungen|departamentos|部署
+个产品|products|produits|prodotti|Produkte|productos|製品
+个字段|fields|champs|campi|Felder|campos|フィールド
+名用户|users|utilisateurs|utenti|Benutzer|usuarios|ユーザー
+条|records|éléments|record|Einträge|registros|件
+项|items|éléments|elementi|Einträge|elementos|件
+行|rows|lignes|righe|Zeilen|filas|行
+单|orders|commandes|ordini|Bestellungen|pedidos|件
+件|items|articles|articoli|Artikel|artículos|点
+种|types|types|tipi|Typen|tipos|種類
+笔|orders|commandes|ordini|Bestellungen|pedidos|件
+笔订单|orders|commandes|ordini|Bestellungen|pedidos|件の注文
+天|days|jours|giorni|Tage|días|日
+天内|days|jours|giorni|Tagen|días|日以内
+客单 ¥|Avg. order ¥|Panier moyen ¥|Valore medio ¥|Bestellwert Ø ¥|Pedido medio ¥|客単価 ¥
+合计|Total|Total|Totale|Gesamt|Total|合計
+采购单|Purchase order|Bon d’achat|Ordine acquisto|Einkaufsbestellung|Orden de compra|発注書
+和|and|et|e|und|y|と
+，占|, share|, part|, quota|, Anteil|, proporción|、割合
+产品|Product|Produit|Prodotto|Produkt|Producto|製品
+个人资料|Profile|Profil|Profilo|Profil|Perfil|プロフィール
+用户信息|User information|Informations utilisateur|Informazioni utente|Benutzerinformationen|Información del usuario|ユーザー情報
+产品详情|Product details|Détails du produit|Dettagli prodotto|Produktdetails|Detalles del producto|製品詳細
+库存列表|Inventory list|Liste du stock|Elenco inventario|Bestandsliste|Lista de inventario|在庫一覧
+修改|Changes|Modification|Modifica|Änderung|Cambio|変更
+更新|Update|Mise à jour|Aggiornamento|Aktualisierung|Actualización|更新
+导出|Export|Exportation|Esportazione|Export|Exportación|エクスポート
+图片上传|Image upload|Import d’image|Caricamento immagine|Bildupload|Subida de imagen|画像アップロード
+用户创建|User creation|Création d’utilisateur|Creazione utente|Benutzererstellung|Creación de usuario|ユーザー作成
+用户删除|User deletion|Suppression d’utilisateur|Eliminazione utente|Benutzerlöschung|Eliminación de usuario|ユーザー削除
+用户更新|User update|Mise à jour utilisateur|Aggiornamento utente|Benutzeraktualisierung|Actualización de usuario|ユーザー更新
+部门创建|Department creation|Création de service|Creazione reparto|Abteilungserstellung|Creación de departamento|部署作成
+部门删除|Department deletion|Suppression de service|Eliminazione reparto|Abteilungslöschung|Eliminación de departamento|部署削除
+部门更新|Department update|Mise à jour du service|Aggiornamento reparto|Abteilungsaktualisierung|Actualización de departamento|部署更新
+移动|Move|Déplacement|Spostamento|Verschieben|Movimiento|移動
+登录成功！|Signed in successfully|Connexion réussie|Accesso riuscito|Erfolgreich angemeldet|Sesión iniciada|ログインしました
+已退出登录|Signed out|Déconnecté|Disconnesso|Abgemeldet|Sesión cerrada|ログアウトしました
+已取消删除|Deletion cancelled|Suppression annulée|Eliminazione annullata|Löschen abgebrochen|Eliminación cancelada|削除をキャンセルしました
+请选择|Please select|Veuillez choisir|Seleziona|Bitte auswählen|Selecciona|選択してください
+请输入SKU|Enter SKU|Saisir le SKU|Inserisci SKU|SKU eingeben|Introduce SKU|SKUを入力
+请输入MOQ|Enter MOQ|Saisir le MOQ|Inserisci MOQ|MOQ eingeben|Introduce MOQ|MOQを入力
+请再次输入密码|Re-enter password|Confirmez le mot de passe|Ripeti password|Passwort erneut eingeben|Repite la contraseña|パスワードを再入力
+请再次输入新密码|Re-enter new password|Confirmez le nouveau mot de passe|Ripeti nuova password|Neues Passwort erneut eingeben|Repite la nueva contraseña|新しいパスワードを再入力
+请填写登录名|Enter a login name|Saisissez un identifiant|Inserisci nome accesso|Anmeldenamen eingeben|Introduce nombre de acceso|ログイン名を入力
+选填，例如负责的平台或业务线|Optional, e.g. platform or business line|Facultatif : plateforme ou activité|Facoltativo: piattaforma o area attività|Optional, z. B. Plattform oder Geschäftszweig|Opcional: plataforma o línea de negocio|任意。担当プラットフォームや業務など
+删除 {p0}|Delete {p0}|Supprimer {p0}|Elimina {p0}|{p0} löschen|Eliminar {p0}|{p0} を削除
+编辑 {p0}|Edit {p0}|Modifier {p0}|Modifica {p0}|{p0} bearbeiten|Editar {p0}|{p0} を編集
+移除 {p0}|Remove {p0}|Retirer {p0}|Rimuovi {p0}|{p0} entfernen|Quitar {p0}|{p0} を除去
+删除素材|Delete asset|Supprimer le média|Elimina risorsa|Medium löschen|Eliminar recurso|素材を削除
+待上传图片预览|Selected image preview|Aperçu de l’image sélectionnée|Anteprima immagine selezionata|Vorschau des ausgewählten Bilds|Vista previa de imagen seleccionada|選択画像のプレビュー
+{p0}加载失败，请联系管理员检查；账号列表仍可查看。|Could not load {p0}. Contact an administrator. Accounts are still available.|Chargement de {p0} impossible. Contactez un administrateur. Les comptes restent visibles.|Impossibile caricare {p0}. Contatta l’amministratore. Gli account restano visibili.|{p0} konnte nicht geladen werden. Administrator kontaktieren. Konten bleiben sichtbar.|No se pudo cargar {p0}. Contacta al administrador. Las cuentas siguen visibles.|{p0} の読込に失敗しました。管理者にお問い合わせください。アカウント一覧は表示できます。
+角色列表加载失败，请刷新重试|Could not load roles. Refresh to retry.|Rôles indisponibles. Actualisez pour réessayer.|Impossibile caricare ruoli. Aggiorna per riprovare.|Rollen konnten nicht geladen werden. Aktualisieren.|No se cargaron los roles. Actualiza para reintentar.|ロール一覧を読み込めません。再読込してください。
+Theme / 主题|Theme|Thème|Tema|Thema|Tema|テーマ
+Source / 来源|Source|Source|Origine|Quelle|Origen|出典
+Aspect ratio / 画幅比例|Aspect ratio|Format d’image|Proporzioni|Seitenverhältnis|Relación de aspecto|アスペクト比
+Vehicle Brand / 车辆品牌|Vehicle brand|Marque du véhicule|Marca veicolo|Fahrzeugmarke|Marca del vehículo|車両ブランド
+。扫描|. Scanned|. Analysés|. Scansionati|. Gescannt|. Escaneados|。スキャン
+条素材，状态为已下架|unpublished assets|médias non publiés|risorse non pubblicate|unveröffentlichte Medien|recursos sin publicar|件の非公開素材
+项 · 已登记|items · registered|éléments · enregistrés|elementi · registrati|Einträge · erfasst|elementos · registrados|件・登録済み
+项 · 已跳过|items · skipped|éléments · ignorés|elementi · ignorati|Einträge · übersprungen|elementos · omitidos|件・スキップ
+件 /|items /|articles /|articoli /|Artikel /|artículos /|点／
+单 /|orders /|commandes /|ordini /|Bestellungen /|pedidos /|件／
+种）|types)|types)|tipi)|Typen)|tipos)|種類）
+行明细 / 金额|item rows / amount|lignes d’articles / montant|righe articoli / importo|Artikelzeilen / Betrag|filas de artículos / importe|明細行／金額
+账号「|Account “|Compte «|Account “|Konto „|Cuenta «|アカウント「
+」吗？|”?| » ?|”?|“?|»?|」ですか？
+个人资料更新成功|Profile updated|Profil mis à jour|Profilo aggiornato|Profil aktualisiert|Perfil actualizado|プロフィールを更新しました
+添加产品|Add product|Ajouter un produit|Aggiungi prodotto|Produkt hinzufügen|Añadir producto|製品追加
+获取库存列表失败|Could not load inventory|Chargement du stock impossible|Impossibile caricare inventario|Bestand konnte nicht geladen werden|No se pudo cargar inventario|在庫一覧を読み込めません
+至|to|à|a|bis|a|～
+{p0} 创建了任务|{p0} created the task|{p0} a créé la tâche|{p0} ha creato l’attività|{p0} hat die Aufgabe erstellt|{p0} creó la tarea|{p0} がタスクを作成しました
+{p0} 调整了协作人|{p0} changed collaborators|{p0} a modifié les collaborateurs|{p0} ha modificato i collaboratori|{p0} hat Mitwirkende geändert|{p0} cambió los colaboradores|{p0} が協力者を変更しました
+{p0} 更新了状态|{p0} updated the status|{p0} a modifié l’état|{p0} ha aggiornato lo stato|{p0} hat den Status aktualisiert|{p0} actualizó el estado|{p0} が状態を更新しました
+{p0} 更新了任务|{p0} updated the task|{p0} a modifié la tâche|{p0} ha aggiornato l’attività|{p0} hat die Aufgabe aktualisiert|{p0} actualizó la tarea|{p0} がタスクを更新しました
+{p0} 添加了评论|{p0} added a comment|{p0} a ajouté un commentaire|{p0} ha aggiunto un commento|{p0} hat kommentiert|{p0} añadió un comentario|{p0} がコメントしました
+{p0} 上传了附件|{p0} uploaded an attachment|{p0} a ajouté une pièce jointe|{p0} ha caricato un allegato|{p0} hat einen Anhang hochgeladen|{p0} subió un archivo adjunto|{p0} が添付ファイルをアップロードしました
+{p0} 添加了子任务|{p0} added a subtask|{p0} a ajouté une sous-tâche|{p0} ha aggiunto una sottoattività|{p0} hat eine Unteraufgabe hinzugefügt|{p0} añadió una subtarea|{p0} がサブタスクを追加しました
+确定删除「{p0}」的素材登记？OSS 原文件会保留。|Delete the record for {p0}? The OSS original will be kept.|Supprimer la fiche de {p0} ? L’original OSS sera conservé.|Eliminare il record di {p0}? L’originale OSS sarà conservato.|Eintrag für {p0} löschen? OSS-Original bleibt erhalten.|¿Eliminar el registro de {p0}? Se conservará el original OSS.|{p0} の登録を削除しますか？OSS原本は保持されます。
+确定删除「{p0}」及对应文件吗？此操作无法撤销。|Delete {p0} and its file? This cannot be undone.|Supprimer {p0} et son fichier ? Action irréversible.|Eliminare {p0} e il file? Operazione irreversibile.|{p0} und Datei löschen? Dies kann nicht rückgängig gemacht werden.|¿Eliminar {p0} y su archivo? No se puede deshacer.|{p0} と対応ファイルを削除しますか？元に戻せません。
+已核准|Approved|Approuvé|Approvato|Genehmigt|Aprobado|承認済み
+未核准|Unapproved|Non approuvé|Non approvato|Nicht genehmigt|Sin aprobar|未承認
+万|×10,000|×10 000|×10.000|×10.000|×10.000|万
+素材名称|Asset name|Nom du média|Nome risorsa|Medienname|Nombre del recurso|素材名
+来源类型|Source type|Type de source|Tipo origine|Quelltyp|Tipo de origen|ソース種別
+内容类型|Content type|Type de contenu|Tipo contenuto|Inhaltstyp|Tipo de contenido|コンテンツ種類
+商用状态|Commercial use|Usage commercial|Uso commerciale|Kommerzielle Nutzung|Uso comercial|商用利用
+车辆型号|Vehicle model|Modèle de véhicule|Modello veicolo|Fahrzeugmodell|Modelo de vehículo|車種
+授权期限|License term|Durée de licence|Durata licenza|Lizenzdauer|Plazo de licencia|ライセンス期間
+演示素材|DEMO asset|Média de démonstration|Risorsa demo|Demo-Medium|Recurso demo|デモ素材
+GRXPLORE 首页|GRXPLORE Home|Accueil GRXPLORE|Home GRXPLORE|GRXPLORE Startseite|Inicio GRXPLORE|GRXPLORE ホーム
+广州集客电子|Guangzhou Jike Electronics|Guangzhou Jike Electronics|Guangzhou Jike Electronics|Guangzhou Jike Electronics|Guangzhou Jike Electronics|Guangzhou Jike Electronics
+广州集客电子科技有限公司 logo|Guangzhou Jike Electronics logo|Guangzhou Jike Electronics logo|Guangzhou Jike Electronics logo|Guangzhou Jike Electronics logo|Guangzhou Jike Electronics logo|Guangzhou Jike Electronics logo
+© 2026 广州集客电子科技有限公司|© 2026 Guangzhou Jike Electronics Technology Co., Ltd.|© 2026 Guangzhou Jike Electronics Technology Co., Ltd.|© 2026 Guangzhou Jike Electronics Technology Co., Ltd.|© 2026 Guangzhou Jike Electronics Technology Co., Ltd.|© 2026 Guangzhou Jike Electronics Technology Co., Ltd.|© 2026 Guangzhou Jike Electronics Technology Co., Ltd.
+广州集客电子业务管理平台|Jike Business Management|Gestion d’entreprise Jike|Gestione aziendale Jike|Jike Unternehmensverwaltung|Gestión empresarial Jike|Jike 業務管理
+粤ICP备2026175553号-1|粤ICP备2026175553号-1|粤ICP备2026175553号-1|粤ICP备2026175553号-1|粤ICP备2026175553号-1|粤ICP备2026175553号-1|粤ICP备2026175553号-1
+{p0} · {p1}|{p0} · {p1}|{p0} · {p1}|{p0} · {p1}|{p0} · {p1}|{p0} · {p1}|{p0} · {p1}
+{p0}（{p1}）|{p0} ({p1})|{p0} ({p1})|{p0} ({p1})|{p0} ({p1})|{p0} ({p1})|{p0} ({p1})
+Commercial Use Status / 商用状态|Commercial use|Usage commercial|Uso commerciale|Kommerzielle Nutzung|Uso comercial|商用利用
+DEMO · 演示素材|DEMO asset|Média de démonstration|Risorsa demo|Demo-Medium|Recurso demo|デモ素材
+Images 图片|Images|Images|Immagini|Bilder|Imágenes|画像
+License Term / 授权期限|License term|Durée de licence|Durata licenza|Lizenzdauer|Plazo de licencia|ライセンス期間
+Model / 型号|Model|Modèle|Modello|Modell|Modelo|型番
+Platform / 平台|Platform|Plateforme|Piattaforma|Plattform|Plataforma|プラットフォーム
+Product / 素材名称|Asset name|Nom du média|Nome risorsa|Medienname|Nombre del recurso|素材名
+Product / 素材名称（自动生成）|Asset name|Nom du média|Nome risorsa|Medienname|Nombre del recurso|素材名
+Product / 素材名称（自动生成） >|Asset name|Nom du média|Nome risorsa|Medienname|Nombre del recurso|素材名
+Series / 系列|Series|Série|Serie|Serie|Serie|シリーズ
+Source Type / 来源类型|Source type|Type de source|Tipo origine|Quelltyp|Tipo de origen|ソース種別
+Status / 发布状态|Publication status|État de publication|Stato pubblicazione|Veröffentlichungsstatus|Estado de publicación|公開状態
+Type / 内容类型|Content type|Type de contenu|Tipo contenuto|Inhaltstyp|Tipo de contenido|コンテンツ種類
+Vehicle Brand Model / 车辆型号|Vehicle model|Modèle de véhicule|Modello veicolo|Fahrzeugmodell|Modelo de vehículo|車種
+Video / 图片文件|File type|Type de fichier|Tipo file|Dateityp|Tipo de archivo|ファイル種類
+Video / 图片链接|File type|Type de fichier|Tipo file|Dateityp|Tipo de archivo|ファイル種類
+Video / 视频文件|Videos|Vidéos|Video|Videos|Vídeos|動画
+Videos 视频|Videos|Vidéos|Video|Videos|Vídeos|動画
+件（|items (|articles (|articoli (|Artikel (|artículos (|点 (
+任务已创建|Task created|Tâche créé|Attività creato|Aufgabe erstellt|Tarea creado|タスク 作成しました
+任务已删除|Task deleted|Tâche supprimé|Attività eliminato|Aufgabe gelöscht|Tarea eliminado|タスク 削除しました
+任务已更新|Task updated|Tâche mis à jour|Attività aggiornato|Aufgabe aktualisiert|Tarea actualizado|タスク 更新しました
+保存失败|Save failed|Enregistrer : échec|Salva non riuscito|Speichern fehlgeschlagen|Guardar fallido|保存に失敗しました
+保存失败，响应异常|Save failed|Enregistrer : échec|Salva non riuscito|Speichern fehlgeschlagen|Guardar fallido|保存に失敗しました
+保存失败，请检查后端服务|Save failed|Enregistrer : échec|Salva non riuscito|Speichern fehlgeschlagen|Guardar fallido|保存に失敗しました
+保存成功|Save successful|Enregistrer réussi|Salva riuscito|Speichern erfolgreich|Guardar correcto|保存 成功
+保存成功！|Save successful|Enregistrer réussi|Salva riuscito|Speichern erfolgreich|Guardar correcto|保存 成功
+修改失败|Changes failed|Modification : échec|Modifica non riuscito|Änderung fehlgeschlagen|Cambio fallido|変更に失敗しました
+修改成功|Changes successful|Modification réussi|Modifica riuscito|Änderung erfolgreich|Cambio correcto|変更 成功
+入库成功|Stock in successful|Entrée en stock réussi|Carico riuscito|Wareneingang erfolgreich|Entrada correcto|入庫 成功
+全部素材均已发布。|All assets are published|Tous les médias sont publiés|Tutte le risorse sono pubblicate|Alle Medien sind veröffentlicht|Todos los recursos están publicados|すべての素材は公開済みです
+关闭密码|Close|Fermer|Chiudi|Schließen|Cerrar|閉じる
+关闭提示|Close|Fermer|Chiudi|Schließen|Cerrar|閉じる
+关闭编辑|Close|Fermer|Chiudi|Schließen|Cerrar|閉じる
+出库成功|Stock out successful|Sortie de stock réussi|Scarico riuscito|Warenausgang erfolgreich|Salida correcto|出庫 成功
+分类已创建|Category created|Catégorie créé|Categoria creato|Kategorie erstellt|Categoría creado|カテゴリ 作成しました
+分类已删除|Category deleted|Catégorie supprimé|Categoria eliminato|Kategorie gelöscht|Categoría eliminado|カテゴリ 削除しました
+分类已更新|Category updated|Catégorie mis à jour|Categoria aggiornato|Kategorie aktualisiert|Categoría actualizado|カテゴリ 更新しました
+删除产品|Delete Product|Supprimer Produit|Elimina Prodotto|Löschen Produkt|Eliminar Producto|削除 製品
+删除产品失败|Delete Product failed|Supprimer Produit : échec|Elimina Prodotto non riuscito|Löschen Produkt fehlgeschlagen|Eliminar Producto fallido|削除 製品に失敗しました
+删除产品成功|Delete Product successful|Supprimer Produit réussi|Elimina Prodotto riuscito|Löschen Produkt erfolgreich|Eliminar Producto correcto|削除 製品 成功
+删除失败|Delete failed|Supprimer : échec|Elimina non riuscito|Löschen fehlgeschlagen|Eliminar fallido|削除に失敗しました
+删除成功|Delete successful|Supprimer réussi|Elimina riuscito|Löschen erfolgreich|Eliminar correcto|削除 成功
+删除角色|Delete Role|Supprimer Rôle|Elimina Ruolo|Löschen Rolle|Eliminar Rol|削除 ロール
+加载任务列表失败|Failed to load Task|Échec du chargement : Tâche|Caricamento non riuscito: Attività|Laden fehlgeschlagen: Aufgabe|Error al cargar: Tarea|読込失敗：タスク
+加载任务详情失败|Failed to load Task|Échec du chargement : Tâche|Caricamento non riuscito: Attività|Laden fehlgeschlagen: Aufgabe|Error al cargar: Tarea|読込失敗：タスク
+加载看板失败|Failed to load Board|Échec du chargement : Tableau|Caricamento non riuscito: Bacheca|Laden fehlgeschlagen: Board|Error al cargar: Tablero|読込失敗：ボード
+协作人（|Collaborators (|Collaborateurs (|Collaboratori (|Mitwirkende (|Colaboradores (|協力者 (
+图片 Image|Images|Images|Immagini|Bilder|Imágenes|画像
+图片 Images|Images|Images|Immagini|Bilder|Imágenes|画像
+图片上传失败|Image upload failed|Import d’image : échec|Caricamento immagine non riuscito|Bildupload fehlgeschlagen|Subida de imagen fallido|画像アップロードに失敗しました
+图片上传失败，请检查后端服务|Image upload failed|Import d’image : échec|Caricamento immagine non riuscito|Bildupload fehlgeschlagen|Subida de imagen fallido|画像アップロードに失敗しました
+图片上传成功|Image upload successful|Import d’image réussi|Caricamento immagine riuscito|Bildupload erfolgreich|Subida de imagen correcto|画像アップロード 成功
+图片链接 / 文件|Images|Images|Immagini|Bilder|Imágenes|画像
+子任务（|Subtasks (|Sous-tâches (|Sottoattività (|Unteraufgaben (|Subtareas (|サブタスク (
+密码 *|Password|Mot de passe|Password|Passwort|Contraseña|パスワード
+密码（至少6位）|Password must contain at least 6 characters|Le mot de passe doit contenir au moins 6 caractères|La password deve contenere almeno 6 caratteri|Das Passwort muss mindestens 6 Zeichen enthalten|La contraseña debe tener al menos 6 caracteres|パスワードは6文字以上にしてください
+导入失败|Import failed|Importer : échec|Importa non riuscito|Importieren fehlgeschlagen|Importar fallido|インポートに失敗しました
+导入失败，请稍后重试|Import failed|Importer : échec|Importa non riuscito|Importieren fehlgeschlagen|Importar fallido|インポートに失敗しました
+导出失败|Export failed|Exportation : échec|Esportazione non riuscito|Export fehlgeschlagen|Exportación fallido|エクスポートに失敗しました
+导出成功|Export successful|Exportation réussi|Esportazione riuscito|Export erfolgreich|Exportación correcto|エクスポート 成功
+按下方字段顺序生成；空值跳过，多选用 + 连接。未填写字段时保留原名称。|Fields are joined in order; empty fields are skipped and multiple values use +. The original name is kept if fields are empty.|Champs joints dans l’ordre, valeurs vides ignorées et choix multiples séparés par +. Le nom d’origine est conservé si tout est vide.|Campi uniti in ordine; quelli vuoti sono ignorati e i valori multipli usano +. Se tutti vuoti, resta il nome originale.|Felder werden der Reihe nach verbunden; leere übersprungen, Mehrfachwerte mit +. Ohne Angaben bleibt der Originalname.|Se unen los campos en orden, se omiten vacíos y se usa + para varios valores. Si están vacíos se conserva el nombre original.|フィールド順に連結し、空欄は省略、複数値は+で接続します。未入力の場合は元の名称を保持します。
+操作失败|Action failed. Try again later.|Échec de l’action. Réessayez plus tard.|Operazione non riuscita. Riprova più tardi.|Aktion fehlgeschlagen. Später erneut versuchen.|Error en la acción. Reintenta más tarde.|操作に失敗しました。後で再試行してください。
+操作成功|Actions successful|Actions réussi|Azioni riuscito|Aktionen erfolgreich|Acciones correcto|操作 成功
+新增H5账号|Add library account|Ajouter un compte bibliothèque|Aggiungi account libreria|Bibliothekskonto hinzufügen|Añadir cuenta de biblioteca|ライブラリアカウント追加
+新增用户|Add User|Ajouter Utilisateur|Aggiungi Utente|Hinzufügen Benutzer|Añadir Usuario|追加 ユーザー
+新增角色|Add Role|Ajouter Rôle|Aggiungi Ruolo|Hinzufügen Rolle|Añadir Rol|追加 ロール
+新增账号|Add Account|Ajouter Compte|Aggiungi Account|Hinzufügen Konto|Añadir Cuenta|追加 アカウント
+新增部门|Add Department|Ajouter Service|Aggiungi Reparto|Hinzufügen Abteilung|Añadir Departamento|追加 部署
+无图|No product image|Aucune image produit|Nessuna immagine prodotto|Kein Produktbild|Sin imagen del producto|製品画像なし
+暂未上传产品图片|No product image|Aucune image produit|Nessuna immagine prodotto|Kein Produktbild|Sin imagen del producto|製品画像なし
+暂未上传品牌包装图片|No packaging image|Aucune image d’emballage|Nessuna immagine imballaggio|Kein Verpackungsbild|Sin imagen del embalaje|梱包画像なし
+更新失败|Update failed|Mise à jour : échec|Aggiornamento non riuscito|Aktualisierung fehlgeschlagen|Actualización fallido|更新に失敗しました
+海外竞对参考价-美：SP|US competitor price (SP)|Prix concurrent US (SP)|Prezzo concorrente USA (SP)|US-Wettbewerbspreis (SP)|Precio competidor EE. UU. (SP)|米国競合価格（SP）
+海外竞对参考价-美：ql|US competitor price (Quad Lock)|Prix concurrent US (Quad Lock)|Prezzo concorrente USA (Quad Lock)|US-Wettbewerbspreis (Quad Lock)|Precio competidor EE. UU. (Quad Lock)|米国競合価格（Quad Lock）
+添加失败|Add failed|Ajouter : échec|Aggiungi non riuscito|Hinzufügen fehlgeschlagen|Añadir fallido|追加に失敗しました
+添加成功|Add successful|Ajouter réussi|Aggiungi riuscito|Hinzufügen erfolgreich|Añadir correcto|追加 成功
+状态已更新|Status updated|État mis à jour|Stato aggiornato|Status aktualisiert|Estado actualizado|状態 更新しました
+用户创建成功|User creation successful|Création d’utilisateur réussi|Creazione utente riuscito|Benutzererstellung erfolgreich|Creación de usuario correcto|ユーザー作成 成功
+用户删除成功|User deletion successful|Suppression d’utilisateur réussi|Eliminazione utente riuscito|Benutzerlöschung erfolgreich|Eliminación de usuario correcto|ユーザー削除 成功
+用户更新成功|User update successful|Mise à jour utilisateur réussi|Aggiornamento utente riuscito|Benutzeraktualisierung erfolgreich|Actualización de usuario correcto|ユーザー更新 成功
+登 录|Sign in|Connexion|Accedi|Anmelden|Iniciar sesión|ログイン
+登录名 *|Login name|Identifiant|Nome accesso|Anmeldename|Nombre de acceso|ログイン名
+登录名（至少3位）|Login name|Identifiant|Nome accesso|Anmeldename|Nombre de acceso|ログイン名
+登录失败，用户名/邮箱或密码错误|Incorrect username, email or password|Identifiant, e-mail ou mot de passe incorrect|Nome utente, email o password errati|Benutzername, E-Mail oder Passwort falsch|Usuario, correo o contraseña incorrectos|ユーザー名・メールまたはパスワードが違います
+登录失败，请检查用户名/邮箱和密码|Incorrect username, email or password|Identifiant, e-mail ou mot de passe incorrect|Nome utente, email o password errati|Benutzername, E-Mail oder Passwort falsch|Usuario, correo o contraseña incorrectos|ユーザー名・メールまたはパスワードが違います
+移动失败|Move failed|Déplacement : échec|Spostamento non riuscito|Verschieben fehlgeschlagen|Movimiento fallido|移動に失敗しました
+编辑用户|Edit User|Modifier Utilisateur|Modifica Utente|Bearbeiten Benutzer|Editar Usuario|編集 ユーザー
+编辑账号|Edit Account|Modifier Compte|Modifica Account|Bearbeiten Konto|Editar Cuenta|編集 アカウント
+编辑账号 |Edit Account|Modifier Compte|Modifica Account|Bearbeiten Konto|Editar Cuenta|編集 アカウント
+编辑部门|Edit Department|Modifier Service|Modifica Reparto|Bearbeiten Abteilung|Editar Departamento|編集 部署
+获取产品列表失败|Failed to load Product|Échec du chargement : Produit|Caricamento non riuscito: Prodotto|Laden fehlgeschlagen: Produkt|Error al cargar: Producto|読込失敗：製品
+获取产品详情失败|Failed to load Product|Échec du chargement : Produit|Caricamento non riuscito: Prodotto|Laden fehlgeschlagen: Produkt|Error al cargar: Producto|読込失敗：製品
+获取用户信息失败|Failed to load User information|Échec du chargement : Informations utilisateur|Caricamento non riuscito: Informazioni utente|Laden fehlgeschlagen: Benutzerinformationen|Error al cargar: Información del usuario|読込失敗：ユーザー情報
+获取用户列表失败|Failed to load User|Échec du chargement : Utilisateur|Caricamento non riuscito: Utente|Laden fehlgeschlagen: Benutzer|Error al cargar: Usuario|読込失敗：ユーザー
+获取部门列表失败|Failed to load Department|Échec du chargement : Service|Caricamento non riuscito: Reparto|Laden fehlgeschlagen: Abteilung|Error al cargar: Departamento|読込失敗：部署
+视频 Video|Videos|Vidéos|Video|Videos|Vídeos|動画
+视频 Videos|Videos|Vidéos|Video|Videos|Vídeos|動画
+角色已删除|Role deleted|Rôle supprimé|Ruolo eliminato|Rolle gelöscht|Rol eliminado|ロール 削除しました
+角色权限已保存|Role permissions saved|Droits des rôles enregistré|Permessi dei ruoli salvato|Rollenberechtigungen gespeichert|Permisos de roles guardado|ロール権限 保存しました
+请输入EAN码|Enter EAN|Saisir : EAN|Inserisci EAN|Eingeben: EAN|Introduce EAN|入力：EANコード
+SP竞对参考价|US competitor price (SP)|Prix concurrent US (SP)|Prezzo concorrente USA (SP)|US-Wettbewerbspreis (SP)|Precio competidor EE. UU. (SP)|米国競合価格（SP）
+请输入SP竞对参考价|Enter US competitor price (SP)|Saisir : Prix concurrent US (SP)|Inserisci Prezzo concorrente USA (SP)|Eingeben: US-Wettbewerbspreis (SP)|Introduce Precio competidor EE. UU. (SP)|入力：米国競合価格（SP）
+ql竞对参考价|US competitor price (Quad Lock)|Prix concurrent US (Quad Lock)|Prezzo concorrente USA (Quad Lock)|US-Wettbewerbspreis (Quad Lock)|Precio competidor EE. UU. (Quad Lock)|米国競合価格（Quad Lock）
+请输入ql竞对参考价|Enter US competitor price (Quad Lock)|Saisir : Prix concurrent US (Quad Lock)|Inserisci Prezzo concorrente USA (Quad Lock)|Eingeben: US-Wettbewerbspreis (Quad Lock)|Introduce Precio competidor EE. UU. (Quad Lock)|入力：米国競合価格（Quad Lock）
+请输入中国零售价|Enter China retail price|Saisir : Prix de détail Chine|Inserisci Prezzo al dettaglio Cina|Eingeben: Einzelhandelspreis China|Introduce Precio minorista China|入力：中国小売価格
+请输入产品净重|Enter Net weight|Saisir : Poids net|Inserisci Peso netto|Eingeben: Nettogewicht|Introduce Peso neto|入力：正味重量
+请输入产品包装英文名称|Enter English packaging name|Saisir : Nom anglais de l’emballage|Inserisci Nome imballaggio in inglese|Eingeben: Englischer Verpackungsname|Introduce Nombre del embalaje en inglés|入力：パッケージ英語名
+请输入产品卖点|Enter Product highlights|Saisir : Points forts|Inserisci Punti di forza|Eingeben: Produktvorteile|Introduce Características destacadas|入力：製品の特長
+请输入产品名称|Enter Product name|Saisir : Nom du produit|Inserisci Nome prodotto|Eingeben: Produktname|Introduce Nombre del producto|入力：製品名
+请输入产品编号|Enter Product code|Saisir : Code produit|Inserisci Codice prodotto|Eingeben: Produktcode|Introduce Código de producto|入力：製品コード
+请输入任务标题|Enter Task title|Saisir : Titre de tâche|Inserisci Titolo attività|Eingeben: Aufgabentitel|Introduce Título de tarea|入力：タスク名
+请输入内小箱规格|Enter Inner box size|Saisir : Dimensions boîte intérieure|Inserisci Dimensioni scatola interna|Eingeben: Innenkartonmaße|Introduce Dimensiones caja interior|入力：内箱寸法
+内箱SKU代码|Inner box SKU (ICS)|SKU boîte intérieure (ICS)|SKU scatola interna (ICS)|Innenkarton-SKU (ICS)|SKU caja interior (ICS)|内箱SKU（ICS）
+请输入内箱SKU代码|Enter Inner box SKU (ICS)|Saisir : SKU boîte intérieure (ICS)|Inserisci SKU scatola interna (ICS)|Eingeben: Innenkarton-SKU (ICS)|Introduce SKU caja interior (ICS)|入力：内箱SKU（ICS）
+请输入内箱装箱数量|Enter Inner box quantity|Saisir : Quantité boîte intérieure|Inserisci Quantità scatola interna|Eingeben: Menge Innenkarton|Introduce Cantidad caja interior|入力：内箱入数
+内纸箱条形码|Inner carton barcode (ICB)|Code-barres carton intérieur (ICB)|Codice a barre cartone interno (ICB)|Innenkarton-Barcode (ICB)|Código de barras caja interior (ICB)|内箱バーコード（ICB）
+请输入内纸箱条形码|Enter Inner carton barcode (ICB)|Saisir : Code-barres carton intérieur (ICB)|Inserisci Codice a barre cartone interno (ICB)|Eingeben: Innenkarton-Barcode (ICB)|Introduce Código de barras caja interior (ICB)|入力：内箱バーコード（ICB）
+请输入分类名称|Enter Category name|Saisir : Nom de catégorie|Inserisci Nome categoria|Eingeben: Kategoriename|Introduce Nombre de categoría|入力：カテゴリ名
+请输入包装规格|Enter Package size|Saisir : Dimensions emballage|Inserisci Dimensioni imballaggio|Eingeben: Verpackungsmaße|Introduce Dimensiones del embalaje|入力：梱包寸法
+请输入品名|Enter Product name|Saisir : Nom du produit|Inserisci Nome prodotto|Eingeben: Produktname|Introduce Nombre del producto|入力：品名
+请输入型号|Enter Model|Saisir : Modèle|Inserisci Modello|Eingeben: Modell|Introduce Modelo|入力：型番
+请输入备注|Enter Notes|Saisir : Notes|Inserisci Note|Eingeben: Notizen|Introduce Notas|入力：備考
+请输入备注（1）|Enter Notes (1)|Saisir : Notes (1)|Inserisci Note (1)|Eingeben: Notizen (1)|Introduce Notas (1)|入力：備考（1）
+请输入备注（2）|Enter Notes (2)|Saisir : Notes (2)|Inserisci Note (2)|Eingeben: Notizen (2)|Introduce Notas (2)|入力：備考（2）
+请输入外大箱规格|Enter Outer carton size|Saisir : Dimensions carton extérieur|Inserisci Dimensioni cartone esterno|Eingeben: Außenkartonmaße|Introduce Dimensiones caja exterior|入力：外箱寸法
+外箱SKU代码|Outer carton SKU (MCS)|SKU carton extérieur (MCS)|SKU cartone esterno (MCS)|Außenkarton-SKU (MCS)|SKU caja exterior (MCS)|外箱SKU（MCS）
+请输入外箱SKU代码|Enter Outer carton SKU (MCS)|Saisir : SKU carton extérieur (MCS)|Inserisci SKU cartone esterno (MCS)|Eingeben: Außenkarton-SKU (MCS)|Introduce SKU caja exterior (MCS)|入力：外箱SKU（MCS）
+请输入外箱装箱数量|Enter Outer carton quantity|Saisir : Quantité carton extérieur|Inserisci Quantità cartone esterno|Eingeben: Menge Außenkarton|Introduce Cantidad caja exterior|入力：外箱入数
+请输入密码|Enter Password|Saisir : Mot de passe|Inserisci Password|Eingeben: Passwort|Introduce Contraseña|入力：パスワード
+请输入建议销售价|Enter Suggested retail price|Saisir : Prix de vente conseillé|Inserisci Prezzo consigliato|Eingeben: Empfohlener Verkaufspreis|Introduce Precio de venta sugerido|入力：推奨販売価格
+请输入建议销售价（1）|Enter Suggested retail price (1)|Saisir : Prix conseillé (1)|Inserisci Prezzo consigliato (1)|Eingeben: Empfohlener Preis (1)|Introduce Precio sugerido (1)|入力：推奨販売価格（1）
+请输入成本|Enter Cost|Saisir : Coût|Inserisci Costo|Eingeben: Kosten|Introduce Coste|入力：原価
+请输入成本（1）|Enter Cost (1)|Saisir : Coût (1)|Inserisci Costo (1)|Eingeben: Kosten (1)|Introduce Coste (1)|入力：原価（1）
+请输入手机号|Enter Phone number|Saisir : Téléphone|Inserisci Telefono|Eingeben: Telefonnummer|Introduce Teléfono|入力：電話番号
+请输入数量|Enter Quantity|Saisir : Quantité|Inserisci Quantità|Eingeben: Menge|Introduce Cantidad|入力：数量
+请输入整箱毛重|Enter Carton gross weight|Saisir : Poids brut du carton|Inserisci Peso lordo cartone|Eingeben: Bruttogewicht Karton|Introduce Peso bruto de caja|入力：箱総重量
+请输入材料|Enter Material|Saisir : Matériau|Inserisci Materiale|Eingeben: Material|Introduce Material|入力：材質
+请输入标准配置|Enter Standard equipment|Saisir : Équipement standard|Inserisci Dotazione standard|Eingeben: Standardausstattung|Introduce Equipamiento estándar|入力：標準構成
+欧洲价格|Europe (€)|Europe (€)|Europa (€)|Europa (€)|Europa (€)|欧州（€）
+请输入欧洲价格|Enter Europe (€)|Saisir : Europe (€)|Inserisci Europa (€)|Eingeben: Europa (€)|Introduce Europa (€)|入力：欧州（€）
+请输入毛重|Enter Gross weight|Saisir : Poids brut|Inserisci Peso lordo|Eingeben: Bruttogewicht|Introduce Peso bruto|入力：総重量
+请输入海关编码|Enter Customs code|Saisir : Code douanier|Inserisci Codice doganale|Eingeben: Zolltarifnummer|Introduce Código aduanero|入力：関税コード
+请输入生产工艺|Enter Manufacturing process|Saisir : Procédé de fabrication|Inserisci Processo produttivo|Eingeben: Herstellungsverfahren|Introduce Proceso de fabricación|入力：製造工程
+请输入用户名|Enter Username|Saisir : Nom d’utilisateur|Inserisci Nome utente|Eingeben: Benutzername|Introduce Usuario|入力：ユーザー名
+请输入用户名或邮箱|Enter Username or email|Saisir : Identifiant ou e-mail|Inserisci Nome utente o email|Eingeben: Benutzername oder E-Mail|Introduce Usuario o correo|入力：ユーザー名またはメール
+请输入真实姓名|Enter Full name|Saisir : Nom complet|Inserisci Nome completo|Eingeben: Vollständiger Name|Introduce Nombre completo|入力：氏名
+请输入竞对参考价|Enter Competitor price|Saisir : Prix concurrent|Inserisci Prezzo concorrente|Eingeben: Wettbewerbspreis|Introduce Precio de competencia|入力：競合参考価格
+请输入系列名称|Enter Series name|Saisir : Nom de série|Inserisci Nome serie|Eingeben: Serienname|Introduce Nombre de serie|入力：シリーズ名
+请输入系列编号|Enter Series code|Saisir : Code série|Inserisci Codice serie|Eingeben: Seriencode|Introduce Código de serie|入力：シリーズコード
+请输入编号前缀|Enter Code prefix|Saisir : Préfixe du code|Inserisci Prefisso codice|Eingeben: Codepräfix|Introduce Prefijo de código|入力：番号の接頭辞
+美国价格|US (USD)|États-Unis (USD)|USA (USD)|USA (USD)|EE. UU. (USD)|米国（USD）
+请输入美国价格|Enter US (USD)|Saisir : États-Unis (USD)|Inserisci USA (USD)|Eingeben: USA (USD)|Introduce EE. UU. (USD)|入力：米国（USD）
+请输入美国条形码编号|Enter US barcode|Saisir : Code-barres américain|Inserisci Codice a barre USA|Eingeben: US-Barcode|Introduce Código de barras de EE. UU.|入力：米国バーコード
+请输入英文产品名称|Enter English product name|Saisir : Nom anglais du produit|Inserisci Nome prodotto in inglese|Eingeben: Englischer Produktname|Introduce Nombre del producto en inglés|入力：製品英語名
+请输入装箱数量|Enter Packing quantity|Saisir : Quantité par carton|Inserisci Quantità imballo|Eingeben: Verpackungsmenge|Introduce Cantidad por caja|入力：梱包数量
+请输入规格参数|Enter Specifications|Saisir : Caractéristiques|Inserisci Specifiche|Eingeben: Technische Daten|Introduce Especificaciones|入力：仕様
+请输入角色名称|Enter Role name|Saisir : Nom du rôle|Inserisci Nome ruolo|Eingeben: Rollenname|Introduce Nombre del rol|入力：ロール名
+请输入账号|Enter Account|Saisir : Compte|Inserisci Account|Eingeben: Konto|Introduce Cuenta|入力：アカウント
+请输入适配车型|Enter Compatible vehicles|Saisir : Véhicules compatibles|Inserisci Veicoli compatibili|Eingeben: Kompatible Fahrzeuge|Introduce Vehículos compatibles|入力：適合車種
+请输入邮箱|Enter Email|Saisir : E-mail|Inserisci Email|Eingeben: E-Mail|Introduce Correo electrónico|入力：メールアドレス
+请输入部门名称|Enter Department name|Saisir : Nom du service|Inserisci Nome reparto|Eingeben: Abteilungsname|Introduce Nombre del departamento|入力：部署名
+请选择产品状态|Select Product status|Choisir : État du produit|Seleziona Stato prodotto|Auswählen: Produktstatus|Selecciona Estado del producto|選択：製品状態
+请选择仓库|Select Warehouse|Choisir : Entrepôt|Seleziona Magazzino|Auswählen: Lager|Selecciona Almacén|選択：倉庫
+请选择供应状态|Select Supply status|Choisir : État d’approvisionnement|Seleziona Stato fornitura|Auswählen: Lieferstatus|Selecciona Estado de suministro|選択：供給状態
+请选择分类|Select Category|Choisir : Catégorie|Seleziona Categoria|Auswählen: Kategorie|Selecciona Categoría|選択：カテゴリ
+请选择颜色|Select Color|Choisir : Couleur|Seleziona Colore|Auswählen: Farbe|Selecciona Color|選択：色
+请选择或输入颜色|Select Color|Choisir : Couleur|Seleziona Colore|Auswählen: Farbe|Selecciona Color|選択：色
+请选择所属部门|Select Department|Choisir : Service de rattachement|Seleziona Reparto di appartenenza|Auswählen: Zugehörige Abteilung|Selecciona Departamento asignado|選択：所属部署
+请选择系列|Select Series|Choisir : Série|Seleziona Serie|Auswählen: Serie|Selecciona Serie|選択：シリーズ
+请选择角色|Select Role|Choisir : Rôle|Seleziona Ruolo|Auswählen: Rolle|Selecciona Rol|選択：ロール
+请选择部门|Select Department|Choisir : Service|Seleziona Reparto|Auswählen: Abteilung|Selecciona Departamento|選択：部署
+账号已保存|Account saved|Compte enregistré|Account salvato|Konto gespeichert|Cuenta guardado|アカウント 保存しました
+账号状态已更新|Account status updated|État du compte mis à jour|Stato account aggiornato|Kontostatus aktualisiert|Estado de la cuenta actualizado|アカウント状態 更新しました
+输入 SKU|Enter SKU|Saisir le SKU|Inserisci SKU|SKU eingeben|Introduce SKU|SKUを入力
+请输入平台|Enter Platform|Saisir : Plateforme|Inserisci Piattaforma|Eingeben: Plattform|Introduce Plataforma|入力：プラットフォーム
+输入平台|Enter Platform|Saisir : Plateforme|Inserisci Piattaforma|Eingeben: Plattform|Introduce Plataforma|入力：プラットフォーム
+请输入授权期限|Enter License term|Saisir : Durée de licence|Inserisci Durata licenza|Eingeben: Lizenzdauer|Introduce Plazo de licencia|入力：ライセンス期間
+输入授权期限|Enter License term|Saisir : Durée de licence|Inserisci Durata licenza|Eingeben: Lizenzdauer|Introduce Plazo de licencia|入力：ライセンス期間
+请输入车辆型号|Enter Vehicle model|Saisir : Modèle de véhicule|Inserisci Modello veicolo|Eingeben: Fahrzeugmodell|Introduce Modelo de vehículo|入力：車種
+输入车辆型号|Enter Vehicle model|Saisir : Modèle de véhicule|Inserisci Modello veicolo|Eingeben: Fahrzeugmodell|Introduce Modelo de vehículo|入力：車種
+选择分类|Select Category|Choisir : Catégorie|Seleziona Categoria|Auswählen: Kategorie|Selecciona Categoría|選択：カテゴリ
+选择系列|Select Series|Choisir : Série|Seleziona Serie|Auswählen: Serie|Selecciona Serie|選択：シリーズ
+选择负责人|Select Assignee|Choisir : Responsable|Seleziona Assegnatario|Auswählen: Verantwortlicher|Selecciona Responsable|選択：担当者
+选择部门|Select Department|Choisir : Service|Seleziona Reparto|Auswählen: Abteilung|Selecciona Departamento|選択：部署
+部门创建成功|Department creation successful|Création de service réussi|Creazione reparto riuscito|Abteilungserstellung erfolgreich|Creación de departamento correcto|部署作成 成功
+部门删除成功|Department deletion successful|Suppression de service réussi|Eliminazione reparto riuscito|Abteilungslöschung erfolgreich|Eliminación de departamento correcto|部署削除 成功
+部门更新成功|Department update successful|Mise à jour du service réussi|Aggiornamento reparto riuscito|Abteilungsaktualisierung erfolgreich|Actualización de departamento correcto|部署更新 成功
+重置密码（留空则不修改）|Reset password (leave blank to keep)|Réinitialiser (vide pour conserver)|Reimposta password (vuoto per mantenere)|Passwort zurücksetzen (leer: beibehalten)|Restablecer contraseña (vacío: conservar)|パスワード再設定（空欄で変更なし）
+编辑产品|Edit Product|Modifier Produit|Modifica Prodotto|Bearbeiten Produkt|Editar Producto|編集 製品
+新增产品|Add Product|Ajouter Produit|Aggiungi Prodotto|Hinzufügen Produkt|Añadir Producto|追加 製品
+请输入确认密码|Enter Confirm password|Saisir : Confirmer le mot de passe|Inserisci Conferma password|Eingeben: Passwort bestätigen|Introduce Confirmar contraseña|入力：パスワード確認
+加载用户列表失败|Failed to load User|Échec du chargement : Utilisateur|Caricamento non riuscito: Utente|Laden fehlgeschlagen: Benutzer|Error al cargar: Usuario|読込失敗：ユーザー
+加载分类失败|Failed to load Category|Échec du chargement : Catégorie|Caricamento non riuscito: Categoria|Laden fehlgeschlagen: Kategorie|Error al cargar: Categoría|読込失敗：カテゴリ
+加载用户失败|Failed to load User|Échec du chargement : Utilisateur|Caricamento non riuscito: Utente|Laden fehlgeschlagen: Benutzer|Error al cargar: Usuario|読込失敗：ユーザー
+回车|Enter|Entrée|Invio|Eingabe|Intro|Enter
+引用|Quote|Citation|Citazione|Zitat|Cita|引用
+代码块|Code block|Bloc de code|Blocco di codice|Codeblock|Bloque de código|コードブロック
+文字颜色|Font color|Couleur du texte|Colore del testo|Textfarbe|Color de texto|文字色
+背景色|Background color|Couleur de fond|Colore di sfondo|Hintergrundfarbe|Color de fondo|背景色
+默认颜色|Default color|Couleur par défaut|Colore predefinito|Standardfarbe|Color predeterminado|既定の色
+清除背景色|Clear background|Effacer le fond|Rimuovi sfondo|Hintergrund entfernen|Borrar fondo|背景色を解除
+分割线|Divider|Séparateur|Separatore|Trennlinie|Separador|区切り線
+表情|Emoji|Émoji|Emoji|Emoji|Emoji|絵文字
+字号|Font size|Taille du texte|Dimensione carattere|Schriftgröße|Tamaño de letra|文字サイズ
+默认字号|Default size|Taille par défaut|Dimensione predefinita|Standardgröße|Tamaño predeterminado|既定のサイズ
+字体|Font|Police|Carattere|Schriftart|Tipo de letra|フォント
+默认字体|Default font|Police par défaut|Carattere predefinito|Standardschrift|Fuente predeterminada|既定のフォント
+全屏|Full screen|Plein écran|Schermo intero|Vollbild|Pantalla completa|全画面
+标题|Heading|Titre|Titolo|Überschrift|Encabezado|見出し
+正文|Text|Texte|Testo|Text|Texto|本文
+网络图片|Online image|Image en ligne|Immagine online|Onlinebild|Imagen en línea|オンライン画像
+删除图片|Delete image|Supprimer l’image|Elimina immagine|Bild löschen|Eliminar imagen|画像を削除
+编辑图片|Edit image|Modifier l’image|Modifica immagine|Bild bearbeiten|Editar imagen|画像を編集
+查看链接|View link|Ouvrir le lien|Apri collegamento|Link öffnen|Ver enlace|リンクを開く
+图片地址|Image URL|Adresse de l’image|URL immagine|Bildadresse|URL de la imagen|画像URL
+图片描述|Image description|Description de l’image|Descrizione immagine|Bildbeschreibung|Descripción de la imagen|画像の説明
+图片链接|Image link|Lien de l’image|Collegamento immagine|Bildlink|Enlace de la imagen|画像リンク
+减少缩进|Decrease indent|Réduire le retrait|Riduci rientro|Einzug verkleinern|Reducir sangría|インデントを減らす
+增加缩进|Increase indent|Augmenter le retrait|Aumenta rientro|Einzug vergrößern|Aumentar sangría|インデントを増やす
+左对齐|Align left|Aligner à gauche|Allinea a sinistra|Linksbündig|Alinear a la izquierda|左揃え
+右对齐|Align right|Aligner à droite|Allinea a destra|Rechtsbündig|Alinear a la derecha|右揃え
+居中对齐|Align center|Centrer|Centra|Zentrieren|Centrar|中央揃え
+两端对齐|Justify|Justifier|Giustifica|Blocksatz|Justificar|両端揃え
+行高|Line height|Interligne|Interlinea|Zeilenhöhe|Interlineado|行の高さ
+默认行高|Default line height|Interligne par défaut|Interlinea predefinita|Standardzeilenhöhe|Interlineado predeterminado|既定の行の高さ
+插入链接|Insert link|Insérer un lien|Inserisci collegamento|Link einfügen|Insertar enlace|リンクを挿入
+链接文本|Link text|Texte du lien|Testo collegamento|Linktext|Texto del enlace|リンクのテキスト
+链接地址|Link URL|Adresse du lien|URL collegamento|Linkadresse|URL del enlace|リンクURL
+取消链接|Remove link|Supprimer le lien|Rimuovi collegamento|Link entfernen|Quitar enlace|リンクを解除
+修改链接|Edit link|Modifier le lien|Modifica collegamento|Link bearbeiten|Editar enlace|リンクを編集
+粗体|Bold|Gras|Grassetto|Fett|Negrita|太字
+清除格式|Clear formatting|Effacer la mise en forme|Cancella formattazione|Formatierung entfernen|Borrar formato|書式をクリア
+行内代码|Inline code|Code en ligne|Codice in linea|Inlinecode|Código en línea|インラインコード
+斜体|Italic|Italique|Corsivo|Kursiv|Cursiva|斜体
+下标|Subscript|Indice|Pedice|Tiefgestellt|Subíndice|下付き
+上标|Superscript|Exposant|Apice|Hochgestellt|Superíndice|上付き
+删除线|Strikethrough|Barré|Barrato|Durchgestrichen|Tachado|取り消し線
+下划线|Underline|Souligné|Sottolineato|Unterstrichen|Subrayado|下線
+撤销|Undo|Annuler|Annulla|Rückgängig|Deshacer|元に戻す
+重做|Redo|Rétablir|Ripeti|Wiederholen|Rehacer|やり直す
+待办|To-do|À faire|Da fare|Aufgabe|Pendiente|チェックリスト
+选择语言|Language|Langue|Lingua|Sprache|Idioma|言語
+更多|More|Plus|Altro|Mehr|Más|その他
+对齐|Alignment|Alignement|Allineamento|Ausrichtung|Alineación|配置
+缩进|Indent|Retrait|Rientro|Einzug|Sangría|インデント
+无序列表|Bulleted list|Liste à puces|Elenco puntato|Aufzählung|Lista con viñetas|箇条書き
+有序列表|Numbered list|Liste numérotée|Elenco numerato|Nummerierte Liste|Lista numerada|番号付きリスト
+删除列|Delete column|Supprimer la colonne|Elimina colonna|Spalte löschen|Eliminar columna|列を削除
+删除行|Delete row|Supprimer la ligne|Elimina riga|Zeile löschen|Eliminar fila|行を削除
+删除表格|Delete table|Supprimer le tableau|Elimina tabella|Tabelle löschen|Eliminar tabla|表を削除
+宽度自适应|Auto width|Largeur automatique|Larghezza automatica|Automatische Breite|Ancho automático|幅を自動調整
+插入列|Insert column|Insérer une colonne|Inserisci colonna|Spalte einfügen|Insertar columna|列を挿入
+插入行|Insert row|Insérer une ligne|Inserisci riga|Zeile einfügen|Insertar fila|行を挿入
+插入表格|Insert table|Insérer un tableau|Inserisci tabella|Tabelle einfügen|Insertar tabla|表を挿入
+表头|Table header|En-tête du tableau|Intestazione tabella|Tabellenkopf|Cabecera de tabla|表の見出し
+上传图片|Upload image|Importer une image|Carica immagine|Bild hochladen|Subir imagen|画像をアップロード
+{{fileName}} 上传出错|Failed to upload {{fileName}}|Échec de l’import de {{fileName}}|Caricamento di {{fileName}} non riuscito|Hochladen von {{fileName}} fehlgeschlagen|Error al subir {{fileName}}|{{fileName}} のアップロードに失敗しました
+删除视频|Delete video|Supprimer la vidéo|Elimina video|Video löschen|Eliminar vídeo|動画を削除
+上传视频|Upload video|Importer une vidéo|Carica video|Video hochladen|Subir vídeo|動画をアップロード
+插入视频|Insert video|Insérer une vidéo|Inserisci video|Video einfügen|Insertar vídeo|動画を挿入
+视频地址|Video URL|Adresse de la vidéo|URL video|Videoadresse|URL del vídeo|動画URL
+视频文件 url 或第三方 <iframe>|Video URL or third-party <iframe>|URL vidéo ou <iframe> externe|URL video o <iframe> esterno|Video-URL oder externes <iframe>|URL de vídeo o <iframe> externo|動画URLまたは外部の <iframe>
+视频封面|Video poster|Affiche de la vidéo|Copertina video|Video-Vorschaubild|Portada del vídeo|動画のカバー
+封面图片 url|Poster image URL|URL de l’affiche|URL immagine di copertina|URL des Vorschaubilds|URL de la portada|カバー画像URL
+修改尺寸|Edit dimensions|Modifier les dimensions|Modifica dimensioni|Abmessungen ändern|Editar dimensiones|サイズを変更
+宽度|Width|Largeur|Larghezza|Breite|Ancho|幅
+高度|Height|Hauteur|Altezza|Höhe|Alto|高さ

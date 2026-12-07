@@ -2093,3 +2093,7 @@ label > small {
     scroll-behavior: auto !important;
   }
 }
+
+.ref-account-actions { flex-wrap: wrap; }
+.site-header { gap: 16px; }
+@media (max-width: 600px) { .site-header { flex-wrap: wrap; } }

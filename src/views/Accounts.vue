@@ -3,13 +3,13 @@
     <div class="admin-heading">
       <div>
         <span class="green-kicker">ACCESS MANAGEMENT</span>
-        <h1>H5登录信息</h1>
-        <p>统一管理 PC／H5 素材库的访问账号。</p>
+        <h1>{{ $t("H5登录信息") }}</h1>
+        <p>{{ $t("统一管理 PC／H5 素材库的访问账号。") }}</p>
       </div>
       <RouterLink
         to="/admin"
         class="button secondary"
-        ><ArrowLeft :size="16" />素材管理</RouterLink
+        ><ArrowLeft :size="16" />{{ $t("素材管理") }}</RouterLink
       >
     </div>
     <div
@@ -23,11 +23,11 @@
       class="empty-state"
     >
       <LockKeyhole :size="32" />
-      <h3>请先登录管理员工作台</h3>
+      <h3>{{ $t("请先登录管理员工作台") }}</h3>
       <RouterLink
         to="/admin"
         class="button primary"
-        >管理员登录</RouterLink
+        >{{ $t("管理员登录") }}</RouterLink
       >
     </section>
     <template v-else>
@@ -35,19 +35,19 @@
         v-if="success"
         class="success-banner"
       >
-        {{ success }}
+        {{ $t(success) }}
       </div>
       <div
         v-if="error"
         class="error-banner"
       >
-        {{ error }}
+        {{ $t(error) }}
       </div>
       <section class="admin-panel">
         <div class="admin-toolbar">
           <div class="admin-table-title">
-            <h2>访问账号</h2>
-            <span>{{ total }} 个账号</span>
+            <h2>{{ $t("访问账号") }}</h2>
+            <span>{{ total }} {{ $t("个账号") }}</span>
           </div>
           <form
             class="admin-filters"
@@ -59,8 +59,8 @@
             <div class="search-box">
               <Search :size="17" /><input
                 v-model="q"
-                placeholder="搜索登录名或邮箱，回车查询"
-                aria-label="搜索H5账号"
+                :placeholder='$t("搜索登录名或邮箱，回车查询")'
+                :aria-label='$t("搜索H5账号")'
               />
             </div>
             <button
@@ -68,7 +68,7 @@
               class="button primary"
               @click="open()"
             >
-              <Plus :size="16" />新增账号
+              <Plus :size="16" />{{ $t("新增账号") }}
             </button>
           </form>
         </div>
@@ -83,13 +83,13 @@
           class="empty-state"
         >
           <Users :size="32" />
-          <h3>暂无登录账号</h3>
-          <p>新增账号后，用户即可登录素材库。</p>
+          <h3>{{ $t("暂无登录账号") }}</h3>
+          <p>{{ $t("新增账号后，用户即可登录素材库。") }}</p>
           <button
             class="button primary"
             @click="open()"
           >
-            新增账号
+            {{ $t("新增账号") }}
           </button>
         </div>
         <div
@@ -99,13 +99,13 @@
           <table class="asset-table">
             <thead>
               <tr>
-                <th>登录名</th>
-                <th>邮箱</th>
-                <th>密码</th>
-                <th>状态</th>
-                <th>最近登录</th>
-                <th>备注</th>
-                <th>操作</th>
+                <th>{{ $t("登录名") }}</th>
+                <th>{{ $t("邮箱") }}</th>
+                <th>{{ $t("密码") }}</th>
+                <th>{{ $t("状态") }}</th>
+                <th>{{ $t("最近登录") }}</th>
+                <th>{{ $t("备注") }}</th>
+                <th>{{ $t("操作") }}</th>
               </tr>
             </thead>
             <tbody>
@@ -114,29 +114,29 @@
                 :key="account.id"
               >
                 <td>{{ account.username }}</td>
-                <td>{{ account.email || '未绑定' }}</td>
+                <td>{{ account.email || $t("未绑定") }}</td>
                 <td>
-                  <span>{{ account.passwordAvailable ? '••••••' : '尚未记录' }}</span
+                  <span>{{ account.passwordAvailable ? '••••••' : $t("尚未记录") }}</span
                   ><button
                     class="text-button"
                     :disabled="passwordBusy === account.id"
                     @click="showPassword(account)"
                   >
-                    {{ passwordBusy === account.id ? '正在读取…' : '查看密码' }}
+                    {{ passwordBusy === account.id ? $t("正在读取…") : $t("查看密码") }}
                   </button>
                 </td>
                 <td>
                   <span
                     class="status-tag"
                     :class="account.enabled ? 'published' : 'draft'"
-                    >{{ account.enabled ? '启用' : '停用' }}</span
+                    >{{ account.enabled ? $t("启用") : $t("停用") }}</span
                   >
                 </td>
                 <td>
                   {{
                     account.lastLoginAt
-                      ? new Date(account.lastLoginAt).toLocaleString('zh-CN')
-                      : '尚未登录'
+                      ? new Date(account.lastLoginAt).toLocaleString(locale)
+                      : $t("尚未登录")
                   }}
                 </td>
                 <td class="account-remark">{{ account.remark || '—' }}</td>
@@ -146,10 +146,10 @@
                       class="text-button"
                       @click="toggle(account)"
                     >
-                      {{ account.enabled ? '停用' : '启用' }}</button
+                      {{ account.enabled ? $t("停用") : $t("启用") }}</button
                     ><button
                       class="icon-button"
-                      :aria-label="'编辑账号 ' + account.username"
+                      :aria-label="$t('编辑账号 ') + account.username"
                       @click="open(account)"
                     >
                       <Pencil :size="16" />
@@ -161,7 +161,7 @@
           </table>
         </div>
         <div class="pagination-row">
-          <span>点击“查看密码”可查看该账号密码。</span>
+          <span>{{ $t("点击“查看密码”可查看该账号密码。") }}</span>
           <div class="pagination">
             <button
               :disabled="page <= 1"
@@ -170,7 +170,7 @@
                 load();
               "
             >
-              上一页</button
+              {{ $t("上一页") }}</button
             ><span>{{ page }}</span
             ><button
               :disabled="page * 12 >= total"
@@ -179,7 +179,7 @@
                 load();
               "
             >
-              下一页
+              {{ $t("下一页") }}
             </button>
           </div>
         </div>
@@ -194,12 +194,12 @@
     >
       <form @submit.prevent="save">
         <header class="modal-header">
-          <h2 id="account-editor-title">{{ editing ? '编辑登录信息' : '新增H5账号' }}</h2>
+          <h2 id="account-editor-title">{{ editing ? $t("编辑登录信息") : $t("新增H5账号") }}</h2>
           <button
             type="button"
             class="icon-button"
             :disabled="busy"
-            aria-label="关闭"
+            :aria-label='$t("关闭")'
             @click="editor?.close()"
           >
             <X :size="21" />
@@ -208,16 +208,16 @@
         <div class="editor-content">
           <div class="editor-fields">
             <label class="full-width"
-              >登录名 *<input
+              >{{ $t("登录名 *") }}<input
                 v-model="form.username"
                 required
                 minlength="3"
                 maxlength="80"
                 pattern="[a-zA-Z0-9_.@\-]+"
-                placeholder="字母、数字、_、.、@、-"
+                :placeholder='$t("字母、数字、_、.、@、-")'
             /></label>
             <label class="full-width"
-              >{{ editing ? '重置密码（留空则不修改）' : '密码 *'
+              >{{ editing ? $t("重置密码（留空则不修改）") : $t("密码 *")
               }}<input
                 v-model="form.password"
                 :required="!editing"
@@ -225,16 +225,16 @@
                 minlength="6"
                 maxlength="128"
                 autocomplete="new-password"
-                placeholder="至少6位"
-              /><small>重置密码后，账号原有的登录会立即失效。</small></label
+                :placeholder='$t("至少6位")'
+              /><small>{{ $t("重置密码后，账号原有的登录会立即失效。") }}</small></label
             >
             <label
-              >账号状态<select v-model="form.enabled">
-                <option :value="true">启用</option>
-                <option :value="false">停用</option>
+              >{{ $t("账号状态") }}<select v-model="form.enabled">
+                <option :value="true">{{ $t("启用") }}</option>
+                <option :value="false">{{ $t("停用") }}</option>
               </select></label
             ><label
-              >备注<input
+              >{{ $t("备注") }}<input
                 v-model="form.remark"
                 maxlength="500"
             /></label>
@@ -243,7 +243,7 @@
             v-if="formError"
             class="error-banner"
           >
-            {{ formError }}
+            {{ $t(formError) }}
           </div>
         </div>
         <footer class="editor-footer">
@@ -253,12 +253,12 @@
             :disabled="busy"
             @click="editor?.close()"
           >
-            取消</button
+            {{ $t("取消") }}</button
           ><button
             class="button primary"
             :disabled="busy"
           >
-            {{ busy ? '正在保存…' : '保存账号' }}
+            {{ busy ? $t("正在保存…") : $t("保存账号") }}
           </button>
         </footer>
       </form>
@@ -270,10 +270,10 @@
       @close="clearPassword"
     >
       <header class="modal-header">
-        <h2 id="password-title">查看密码</h2>
+        <h2 id="password-title">{{ $t("查看密码") }}</h2>
         <button
           class="icon-button"
-          aria-label="关闭密码"
+          :aria-label='$t("关闭密码")'
           @click="clearPassword"
         >
           <X :size="21" />
@@ -281,11 +281,11 @@
       </header>
       <div class="editor-content">
         <label
-          >登录名<input
+          >{{ $t("登录名") }}<input
             :value="passwordUsername"
             readonly /></label
         ><label class="password-value"
-          >密码<input
+          >{{ $t("密码") }}<input
             :value="passwordValue"
             readonly
             autocomplete="off"
@@ -296,7 +296,7 @@
           class="button secondary"
           @click="clearPassword"
         >
-          关闭
+          {{ $t("关闭") }}
         </button>
       </footer>
     </dialog>
@@ -304,6 +304,8 @@
 </template>
 
 <script setup lang="ts">
+import { t, locale } from '../i18n';
+
 import { onMounted, onUnmounted, ref, reactive } from 'vue';
 import {
   Plus,
@@ -317,6 +319,7 @@ import {
 } from 'lucide-vue-next';
 import type { H5Account } from '../../shared/types';
 import { api } from '../api';
+import { localizeError } from '../i18n';
 const authenticated = ref(false),
   checking = ref(true),
   error = ref(''),
@@ -346,7 +349,7 @@ function clearPassword() {
 async function showPassword(account: H5Account) {
   clearPassword();
   if (!account.passwordAvailable) {
-    error.value = '旧密码尚未记录，用户重新登录一次或重置密码后即可查看';
+    error.value = t("旧密码尚未记录，用户重新登录一次或重置密码后即可查看");
     return;
   }
   const request = ++passwordRequest;
@@ -362,7 +365,7 @@ async function showPassword(account: H5Account) {
     passwordUsername.value = account.username;
     passwordDialog.value?.showModal();
   } catch (e) {
-    if (request === passwordRequest) error.value = (e as Error).message;
+    if (request === passwordRequest) error.value = localizeError(e);
   } finally {
     if (request === passwordRequest) passwordBusy.value = '';
   }
@@ -378,7 +381,7 @@ async function load() {
     items.value = result.items;
     total.value = result.total;
   } catch (e) {
-    error.value = (e as Error).message;
+    error.value = localizeError(e);
   } finally {
     loading.value = false;
   }
@@ -406,18 +409,18 @@ async function save() {
     editor.value?.close();
     form.password = '';
     success.value = editing.value
-      ? '账号信息已更新；重置密码或停用账号会立即撤销原登录。'
-      : '账号已创建，可以用于登录 PC／H5 素材库。';
+      ? t("账号信息已更新；重置密码或停用账号会立即撤销原登录。")
+      : t("账号已创建，可以用于登录 PC／H5 素材库。");
     await load();
   } catch (e) {
-    formError.value = (e as Error).message;
+    formError.value = localizeError(e);
   } finally {
     busy.value = false;
   }
 }
 async function toggle(account: H5Account) {
   if (
-    !confirm('确定' + (account.enabled ? '停用' : '启用') + '账号「' + account.username + '」吗？')
+    !confirm(t('确定{p0}账号「{p1}」？', { p0: account.enabled ? t('停用') : t('启用'), p1: account.username }))
   )
     return;
   clearPassword();
@@ -428,7 +431,7 @@ async function toggle(account: H5Account) {
     });
     await load();
   } catch (e) {
-    error.value = (e as Error).message;
+    error.value = localizeError(e);
   }
 }
 onMounted(async () => {
@@ -437,7 +440,7 @@ onMounted(async () => {
     authenticated.value = result.authenticated;
     if (authenticated.value) await load();
   } catch (e) {
-    error.value = (e as Error).message;
+    error.value = localizeError(e);
   } finally {
     checking.value = false;
   }

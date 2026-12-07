@@ -13,7 +13,7 @@
     >
       <h1>
         {{
-          t(
+          $t(
             binding
               ? 'auth.bindEmail'
               : recovering
@@ -28,15 +28,15 @@
         v-if="binding || recovering"
         class="auth-hint"
       >
-        {{ t(binding ? 'auth.bindHint' : 'auth.resetHint') }}
+        {{ $t(binding ? 'auth.bindHint' : 'auth.resetHint') }}
       </p>
       <label v-if="!binding"
-        >{{ t(registering || recovering ? 'auth.username' : 'auth.loginIdentity') }}
+        >{{ $t(registering || recovering ? 'auth.username' : 'auth.loginIdentity') }}
         <input
           v-model="username"
           autocomplete="username"
           :placeholder="
-            t(
+            $t(
               registering || recovering
                 ? 'auth.usernamePlaceholder'
                 : 'auth.loginIdentityPlaceholder',
@@ -50,13 +50,13 @@
         />
       </label>
       <label v-if="registering || recovering || binding">
-        {{ t('auth.email') }}
+        {{ $t('auth.email') }}
         <input
           ref="emailInput"
           v-model="email"
           type="email"
           autocomplete="email"
-          :placeholder="t('auth.emailPlaceholder')"
+          :placeholder="$t('auth.emailPlaceholder')"
           required
           maxlength="254"
           :disabled="busy"
@@ -64,7 +64,7 @@
       </label>
       <label
         >{{
-          t(recovering ? 'auth.newPassword' : binding ? 'auth.currentPassword' : 'auth.password')
+          $t(recovering ? 'auth.newPassword' : binding ? 'auth.currentPassword' : 'auth.password')
         }}
         <div class="auth-password">
           <input
@@ -72,7 +72,7 @@
             :type="visible ? 'text' : 'password'"
             :autocomplete="registering || recovering ? 'new-password' : 'current-password'"
             :placeholder="
-              t(registering || recovering ? 'auth.passwordMinimum' : 'auth.passwordPlaceholder')
+              $t(registering || recovering ? 'auth.passwordMinimum' : 'auth.passwordPlaceholder')
             "
             required
             :minlength="registering || recovering ? 6 : undefined"
@@ -81,7 +81,7 @@
           />
           <button
             type="button"
-            :aria-label="t(visible ? 'auth.hidePassword' : 'auth.showPassword')"
+            :aria-label="$t(visible ? 'auth.hidePassword' : 'auth.showPassword')"
             :aria-pressed="visible"
             @click="visible = !visible"
           >
@@ -99,17 +99,17 @@
         v-if="registering || recovering || binding"
         class="auth-code-label"
       >
-        {{ t('auth.emailCode') }}
+        {{ $t('auth.emailCode') }}
         <div class="auth-code">
           <input
             v-model="code"
-            :aria-label="t('auth.emailCode')"
+            :aria-label="$t('auth.emailCode')"
             inputmode="numeric"
             autocomplete="one-time-code"
             pattern="[0-9]{6}"
             maxlength="6"
             required
-            :placeholder="t('auth.codePlaceholder')"
+            :placeholder="$t('auth.codePlaceholder')"
             :disabled="busy"
           />
           <button
@@ -118,7 +118,7 @@
             @click="sendCode"
           >
             {{
-              t(
+              $t(
                 sending
                   ? 'auth.sendingCode'
                   : cooldown > 0
@@ -148,14 +148,14 @@
         v-if="!registering && !recovering && !binding && !busy"
         class="auth-forgot"
         :to="authRoute('/forgot-password')"
-        >{{ t('auth.forgotPassword') }}</RouterLink
+        >{{ $t('auth.forgotPassword') }}</RouterLink
       >
       <button
         class="auth-submit"
         :disabled="busy || sending"
       >
         {{
-          t(
+          $t(
             binding
               ? busy
                 ? 'auth.binding'
@@ -178,11 +178,11 @@
         v-if="!recovering && !binding"
         class="auth-switch"
       >
-        {{ t(registering ? 'auth.haveAccount' : 'auth.noAccount')
+        {{ $t(registering ? 'auth.haveAccount' : 'auth.noAccount')
         }}<RouterLink
           v-if="!busy"
           :to="alternateRoute"
-          >{{ t(registering ? 'auth.goLogin' : 'auth.register') }}</RouterLink
+          >{{ $t(registering ? 'auth.goLogin' : 'auth.register') }}</RouterLink
         >
       </p>
       <p
@@ -192,7 +192,7 @@
         <RouterLink
           v-if="!busy"
           :to="binding ? '/' : authRoute('/login')"
-          >{{ t(binding ? 'auth.backToLibrary' : 'auth.goLogin') }}</RouterLink
+          >{{ $t(binding ? 'auth.backToLibrary' : 'auth.goLogin') }}</RouterLink
         >
       </p>
     </form>

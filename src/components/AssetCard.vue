@@ -39,13 +39,13 @@
           class="ref-cover-fallback"
         >
           <Play :size="32" />
-          <span v-if="coverFailed">{{ t('library.previewUnavailable') }}</span>
+          <span v-if="coverFailed">{{ $t('library.previewUnavailable') }}</span>
         </div>
-        <span class="ref-media-chip">{{ t(`common.${asset.kind}`) }}</span
+        <span class="ref-media-chip">{{ $t(`common.${asset.kind}`) }}</span
         ><span
           v-if="asset.demo"
           class="ref-demo-chip"
-          >{{ t('common.demo') }}</span
+          >{{ $t('common.demo') }}</span
         >
       </div>
       <div class="ref-caption">
@@ -70,7 +70,7 @@
         :checked="selected"
         :disabled="selectionDisabled"
         :aria-label="
-          t(selected ? 'library.deselectAsset' : 'library.selectAsset', { name: asset.name })
+          $t(selected ? 'library.deselectAsset' : 'library.selectAsset', { name: asset.name })
         "
         @change="toggleSelection"
       />
@@ -87,11 +87,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { Check, Play } from 'lucide-vue-next';
-import { useI18n } from 'vue-i18n';
 import type { Asset } from '../../shared/types';
 const props = defineProps<{ asset: Asset; selected?: boolean; selectionDisabled?: boolean }>();
 const emit = defineEmits<{ open: [asset: Asset]; toggle: [asset: Asset] }>();
-const { t } = useI18n();
 async function toggleSelection(event: Event) {
   emit('toggle', props.asset);
   await nextTick();

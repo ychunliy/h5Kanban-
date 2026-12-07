@@ -10,7 +10,7 @@
           class="ref-title"
           @click="reset"
         >
-          {{ t('library.title') }}
+          {{ $t('library.title') }}
         </button>
         <form
           class="ref-search"
@@ -19,12 +19,12 @@
           <Search :size="16" /><input
             ref="searchInput"
             v-model="search"
-            :placeholder="t('library.searchPlaceholder')"
-            :aria-label="t('common.searchAssets')"
+            :placeholder="$t('library.searchPlaceholder')"
+            :aria-label="$t('common.searchAssets')"
           /><button
             v-if="search"
             type="button"
-            :aria-label="t('common.clearSearch')"
+            :aria-label="$t('common.clearSearch')"
             @click="search = ''"
           >
             <X :size="15" />
@@ -33,7 +33,7 @@
         <button
           class="ref-icon ref-refresh"
           :disabled="loading"
-          :aria-label="t('common.refresh')"
+          :aria-label="$t('common.refresh')"
           @click="reset"
         >
           <RefreshCw
@@ -46,13 +46,13 @@
             v-if="!emailVerified"
             class="ref-icon"
             to="/bind-email"
-            :aria-label="t('auth.bindEmail')"
-            :title="t('auth.bindEmail')"
+            :aria-label="$t('auth.bindEmail')"
+            :title="$t('auth.bindEmail')"
             ><Mail :size="16"
           /></RouterLink>
           <button
             class="ref-icon ref-logout"
-            :aria-label="t('common.logout')"
+            :aria-label="$t('common.logout')"
             @click="logout"
           >
             <LogOut :size="16" />
@@ -61,9 +61,9 @@
       </div>
       <nav
         class="ref-breadcrumb"
-        :aria-label="t('library.navigation')"
+        :aria-label="$t('library.navigation')"
       >
-        <button @click="reset">{{ t('common.home') }}</button>
+        <button @click="reset">{{ $t('common.home') }}</button>
         <template v-if="kind"
           ><ChevronRight :size="11" /><button @click="goTo('kind')">
             {{ kindLabel }}
@@ -84,7 +84,7 @@
         >
         <template v-if="route.query.q"
           ><ChevronRight :size="11" /><span>{{
-            t('library.search', { query: route.query.q })
+            $t('library.search', { query: route.query.q })
           }}</span></template
         >
       </nav>
@@ -100,13 +100,13 @@
         role="alert"
       >
         <FolderOpen :size="28" />
-        <h2>{{ t('library.unable') }}</h2>
+        <h2>{{ $t('library.unable') }}</h2>
         <p>{{ localizeError(error) }}</p>
         <button
           class="ref-action"
           @click="load"
         >
-          {{ t('common.retry') }}
+          {{ $t('common.retry') }}
         </button>
       </div>
       <div
@@ -118,7 +118,7 @@
           :size="21"
           class="spinning"
         />
-        <p>{{ t('library.loading') }}</p>
+        <p>{{ $t('library.loading') }}</p>
       </div>
       <div
         v-else-if="home"
@@ -133,8 +133,8 @@
             :size="18"
             class="ref-card-arrow"
           />
-          <h2>{{ t('common.videos') }}</h2>
-          <p>{{ t('library.assetCount', { count: catalog.videos }) }}</p>
+          <h2>{{ $t('common.videos') }}</h2>
+          <p>{{ $t('library.assetCount', { count: catalog.videos }) }}</p>
         </button>
         <button
           class="ref-home-card category-card"
@@ -145,8 +145,8 @@
             :size="18"
             class="ref-card-arrow"
           />
-          <h2>{{ t('common.images') }}</h2>
-          <p>{{ t('library.assetCount', { count: catalog.images }) }}</p>
+          <h2>{{ $t('common.images') }}</h2>
+          <p>{{ $t('library.assetCount', { count: catalog.images }) }}</p>
         </button>
       </div>
       <template v-else>
@@ -154,11 +154,11 @@
           class="ref-back"
           @click="back"
         >
-          <ArrowLeft :size="12" />{{ t('common.back') }}
+          <ArrowLeft :size="12" />{{ $t('common.back') }}
         </button>
         <div class="ref-section-label">
           <h1>{{ stageLabel }}</h1>
-          <span v-if="!stage">{{ t('library.itemCount', { count: data.total }) }}</span>
+          <span v-if="!stage">{{ $t('library.itemCount', { count: data.total }) }}</span>
         </div>
         <template v-if="stage">
           <p
@@ -182,7 +182,7 @@
                 ><FolderOpen :size="18"
               /></span>
               <span class="ref-count">{{ catalog.total }}</span>
-              <h2>{{ t('library.all') }}</h2>
+              <h2>{{ $t('library.all') }}</h2>
             </button>
             <button
               v-for="item in groups"
@@ -207,8 +207,8 @@
             class="ref-empty"
           >
             <FolderOpen :size="28" />
-            <h2>{{ t('library.empty') }}</h2>
-            <p>{{ t('library.emptyDescription') }}</p>
+            <h2>{{ $t('library.empty') }}</h2>
+            <p>{{ $t('library.emptyDescription') }}</p>
           </div>
         </template>
         <template v-else>
@@ -220,7 +220,7 @@
               :disabled="batchLocked"
               @click="togglePage"
             >
-              {{ t(allPageSelected ? 'library.deselectPage' : 'library.selectPage') }}
+              {{ $t(allPageSelected ? 'library.deselectPage' : 'library.selectPage') }}
             </button>
           </div>
           <p
@@ -228,20 +228,20 @@
             role="alert"
             class="selection-error"
           >
-            {{ t(selectionError, { count: MAX_BATCH_FILES }) }}
+            {{ $t(selectionError, { count: MAX_BATCH_FILES }) }}
           </p>
           <div
             v-if="!data.items.length"
             class="ref-empty"
           >
             <Search :size="28" />
-            <h2>{{ t('library.noMatches') }}</h2>
-            <p>{{ t('library.noMatchesDescription') }}</p>
+            <h2>{{ $t('library.noMatches') }}</h2>
+            <p>{{ $t('library.noMatchesDescription') }}</p>
             <button
               class="ref-action"
               @click="reset"
             >
-              {{ t('common.home') }}
+              {{ $t('common.home') }}
             </button>
           </div>
           <div
@@ -264,21 +264,21 @@
           >
             <div>
               <button
-                :aria-label="t('common.previous')"
+                :aria-label="$t('common.previous')"
                 :disabled="page <= 1"
                 @click="setQuery({ page: String(page - 1) })"
               >
                 <ChevronLeft :size="13" /></button
               ><span>{{ page }}</span
               ><button
-                :aria-label="t('common.next')"
+                :aria-label="$t('common.next')"
                 :disabled="page >= pageCount"
                 @click="setQuery({ page: String(page + 1) })"
               >
                 <ChevronRight :size="13" />
               </button>
             </div>
-            <p>{{ t('library.pagination', { page, pages: pageCount, count: data.total }) }}</p>
+            <p>{{ $t('library.pagination', { page, pages: pageCount, count: data.total }) }}</p>
           </div>
         </template>
       </template>

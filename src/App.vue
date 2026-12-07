@@ -6,23 +6,23 @@
     <RouterLink
       to="/"
       class="brand"
-      aria-label="GRXPLORE 首页"
+      :aria-label='$t("GRXPLORE 首页")'
       >GR<span class="brand-x">X</span>PLORE<span class="brand-dot">®</span></RouterLink
     >
     <div class="brand-divider"></div>
     <span class="header-label">MEDIA LIBRARY</span>
     <nav class="main-nav">
-      <RouterLink to="/">素材库</RouterLink
+      <RouterLink to="/">{{ $t("素材库") }}</RouterLink
       ><RouterLink
         v-if="$route.path.startsWith('/admin')"
         to="/admin"
         :class="{ selected: $route.path === '/admin' }"
-        >素材管理</RouterLink
+        >{{ $t("素材管理") }}</RouterLink
       ><RouterLink
         v-if="$route.path.startsWith('/admin')"
         to="/admin/h5-accounts"
         :class="{ selected: $route.path === '/admin/h5-accounts' }"
-        >H5登录信息 <ArrowUpRight :size="14"
+        >{{ $t("H5登录信息") }} <ArrowUpRight :size="14"
       /></RouterLink>
     </nav>
   </header>
@@ -37,6 +37,8 @@
 </template>
 
 <script setup lang="ts">
+
+
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { ArrowUpRight } from 'lucide-vue-next';

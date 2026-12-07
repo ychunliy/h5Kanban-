@@ -1,19 +1,30 @@
 import { createI18n } from 'vue-i18n';
 import { watch } from 'vue';
 import { en, zhCN } from './messages';
-export type Locale = 'en' | 'zh-CN';
-function initialLocale(): Locale {
-  // Follow the browser's first preferred language, including Chinese region variants.
-  // Older manual choices must not override the device language.
-  const preferred = navigator.languages?.find((language) => language.trim()) || navigator.language;
-  return /^zh(?:[-_]|$)/i.test(preferred?.trim() || '') ? 'zh-CN' : 'en';
-}
+import { additionalMessages } from './translations';
+import { initialLocale } from './locale';
+import { uiMessages } from './ui-catalog';
+export { languages } from './locale';
+export type { Locale } from './locale';
 export const i18n = createI18n({
   legacy: false,
+  globalInjection: true,
   locale: initialLocale(),
   fallbackLocale: 'en',
-  messages: { en, 'zh-CN': zhCN },
+  missingWarn: false,
+  fallbackWarn: false,
+  warnHtmlMessage: false,
+  messages: {
+    en: { ...uiMessages.en, ...en },
+    'zh-CN': { ...uiMessages['zh-CN'], ...zhCN },
+    fr: { ...uiMessages.fr, ...additionalMessages.fr },
+    it: { ...uiMessages.it, ...additionalMessages.it },
+    de: { ...uiMessages.de, ...additionalMessages.de },
+    es: { ...uiMessages.es, ...additionalMessages.es },
+    ja: { ...uiMessages.ja, ...additionalMessages.ja },
+  },
 });
+export const { t, te, locale } = i18n.global;
 function syncBrowserLocale() {
   i18n.global.locale.value = initialLocale();
 }

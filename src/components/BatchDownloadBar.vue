@@ -3,15 +3,15 @@
     v-show="assets.length"
     ref="bar"
     class="batch-bar"
-    :aria-label="t('library.downloadSelected')"
+    :aria-label="$t('library.downloadSelected')"
   >
     <div class="batch-controls">
-      <strong>{{ t('library.selected', { count: assets.length }) }}</strong>
+      <strong>{{ $t('library.selected', { count: assets.length }) }}</strong>
       <button
         class="batch-clear"
         @click="clear"
       >
-        {{ t('library.clearSelection') }}
+        {{ $t('library.clearSelection') }}
       </button>
       <button
         class="batch-download"
@@ -35,32 +35,32 @@
         ><input
           v-model="automatic"
           type="checkbox"
-        />{{ t('library.autoContinue') }}</label
+        />{{ $t('library.autoContinue') }}</label
       >
       <span
         v-if="started"
         role="status"
-        >{{ t('library.queueProgress', { count: submitted, total: rows.length }) }}</span
+        >{{ $t('library.queueProgress', { count: submitted, total: rows.length }) }}</span
       >
       <button
         v-if="started"
         class="queue-toggle"
         @click="expanded = !expanded"
       >
-        {{ t(expanded ? 'library.hideQueue' : 'library.showQueue') }}
+        {{ $t(expanded ? 'library.hideQueue' : 'library.showQueue') }}
       </button>
     </div>
-    <p class="batch-hint">{{ t('library.queueHint', { count: MAX_BATCH_FILES }) }}</p>
+    <p class="batch-hint">{{ $t('library.queueHint', { count: MAX_BATCH_FILES }) }}</p>
     <p
       v-if="started"
       class="batch-hint"
     >
-      {{ t('library.queueHelp') }}
+      {{ $t('library.queueHelp') }}
     </p>
     <ol
       :hidden="!started || !expanded"
       class="download-queue"
-      :aria-label="t('library.queueTitle')"
+      :aria-label="$t('library.queueTitle')"
     >
       <li
         v-for="(item, index) in rows"
@@ -76,7 +76,7 @@
           <span
             class="queue-state"
             :class="{ failed: item.state === 'failed' }"
-            >{{ t(`library.queueStates.${item.state}`) }}</span
+            >{{ $t(`library.queueStates.${item.state}`) }}</span
           >
           <p
             v-if="item.error"
@@ -95,7 +95,7 @@
           role="button"
           :tabindex="item.url ? undefined : 0"
           :aria-disabled="item.state === 'preparing'"
-          :aria-label="t('library.queueFileAction', { action: rowLabel(item), name: item.name })"
+          :aria-label="$t('library.queueFileAction', { action: rowLabel(item), name: item.name })"
           @click="handoff(item, $event)"
           @keydown.space.prevent="($event.currentTarget as HTMLAnchorElement).click()"
           @keydown.enter="activate(item, $event)"
@@ -108,7 +108,7 @@
     v-for="item in frames"
     :key="item.frameName"
     :name="item.frameName"
-    :title="t('library.queueFrame', { name: item.name })"
+    :title="$t('library.queueFrame', { name: item.name })"
     class="batch-frame"
     aria-hidden="true"
     tabindex="-1"

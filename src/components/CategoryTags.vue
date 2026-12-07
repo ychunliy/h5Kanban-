@@ -8,7 +8,7 @@
         v-for="tag in tags"
         :key="tag"
         type="button"
-        :aria-label="`移除 ${tag}`"
+        :aria-label="$t('移除 {p0}', {p0: tag})"
         @click="tags = tags.filter((value) => value !== tag)"
       >
         {{ tag }} ×
@@ -19,7 +19,7 @@
         :id="id"
         v-model="input"
         :list="`${id}-options`"
-        :placeholder="allowCreate ? '查找或输入选项' : '选择预设选项'"
+        :placeholder="allowCreate ? $t('查找或输入选项') : $t('选择预设选项')"
         maxlength="100"
         @keydown.enter.prevent="add"
       />
@@ -30,7 +30,7 @@
         "
         @click="add"
       >
-        添加
+        {{ $t("添加") }}
       </button>
     </div>
     <datalist :id="`${id}-options`">
@@ -44,6 +44,8 @@
 </template>
 
 <script setup lang="ts">
+
+
 import { ref } from 'vue';
 
 const props = withDefaults(

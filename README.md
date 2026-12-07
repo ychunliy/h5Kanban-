@@ -137,6 +137,10 @@ Images 和 Videos 是两个目录，导入会扫描其中全部支持的文件�
 
 ## 检查与接口
 
+界面语言自动跟随浏览器语言偏好，支持中文、英语、法语、意大利语、德语、西班牙语和日语。依次匹配 `navigator.languages`；未匹配到支持的语言时使用英语。地区变体会归入对应语言（例如 `fr-CA` 使用法语），中文变体统一使用简体中文。没有语言选择菜单，也不读取旧的手动选择记录。页面重新打开、刷新及浏览器 `languagechange` 事件都会重新识别。业务内容（产品名、账号名、自定义分类等）保留原文。
+
+两个项目统一使用 Vue I18n（Composition API），模板使用 `$t()`，脚本使用 `t()`（来自 `useI18n()` 或全局 `i18n.global`），共用同一个语言状态；没有自定义翻译函数。公共页面翻译位于 `src/i18n/messages.ts` 和 `src/i18n/translations.ts`。两个项目的管理界面共用 `scripts/ui-catalog.txt`；修改后运行 `node scripts/build-ui-catalog.cjs [ERP项目目录]`，生成 Vue I18n 的七种语言资源，并处理 `@`、花括号等文本中的特殊符号。新增文案使用命名参数（例如 `{p0}`），业务内容通过参数传入。默认 ERP 目录为同级 `huiyi-console-tpl`。在两个本地预览服务运行时，可执行 `node scripts/check-i18n.cjs`，通过模拟接口检查自动识别、刷新、浏览器语言变化、主要页面及手机布局，不写入业务数据。
+
 ```sh
 npm run typecheck
 npm test

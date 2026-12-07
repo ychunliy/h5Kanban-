@@ -27,7 +27,7 @@
           <button
             ref="closeButton"
             class="ref-icon"
-            :aria-label="t('detail.close')"
+            :aria-label="$t('detail.close')"
             @click="$emit('close')"
           >
             <X :size="18" />
@@ -56,7 +56,7 @@
               ><LoaderCircle
                 class="spinning"
                 :size="20"
-              />{{ t('detail.loadingVideo') }}</span
+              />{{ $t('detail.loadingVideo') }}</span
             ><template v-if="asset.kind !== 'video' || asset.demo"
               ><img
                 :src="asset.previewUrl || asset.coverUrl || asset.url"
@@ -75,11 +75,11 @@
                 ><LoaderCircle
                   class="spinning"
                   :size="20"
-                />{{ t('detail.loadingPreview') }}</span
+                />{{ $t('detail.loadingPreview') }}</span
               ><span
                 v-if="asset.kind === 'video'"
                 class="ref-demo-video"
-                ><Play :size="20" />{{ t('detail.demoCover') }}</span
+                ><Play :size="20" />{{ $t('detail.demoCover') }}</span
               ></template
             >
           </div>
@@ -87,21 +87,21 @@
             v-if="mediaError"
             class="error-banner"
           >
-            {{ t(asset.kind === 'image' ? 'detail.imageFailed' : 'detail.videoFailed') }}
+            {{ $t(asset.kind === 'image' ? 'detail.imageFailed' : 'detail.videoFailed') }}
             <button
               v-if="asset.kind === 'video'"
               type="button"
               class="ref-retry"
               @click="retryVideo"
             >
-              {{ t('detail.retryVideo') }}
+              {{ $t('detail.retryVideo') }}
             </button>
           </div>
           <p
             v-if="asset.demo"
             class="ref-demo-notice"
           >
-            {{ t('detail.demoNotice') }}
+            {{ $t('detail.demoNotice') }}
           </p>
           <dl class="ref-detail-fields">
             <div
@@ -123,7 +123,7 @@
           </dl>
           <section
             class="ref-original"
-            :aria-label="t('detail.originalDownload')"
+            :aria-label="$t('detail.originalDownload')"
           >
             <template v-if="!asset.demo && asset.url"
               ><a
@@ -147,7 +147,7 @@
                   v-else
                   :size="15"
                 />{{
-                  t(
+                  $t(
                     downloadPreparing
                       ? 'detail.preparing'
                       : downloading
@@ -159,23 +159,23 @@
                 }}
               </a>
               <p class="ref-download-help">
-                {{ t('detail.saveHelp') }}
+                {{ $t('detail.saveHelp') }}
               </p>
               <iframe
                 ref="downloadFrame"
                 :name="downloadFrameName"
-                :title="t('detail.frame')"
+                :title="$t('detail.frame')"
                 class="ref-download-frame"
                 aria-hidden="true"
                 tabindex="-1"
                 @load="checkDownloadResponse" /></template
             ><template v-else
-              ><p class="ref-download-note">{{ t('detail.demoDownload') }}</p>
+              ><p class="ref-download-note">{{ $t('detail.demoDownload') }}</p>
               <button
                 class="ref-download"
                 disabled
               >
-                <Download :size="15" />{{ t('detail.download') }}
+                <Download :size="15" />{{ $t('detail.download') }}
               </button></template
             >
           </section>
@@ -197,7 +197,7 @@
       /><span>{{ noticeText }}</span
       ><button
         type="button"
-        :aria-label="t('detail.closeNotice')"
+        :aria-label="$t('detail.closeNotice')"
         @click="downloadNotice = ''"
       >
         <X :size="15" />
