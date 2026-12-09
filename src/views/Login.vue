@@ -375,7 +375,8 @@ async function submit() {
 .auth-brand {
   position: absolute;
   top: 40px;
-  left: 40px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 300px;
   height: 66px;
   object-fit: contain;
@@ -526,6 +527,8 @@ async function submit() {
   }
   .auth-brand {
     position: static;
+    transform: none;
+    margin-inline: auto;
     width: min(270px, 100%);
     height: 140px;
     flex-shrink: 0;
