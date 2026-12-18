@@ -8,7 +8,7 @@
         class="spinning"
         :size="26"
       />
-      <p>{{ $t("正在检查登录状态…") }}</p>
+      <p>{{ $t('正在检查登录状态…') }}</p>
     </div>
     <section
       v-else-if="!authenticated"
@@ -16,8 +16,8 @@
     >
       <div class="login-intro">
         <span class="green-kicker">GRXPLORE / ASSET WORKSPACE</span>
-        <h1>{{ $t("每一份素材，") }}<br />{{ $t("都有条理。") }}</h1>
-        <p>{{ $t("上传、整理与发布，") }}<br />{{ $t("让好内容从这里出发。") }}</p>
+        <h1>{{ $t('每一份素材，') }}<br />{{ $t('都有条理。') }}</h1>
+        <p>{{ $t('上传、整理与发布，') }}<br />{{ $t('让好内容从这里出发。') }}</p>
         <span class="intro-decor">+</span>
       </div>
       <form
@@ -25,16 +25,18 @@
         @submit.prevent="login"
       >
         <span class="login-icon"><LockKeyhole :size="24" /></span>
-        <h2>{{ $t("登录素材管理") }}</h2>
-        <p>{{ $t("使用管理员账号进入工作台") }}</p>
+        <h2>{{ $t('登录素材管理') }}</h2>
+        <p>{{ $t('使用管理员账号进入工作台') }}</p>
         <label
-          >{{ $t("账号") }}<input
+          >{{ $t('账号')
+          }}<input
             v-model="username"
             autocomplete="username"
             required
             maxlength="100" /></label
         ><label
-          >{{ $t("密码") }}<input
+          >{{ $t('密码')
+          }}<input
             v-model="password"
             autocomplete="current-password"
             type="password"
@@ -55,9 +57,11 @@
             v-if="loggingIn"
             class="spinning"
             :size="17"
-          />{{ loggingIn ? $t("正在登录…") : $t("进入工作台") }}<ArrowUpRight :size="17" /></button
+          />{{ loggingIn ? $t('正在登录…') : $t('进入工作台') }}<ArrowUpRight :size="17" /></button
         ><span class="login-help"
-          >{{ $t("本地账号在首次设置时生成，保存在项目的 .env 中。") }}<br />{{ $t("ERP 统一登录将在接入现有后台时配置。") }}</span
+          >{{ $t('本地账号在首次设置时生成，保存在项目的 .env 中。') }}<br />{{
+            $t('ERP 统一登录将在接入现有后台时配置。')
+          }}</span
         >
       </form>
     </section>
@@ -65,17 +69,17 @@
       <div class="admin-heading">
         <div>
           <span class="green-kicker">ASSET WORKSPACE</span>
-          <h1>{{ $t("素材管理") }}</h1>
-          <p>{{ $t("管理每一份品牌素材，发布后同步展示。") }}</p>
+          <h1>{{ $t('素材管理') }}</h1>
+          <p>{{ $t('管理每一份品牌素材，发布后同步展示。') }}</p>
         </div>
         <div class="admin-heading-actions">
           <RouterLink
             to="/"
             class="button secondary"
-            ><Eye :size="16" />{{ $t("查看展示站") }}</RouterLink
+            ><Eye :size="16" />{{ $t('查看展示站') }}</RouterLink
           ><button
             class="icon-button"
-            :aria-label='$t("退出登录")'
+            :aria-label="$t('退出登录')"
             @click="logout"
           >
             <LogOut :size="19" />
@@ -84,19 +88,22 @@
       </div>
       <div class="stats-grid">
         <article>
-          <Package :size="21" /><span>{{ $t("素材总数") }}</span><strong>{{ stats.total }}</strong
+          <Package :size="21" /><span>{{ $t('素材总数') }}</span
+          ><strong>{{ stats.total }}</strong
           ><small>ALL ASSETS</small>
         </article>
         <article>
-          <Globe :size="21" /><span>{{ $t("已发布") }}</span><strong>{{ stats.published }}</strong
+          <Globe :size="21" /><span>{{ $t('已发布') }}</span
+          ><strong>{{ stats.published }}</strong
           ><small>LIVE ON LIBRARY</small>
         </article>
         <article>
-          <FileClock :size="21" /><span>{{ $t("已下架") }}</span><strong>{{ stats.drafts }}</strong
+          <FileClock :size="21" /><span>{{ $t('已下架') }}</span
+          ><strong>{{ stats.drafts }}</strong
           ><small>NOT PUBLISHED</small>
         </article>
         <article>
-          <HardDrive :size="21" /><span>{{ $t("文件总大小") }}</span
+          <HardDrive :size="21" /><span>{{ $t('文件总大小') }}</span
           ><strong>{{ stats.bytes ? fileSize(stats.bytes) : '0 MB' }}</strong
           ><small>ORIGINAL FILES</small>
         </article>
@@ -106,9 +113,10 @@
         class="success-banner"
         role="status"
       >
-        <Check :size="17" />{{ $t(success) }}<button
+        <Check :size="17" />{{ $t(success)
+        }}<button
           class="icon-button"
-          :aria-label='$t("关闭提示")'
+          :aria-label="$t('关闭提示')"
           @click="success = ''"
         >
           <X :size="16" />
@@ -119,45 +127,46 @@
         class="error-banner"
         role="alert"
       >
-        {{ $t(error) }}<button
+        {{ $t(error)
+        }}<button
           class="text-button"
           @click="load"
         >
-          {{ $t("重试") }}
+          {{ $t('重试') }}
         </button>
       </div>
       <section class="admin-panel">
         <div class="admin-toolbar">
           <div class="admin-table-title">
-            <h2>{{ $t("素材列表") }}</h2>
-            <span>{{ data.total }} {{ $t("个素材") }}</span>
+            <h2>{{ $t('素材列表') }}</h2>
+            <span>{{ data.total }} {{ $t('个素材') }}</span>
           </div>
           <div class="admin-filters">
             <div class="search-box">
               <Search :size="17" /><input
                 v-model="search"
-                :placeholder='$t("搜索名称、系列、型号或 SKU")'
-                :aria-label='$t("搜索管理素材")'
+                :placeholder="$t('搜索名称、系列、型号或 SKU')"
+                :aria-label="$t('搜索管理素材')"
               />
             </div>
             <select
               v-model="status"
-              :aria-label='$t("筛选发布状态")'
+              :aria-label="$t('筛选发布状态')"
             >
-              <option value="">{{ $t("全部状态") }}</option>
-              <option value="published">{{ $t("已发布") }}</option>
-              <option value="draft">{{ $t("已下架") }}</option></select
+              <option value="">{{ $t('全部状态') }}</option>
+              <option value="published">{{ $t('已发布') }}</option>
+              <option value="draft">{{ $t('已下架') }}</option></select
             ><button
               class="button secondary"
               :disabled="!!busyId || publishingAll || loading"
               @click="publishAll"
             >
-              {{ publishingAll ? $t("正在发布…") : $t("全部发布") }}</button
+              {{ publishingAll ? $t('正在发布…') : $t('全部发布') }}</button
             ><button
               class="button primary"
               @click="openEditor()"
             >
-              <Plus :size="18" />{{ $t("上传素材") }}
+              <Plus :size="18" />{{ $t('上传素材') }}
             </button>
           </div>
         </div>
@@ -169,20 +178,20 @@
             class="spinning"
             :size="26"
           />
-          <p>{{ $t("正在加载素材…") }}</p>
+          <p>{{ $t('正在加载素材…') }}</p>
         </div>
         <div
           v-else-if="!data.items.length"
           class="empty-state"
         >
           <FolderOpen :size="32" />
-          <h3>{{ $t("暂无素材") }}</h3>
-          <p>{{ $t("上传第一份图片或视频，开始整理品牌素材。") }}</p>
+          <h3>{{ $t('暂无素材') }}</h3>
+          <p>{{ $t('上传第一份图片或视频，开始整理品牌素材。') }}</p>
           <button
             class="button primary"
             @click="openEditor()"
           >
-            <Plus :size="17" />{{ $t("上传素材") }}
+            <Plus :size="17" />{{ $t('上传素材') }}
           </button>
         </div>
         <div
@@ -192,13 +201,13 @@
           <table class="asset-table">
             <thead>
               <tr>
-                <th>{{ $t("素材") }}</th>
-                <th>{{ $t("系列 / 型号") }}</th>
-                <th>{{ $t("类型") }}</th>
-                <th>{{ $t("状态") }}</th>
-                <th>{{ $t("操作人") }}</th>
-                <th>{{ $t("上传时间") }}</th>
-                <th class="table-actions-heading">{{ $t("操作") }}</th>
+                <th>{{ $t('素材') }}</th>
+                <th>{{ $t('系列 / 型号') }}</th>
+                <th>{{ $t('类型') }}</th>
+                <th>{{ $t('状态') }}</th>
+                <th>{{ $t('操作人') }}</th>
+                <th>{{ $t('上传时间') }}</th>
+                <th class="table-actions-heading">{{ $t('操作') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -223,8 +232,11 @@
                       ><strong>{{ asset.name }}</strong
                       ><small>{{
                         asset.demo
-                          ? $t("DEMO · 演示素材")
-                          : $t("{p0} · {p1}", {p0: asset.kind === 'video' ? $t("视频") : $t("图片"), p1: fileSize(asset.size)})
+                          ? $t('DEMO · 演示素材')
+                          : $t('{p0} · {p1}', {
+                              p0: asset.kind === 'video' ? $t('视频') : $t('图片'),
+                              p1: fileSize(asset.size),
+                            })
                       }}</small></span
                     >
                   </button>
@@ -238,7 +250,8 @@
                   <span
                     class="status-tag"
                     :class="asset.status"
-                    ><span></span>{{ asset.status === 'published' ? $t("已发布") : $t("已下架") }}</span
+                    ><span></span
+                    >{{ asset.status === 'published' ? $t('已发布') : $t('已下架') }}</span
                   >
                 </td>
                 <td>{{ asset.operatorName || '—' }}</td>
@@ -252,17 +265,17 @@
                       :disabled="!!busyId || publishingAll"
                       @click="changeStatus(asset)"
                     >
-                      {{ asset.status === 'published' ? $t("下架") : $t("发布") }}</button
+                      {{ asset.status === 'published' ? $t('下架') : $t('发布') }}</button
                     ><button
                       class="icon-button"
-                      :aria-label="$t('编辑 {p0}', {p0: asset.name})"
+                      :aria-label="$t('编辑 {p0}', { p0: asset.name })"
                       @click="openEditor(asset)"
                     >
                       <Pencil :size="16" /></button
                     ><button
                       class="icon-button danger"
                       :disabled="!!busyId || publishingAll"
-                      :aria-label="$t('删除 {p0}', {p0: asset.name})"
+                      :aria-label="$t('删除 {p0}', { p0: asset.name })"
                       @click="remove(asset)"
                     >
                       <Trash2 :size="16" />
@@ -274,7 +287,7 @@
           </table>
         </div>
         <div class="pagination-row">
-          <span>{{ $t("共") }} {{ data.total }} {{ $t("个素材") }}</span>
+          <span>{{ $t('共') }} {{ data.total }} {{ $t('个素材') }}</span>
           <div class="pagination">
             <button
               :disabled="page <= 1 || loading"
@@ -283,7 +296,7 @@
                 load();
               "
             >
-              {{ $t("上一页") }}</button
+              {{ $t('上一页') }}</button
             ><span>{{ page }} / {{ pageCount }}</span
             ><button
               :disabled="page >= pageCount || loading"
@@ -292,13 +305,17 @@
                 load();
               "
             >
-              {{ $t("下一页") }}
+              {{ $t('下一页') }}
             </button>
           </div>
         </div>
       </section>
       <p class="integration-note">
-        {{ $t("当前为独立素材工作台。接入现有 ERP 后，将沿用后台菜单与登录权限；产品关联需要对接 ERP 产品接口。") }}
+        {{
+          $t(
+            '当前为独立素材工作台。接入现有 ERP 后，将沿用后台菜单与登录权限；产品关联需要对接 ERP 产品接口。',
+          )
+        }}
       </p>
     </template>
     <dialog
@@ -310,13 +327,13 @@
         <header class="modal-header">
           <div>
             <span class="green-kicker">ASSET EDITOR</span>
-            <h2>{{ editing ? $t("编辑素材") : $t("上传新素材") }}</h2>
+            <h2>{{ editing ? $t('编辑素材') : $t('上传新素材') }}</h2>
           </div>
           <button
             type="button"
             class="icon-button"
             :disabled="saving"
-            :aria-label='$t("关闭编辑")'
+            :aria-label="$t('关闭编辑')"
             @click="closeEditor"
           >
             <X :size="22" />
@@ -336,16 +353,16 @@
               /><img
                 v-if="preview && form.kind === 'image'"
                 :src="preview"
-                :alt='$t("待上传图片预览")'
+                :alt="$t('待上传图片预览')"
               /><video
                 v-else-if="preview"
                 :src="preview"
                 controls
                 playsinline
               /><template v-else
-                ><UploadCloud :size="32" /><strong>{{ $t("选择图片或视频") }}</strong
+                ><UploadCloud :size="32" /><strong>{{ $t('选择图片或视频') }}</strong
                 ><span>JPG / PNG / WebP / GIF / MP4 / MOV / WebM</span
-                ><small>{{ $t("单文件默认最大 200MB，可在服务器配置中调整") }}</small></template
+                ><small>{{ $t('单文件默认最大 200MB，可在服务器配置中调整') }}</small></template
               ></label
             >
             <div
@@ -357,16 +374,17 @@
           </div>
           <div class="editor-fields">
             <label class="full-width"
-              >{{ $t("Product / 素材名称（自动生成） >") }}<input
+              >{{ $t('Product / 素材名称（自动生成） >')
+              }}<input
                 :value="generatedName"
                 readonly
-                :placeholder='$t("选择下方字段后自动生成")'
-              /><small
-                >{{ $t("按字段顺序生成；空值跳过，多选用 + 连接。未填写字段时保留原名称。") }}</small
-              ></label
+                :placeholder="$t('选择下方字段后自动生成')"
+              /><small>{{
+                $t('按字段顺序生成；空值跳过，多选用 + 连接。未填写字段时保留原名称。')
+              }}</small></label
             >
             <div>
-              <label for="asset-sourceType">{{ $t("Source Type / 来源类型") }}</label
+              <label for="asset-sourceType">{{ $t('Source Type / 来源类型') }}</label
               ><CategoryTags
                 id="asset-sourceType"
                 v-model="form.sourceTypeTags"
@@ -374,7 +392,7 @@
               />
             </div>
             <div>
-              <label for="asset-type">{{ $t("Type / 内容类型") }}</label
+              <label for="asset-type">{{ $t('Type / 内容类型') }}</label
               ><CategoryTags
                 id="asset-type"
                 v-model="form.typeTags"
@@ -382,7 +400,7 @@
               />
             </div>
             <div>
-              <label for="asset-series">{{ $t("系列") }}</label
+              <label for="asset-series">{{ $t('系列') }}</label
               ><CategoryTags
                 id="asset-series"
                 v-model="form.seriesTags"
@@ -391,7 +409,7 @@
               />
             </div>
             <div>
-              <label for="asset-model">{{ $t("Model / 型号") }}</label
+              <label for="asset-model">{{ $t('Model / 型号') }}</label
               ><CategoryTags
                 id="asset-model"
                 v-model="form.modelTags"
@@ -402,13 +420,14 @@
               >SKU<input
                 v-model="form.sku"
                 maxlength="100"
-                :placeholder='$t("输入 SKU")'
+                :placeholder="$t('输入 SKU')"
             /></label>
             <label
-              >{{ $t("Platform / 平台") }}<input
+              >{{ $t('Platform / 平台')
+              }}<input
                 v-model="form.platform"
                 maxlength="100"
-                :placeholder='$t("输入平台")'
+                :placeholder="$t('输入平台')"
             /></label>
             <div
               v-for="item in optionalFields.filter(
@@ -424,13 +443,14 @@
               />
             </div>
             <label
-              >{{ $t("Vehicle Brand Model / 车辆型号") }}<input
+              >{{ $t('Vehicle Brand Model / 车辆型号')
+              }}<input
                 v-model="form.vehicleBrandModel"
                 maxlength="100"
-                :placeholder='$t("输入车辆型号")'
+                :placeholder="$t('输入车辆型号')"
             /></label>
             <div>
-              <label for="asset-commercial">{{ $t("Commercial Use Status / 商用状态") }}</label
+              <label for="asset-commercial">{{ $t('Commercial Use Status / 商用状态') }}</label
               ><CategoryTags
                 id="asset-commercial"
                 v-model="form.commercialUseStatusTags"
@@ -438,24 +458,27 @@
               />
             </div>
             <label
-              >{{ $t("License Term / 授权期限") }}<input
+              >{{ $t('License Term / 授权期限')
+              }}<input
                 v-model="form.licenseTerm"
                 maxlength="200"
-                :placeholder='$t("输入授权期限")'
+                :placeholder="$t('输入授权期限')"
             /></label>
             <label
-              >{{ $t("文件类型") }}<select
+              >{{ $t('文件类型')
+              }}<select
                 v-model="form.kind"
                 :disabled="!!editing || !!uploadFile"
               >
-                <option value="image">{{ $t("图片 Image") }}</option>
-                <option value="video">{{ $t("视频 Video") }}</option>
+                <option value="image">{{ $t('图片 Image') }}</option>
+                <option value="video">{{ $t('视频 Video') }}</option>
               </select></label
             >
             <label
-              >{{ $t("发布状态") }}<select v-model="form.status">
-                <option value="draft">{{ $t("已下架") }}</option>
-                <option value="published">{{ $t("已发布") }}</option>
+              >{{ $t('发布状态')
+              }}<select v-model="form.status">
+                <option value="draft">{{ $t('已下架') }}</option>
+                <option value="published">{{ $t('已发布') }}</option>
               </select></label
             >
           </div>
@@ -471,24 +494,25 @@
             class="upload-progress"
           >
             <div>
-              <span>{{ $t("上传进度") }}</span><strong>{{ progress }}%</strong>
+              <span>{{ $t('上传进度') }}</span
+              ><strong>{{ progress }}%</strong>
             </div>
             <progress
               :value="progress"
               max="100"
             ></progress
-            ><small v-if="progress === 100">{{ $t("文件已传输，正在校验和保存…") }}</small>
+            ><small v-if="progress === 100">{{ $t('文件已传输，正在校验和保存…') }}</small>
           </div>
         </div>
         <footer class="editor-footer">
-          <span>{{ $t("名称由已填写的字段自动生成") }}</span
+          <span>{{ $t('名称由已填写的字段自动生成') }}</span
           ><button
             type="button"
             class="button secondary"
             :disabled="saving"
             @click="closeEditor"
           >
-            {{ $t("取消") }}</button
+            {{ $t('取消') }}</button
           ><button
             class="button primary"
             :disabled="saving"
@@ -500,7 +524,9 @@
             /><Check
               v-else
               :size="16"
-            />{{ saving ? $t("正在保存…") : form.status === 'published' ? $t("保存并发布") : $t("保存") }}
+            />{{
+              saving ? $t('正在保存…') : form.status === 'published' ? $t('保存并发布') : $t('保存')
+            }}
           </button>
         </footer>
       </form>
@@ -738,7 +764,7 @@ function selectFile(event: Event) {
 async function save() {
   formError.value = '';
   if (!editing.value && !uploadFile.value) {
-    formError.value = t("请先选择素材文件");
+    formError.value = t('请先选择素材文件');
     return;
   }
   saving.value = true;
@@ -758,8 +784,8 @@ async function save() {
     }
     success.value =
       form.status === 'published'
-        ? t("素材已发布，展示端刷新后即可看到。")
-        : t("素材已保存，当前为已下架状态。");
+        ? t('素材已发布，展示端刷新后即可看到。')
+        : t('素材已保存，当前为已下架状态。');
     saving.value = false;
     closeEditor();
     await load();
@@ -784,8 +810,8 @@ async function publishAll() {
     search.value = '';
     status.value = 'published';
     success.value = result.published
-      ? t("已发布 {p0} 条素材，展示端刷新后即可看到。", {p0: result.published})
-      : t("全部素材均已发布。");
+      ? t('已发布 {p0} 条素材，展示端刷新后即可看到。', { p0: result.published })
+      : t('全部素材均已发布。');
     await load();
   } catch (e) {
     error.value = localizeError(e);
@@ -805,8 +831,8 @@ async function changeStatus(asset: Asset) {
     });
     success.value =
       next === 'published'
-        ? t("素材已发布，展示端刷新后即可看到。")
-        : t("素材已下架，展示端将不再提供此素材。");
+        ? t('素材已发布，展示端刷新后即可看到。')
+        : t('素材已下架，展示端将不再提供此素材。');
     await load();
   } catch (e) {
     error.value = localizeError(e);
@@ -817,13 +843,13 @@ async function changeStatus(asset: Asset) {
 async function remove(asset: Asset) {
   if (busyId.value || publishingAll.value) return;
   const message = asset.importedFromOss
-    ? t("确定删除「{p0}」的素材登记？OSS 原文件会保留。", {p0: asset.name})
-    : t("确定删除「{p0}」及对应文件吗？此操作无法撤销。", {p0: asset.name});
+    ? t('确定删除「{p0}」的素材登记？OSS 原文件会保留。', { p0: asset.name })
+    : t('确定删除「{p0}」及对应文件吗？此操作无法撤销。', { p0: asset.name });
   if (!window.confirm(message)) return;
   busyId.value = asset.id;
   try {
     await api(`/api/admin/assets/${asset.id}`, { method: 'DELETE' });
-    success.value = t("素材已删除");
+    success.value = t('素材已删除');
     await load();
   } catch (e) {
     error.value = localizeError(e);
