@@ -1,3 +1,11 @@
+export class ApiError extends Error {
+  constructor(
+    public readonly status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
 export async function api<T>(url: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(url, {
     ...options,
@@ -16,7 +24,7 @@ export async function api<T>(url: string, options: RequestInit = {}): Promise<T>
       !location.pathname.startsWith('/admin')
     )
       location.assign(`/login?redirect=${encodeURIComponent(location.pathname + location.search)}`);
-    throw new Error(data.message || '请求失败');
+    throw new ApiError(response.status, data.message || '请求失败');
   }
   return data as T;
 }

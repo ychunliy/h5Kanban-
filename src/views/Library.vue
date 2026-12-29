@@ -6,12 +6,22 @@
   >
     <header class="ref-header">
       <div class="ref-topbar">
-        <button
+        <div
           class="ref-title"
-          @click="reset"
+          style="display: flex; align-items: center; gap: 8px"
         >
-          {{ $t('library.title') }}
-        </button>
+          <RouterLink
+            to="/"
+            :aria-label="hub.title"
+            style="display: flex"
+            ><ArrowLeft :size="19" /></RouterLink
+          ><button
+            style="padding: 0"
+            @click="reset"
+          >
+            {{ hub.media }}
+          </button>
+        </div>
         <form
           class="ref-search"
           @submit.prevent="applySearch"
@@ -41,29 +51,14 @@
             :class="{ spinning: loading }"
           />
         </button>
-        <div class="ref-account-actions">
-          <RouterLink
-            v-if="!emailVerified"
-            class="ref-icon"
-            to="/bind-email"
-            :aria-label="$t('auth.bindEmail')"
-            :title="$t('auth.bindEmail')"
-            ><Mail :size="16"
-          /></RouterLink>
-          <button
-            class="ref-icon ref-logout"
-            :aria-label="$t('common.logout')"
-            @click="logout"
-          >
-            <LogOut :size="16" />
-          </button>
-        </div>
+        <div class="ref-account-actions"><HubActions /></div>
       </div>
       <nav
         class="ref-breadcrumb"
         :aria-label="$t('library.navigation')"
       >
-        <button @click="reset">{{ $t('common.home') }}</button>
+        <RouterLink to="/">{{ $t('common.home') }}</RouterLink
+        ><ChevronRight :size="11" /><button @click="reset">{{ hub.media }}</button>
         <template v-if="kind"
           ><ChevronRight :size="11" /><button @click="goTo('kind')">
             {{ kindLabel }}
@@ -317,8 +312,6 @@ import {
   Camera,
   X,
   FolderOpen,
-  LogOut,
-  Mail,
 } from 'lucide-vue-next';
 import type { Asset, AssetPage, Catalog } from '../../shared/types';
 import { api } from '../api';
@@ -326,16 +319,8 @@ import AssetCard from '../components/AssetCard.vue';
 import AssetDetail from '../components/AssetDetail.vue';
 
 const { t } = useI18n();
-const emailVerified = ref(true);
-onMounted(async () => {
-  try {
-    emailVerified.value =
-      (await api<{ user: { emailVerified: boolean } | null }>('/api/viewer/session')).user
-        ?.emailVerified ?? true;
-  } catch {
-    /* The route guard handles authentication failures. */
-  }
-});
+import HubActions from '../components/HubActions.vue';
+import { hub } from '../hub';
 const route = useRoute(),
   router = useRouter();
 const search = ref(String(route.query.q || '')),
@@ -460,7 +445,7 @@ async function load() {
   }
 }
 function setQuery(values: Record<string, string | undefined>) {
-  router.push({ path: '/', query: { ...route.query, page: undefined, ...values } });
+  router.push({ path: '/library', query: { ...route.query, page: undefined, ...values } });
 }
 async function reset() {
   clearTimeout(searchTimer);
@@ -469,14 +454,14 @@ async function reset() {
   batchLocked.value = false;
   checked.value.clear();
   selectionError.value = '';
-  if (route.fullPath === '/') await load();
-  else await router.replace('/');
+  if (route.fullPath === '/library') await load();
+  else await router.replace('/library');
   window.scrollTo(0, 0);
 }
 function chooseKind(value: string) {
   clearTimeout(searchTimer);
   search.value = '';
-  router.push({ path: '/', query: { kind: value, stage: 'type' } });
+  router.push({ path: '/library', query: { kind: value, stage: 'type' } });
 }
 function chooseGroup(name: string) {
   if (stage.value === 'type') setQuery({ type: name, stage: 'series' });
@@ -560,14 +545,6 @@ function focusSearch(event: KeyboardEvent) {
 function restorePage(event: PageTransitionEvent) {
   if (event.persisted) void reset();
 }
-async function logout() {
-  try {
-    await api('/api/viewer/logout', { method: 'POST' });
-    await router.push('/login');
-  } catch (e) {
-    error.value = e;
-  }
-}
 onMounted(() => {
   load();
   document.addEventListener('keydown', focusSearch);
@@ -582,6 +559,14 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+@media (max-width: 767px) {
+  .ref-topbar { grid-template-columns: minmax(0,1fr) auto 32px; column-gap: 10px; }
+  .ref-account-actions { grid-column: 2 / 4; }
+  .ref-search { grid-column: 1 / 3; }
+  .ref-refresh { grid-column: 3; }
+  .ref-title {white-space: normal;}
+}
+
 .reference-library.has-selection {
   padding-bottom: calc(var(--download-queue-height, 240px) + 20px);
 }

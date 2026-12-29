@@ -38,11 +38,13 @@
             <video
               v-if="asset.kind === 'video' && !asset.demo"
               ref="videoElement"
-              :src="asset.url"
+              :src="asset.previewUrl || asset.url"
               :poster="posterUrl"
               controls
               playsinline
-              preload="metadata"
+              preload="none"
+              @play="videoLoading = true"
+              @pause="videoLoading = false"
               @loadedmetadata="videoLoading = false"
               @playing="videoLoading = false"
               @error="
@@ -229,10 +231,10 @@ const closeButton = ref<HTMLButtonElement>();
 const mediaError = ref(false);
 const imageLoading = ref(true);
 const videoElement = ref<HTMLVideoElement>();
-const videoLoading = ref(true);
+const videoLoading = ref(false);
 function retryVideo() {
   mediaError.value = false;
-  videoLoading.value = true;
+  videoLoading.value = false;
   videoElement.value?.load();
 }
 const posterUrl = computed(

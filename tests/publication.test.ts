@@ -155,3 +155,160 @@ test('publish all spans every page, preserves metadata, and supports direct unpu
   assert.deepEqual((await republished.json()).modelTags, []);
   assert.equal((await fetch(file, { headers: viewer })).status, 200);
 });
+
+test('model catalog filters draft media and groups published models', async () => {
+  const url = `${base}/api/catalog/products`;
+  assert.equal((await fetch(url)).status, 401);
+  await execute(
+    `UPDATE assets SET modelTags='["GR-01","GR-02"]',seriesTags='["GR-Pro"]',status='published' WHERE id IN ('publication-0','publication-1')`,
+  );
+  await execute(`UPDATE assets SET modelTags='["GR-03"]',status='draft' WHERE id='publication-2'`);
+  const data = await (await fetch(url, { headers: viewer })).json();
+  assert.deepEqual(data.series, ['GR-Pro']);
+  assert.deepEqual(
+    data.items.map((i: { model: string }) => i.model),
+    ['GR-01', 'GR-02'],
+  );
+  assert.equal(data.items[0].count, 2);
+  assert.equal(data.items[0].photos[0].thumb, '/media/publication-0.png');
+  assert.deepEqual(Object.keys(data.items[0]).sort(), ['count', 'model', 'photos', 'series']);
+});
+
+test('H5 selections persist once per request, require authentication and appear in ERP search', async () => {
+  const endpoint = base + '/api/selections',
+    list = base + '/api/admin/selections';
+  const requestId = crypto.randomUUID();
+  const post = (quantity: number, model = 'GR-01', loggedIn = true) =>
+    fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'GRXMedia',
+        ...(loggedIn ? viewer : {}),
+      },
+      body: JSON.stringify({ requestId, items: [{ model, quantity }] }),
+    });
+  await execute(
+    `UPDATE assets SET modelTags='["GR-01"]',seriesTags='["GR-Pro"]',status='published' WHERE id='publication-0'`,
+  );
+  assert.equal((await post(1, 'GR-01', false)).status, 401);
+  assert.equal((await post(0)).status, 400);
+  assert.equal((await post(1, 'unlisted')).status, 422);
+  const result = await Promise.all([post(3), post(3)]);
+  assert.deepEqual(result.map((r) => r.status).sort(), [200, 201]);
+  const [a, b] = await Promise.all(result.map((r) => r.json()));
+  assert.equal(a.number, b.number);
+  assert.equal((await post(4)).status, 409);
+  assert.equal((await fetch(list, { headers: viewer })).status, 401);
+  const data = await (await fetch(list + '?q=GR-01', { headers: admin })).json();
+  assert.equal(data.total, 1);
+  assert.equal(data.items[0].number, a.number);
+  assert.equal(data.items[0].username, 'publication.viewer');
+  assert.equal(data.items[0].total, 3);
+  assert.deepEqual(data.items[0].lines, [{ model: 'GR-01', series: ['GR-Pro'], quantity: 3 }]);
+});
+test('selection user totals and full history are scoped by account across pages', async () => {
+  const list = base + '/api/admin/selections?';
+  const read = async (params: string) => (await fetch(list + params, { headers: admin })).json();
+  for (let i = 0; i < 22; i++) {
+    const model = i === 0 ? 'ONLY-FIRST' : 'SECOND';
+    await execute(
+      `INSERT INTO h5_selections (number,accountId,requestId,username,displayName,createdAt,total,payload,selectionItems) VALUES (?,?,?,?,?,?,?,?,?)`,
+      [
+        'test-' + i,
+        i === 21 ? 'other' : 'repeat',
+        crypto.randomUUID(),
+        'buyer-' + i,
+        'Same name',
+        new Date(1800000000000 + i * 1000).toISOString(),
+        2,
+        '[]',
+        JSON.stringify([{ model, series: [], quantity: 2 }]),
+      ],
+    );
+  }
+  const users = await read('view=users&q=ONLY-FIRST');
+  assert.equal(users.total, 1);
+  assert.equal(users.items[0].username, 'buyer-20');
+  assert.equal(users.items[0].orders, 21);
+  assert.equal(users.items[0].total, 42);
+  assert.equal((await read('view=history&q=ONLY-FIRST')).total, 21);
+  const tail = await read('view=history&accountId=repeat&page=2');
+  assert.equal(tail.items.length, 1);
+  assert.equal(tail.items[0].number, 'test-0');
+  assert.equal((await read('view=history&accountId=other')).total, 1);
+  assert.equal((await fetch(list + 'view=users', { headers: viewer })).status, 401);
+});
+
+test('submitted cart is included in the ERP user summary and account history', async () => {
+  const models = ['GR-MT7', 'GR-MT13', 'GR-MT11'];
+  await execute('UPDATE assets SET modelTags=?,status=? WHERE id=?', [
+    JSON.stringify(models),
+    'published',
+    'publication-1',
+  ]);
+  const items = models.map((model, i) => ({ model, quantity: [3, 2, 2][i] }));
+  const submit = async () => {
+    const response = await fetch(base + '/api/selections', {
+      method: 'POST',
+      headers: { ...viewer, 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
+      body: JSON.stringify({ requestId: crypto.randomUUID(), items }),
+    });
+    assert.equal(response.status, 201);
+    return (await response.json()).number;
+  };
+  const list = async (params: Record<string, string>) => {
+    const response = await fetch(base + '/api/admin/selections?' + new URLSearchParams(params), {
+      headers: admin,
+    });
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+  const before = (await list({ view: 'users', q: 'publication.viewer' })).items[0];
+  const numbers = [await submit(), await submit()];
+  const users = await list({ view: 'users', q: numbers[0] });
+  assert.equal(users.total, 1);
+  const user = users.items[0];
+  assert.equal(user.orders, (before?.orders ?? 0) + 2);
+  assert.equal(user.total, (before?.total ?? 0) + 14);
+  const history = await list({ view: 'history', accountId: user.accountId });
+  for (const number of numbers) {
+    const order = history.items.find((r: { number: string }) => r.number === number);
+    assert.equal(order.total, 7);
+    assert.deepEqual(
+      order.lines.map(({ model, quantity }: { model: string; quantity: number }) => ({
+        model,
+        quantity,
+      })),
+      items,
+    );
+  }
+});
+
+test('mall selections retain catalog units, points and custom quotes in ERP history', async () => {
+  const response = await fetch(base + '/api/selections', {
+    method: 'POST',
+    headers: { ...viewer, 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
+    body: JSON.stringify({
+      requestId: crypto.randomUUID(),
+      items: [
+        { model: 'P0000001', quantity: 2 },
+        { model: 'P0000007', quantity: 1 },
+      ],
+    }),
+  });
+  assert.equal(response.status, 201);
+  const { number } = await response.json();
+  const data = await (
+    await fetch(base + '/api/admin/selections?q=' + number, { headers: admin })
+  ).json();
+  const [display, custom] = data.items[0].lines;
+  assert.equal(display.name, '发光桌面展架');
+  assert.equal(display.unit, '个');
+  assert.equal(display.points, 400);
+  assert.equal(display.cny, 422.44);
+  assert.equal(display.usd, 64.99);
+  assert.equal(custom.points, '按定制报价');
+  assert.equal(custom.cny, null);
+  assert.equal(custom.usd, null);
+});

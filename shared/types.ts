@@ -97,3 +97,10 @@ export type MetadataField =
   | 'vehicleBrand'
   | 'commercialUseStatus';
 export type MetadataOptions = Record<MetadataField, string[]>;
+
+export interface ProductCard {
+  model: string;
+  series: string[];
+  count: number;
+  photos: { thumb: string; image: string }[];
+}

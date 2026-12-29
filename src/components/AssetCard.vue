@@ -1,6 +1,5 @@
 <template>
   <article
-    ref="card"
     class="ref-asset asset-card"
     :class="{ 'is-selected': selected }"
   >
@@ -17,25 +16,8 @@
           decoding="async"
           @error="coverFailed = true"
         />
-        <video
-          v-else-if="
-            asset.kind === 'video' &&
-            !asset.demo &&
-            !asset.importedFromOss &&
-            asset.url &&
-            visible &&
-            !previewFailed
-          "
-          :src="`${asset.url}#t=0.1`"
-          muted
-          playsinline
-          preload="metadata"
-          aria-hidden="true"
-          @loadeddata="previewReady = true"
-          @error="previewFailed = true"
-        />
         <div
-          v-if="(!coverUrl || coverFailed) && !previewReady"
+          v-if="!coverUrl || coverFailed"
           class="ref-cover-fallback"
         >
           <Play :size="32" />
@@ -85,7 +67,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import { Check, Play } from 'lucide-vue-next';
 import type { Asset } from '../../shared/types';
 const props = defineProps<{ asset: Asset; selected?: boolean; selectionDisabled?: boolean }>();
@@ -103,29 +85,7 @@ const coverUrl = computed(
       ? `/api/assets/${props.asset.id}/cover`
       : ''),
 );
-const coverFailed = ref(false),
-  previewFailed = ref(false),
-  previewReady = ref(false);
-const visible = ref(false),
-  card = ref<HTMLElement>();
-let observer: IntersectionObserver | undefined;
-onMounted(() => {
-  if (!card.value || !('IntersectionObserver' in window)) {
-    visible.value = true;
-    return;
-  }
-  observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry?.isIntersecting) {
-        visible.value = true;
-        observer?.disconnect();
-      }
-    },
-    { rootMargin: '150px' },
-  );
-  observer.observe(card.value);
-});
-onUnmounted(() => observer?.disconnect());
+const coverFailed = ref(false);
 </script>
 
 <style scoped>
@@ -182,13 +142,6 @@ onUnmounted(() => observer?.disconnect());
 }
 .asset-selection input:disabled + span {
   opacity: 0.55;
-}
-.ref-cover > video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
 }
 .ref-cover-fallback {
   position: absolute;

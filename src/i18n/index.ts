@@ -34,7 +34,7 @@ const stopWatching = watch(
   i18n.global.locale,
   (value) => {
     document.documentElement.lang = value;
-    document.title = `GRXPLORE · ${i18n.global.t('library.title')}`;
+    document.title = 'GRXPLORE HUB';
   },
   { immediate: true },
 );

@@ -21,7 +21,7 @@ export async function execute(sql: string, params: (string | number | null)[] = 
   }
   return Number(sqlite!.prepare(sql).run(...params).changes);
 }
-export async function initializeDatabase() {
+async function connectDatabase() {
   if (config.dbClient === 'mysql') {
     pool = mysql.createPool({
       host: process.env.MYSQL_HOST || '127.0.0.1',
@@ -37,6 +37,14 @@ export async function initializeDatabase() {
     sqlite = new DatabaseSync(config.sqlitePath);
     sqlite.exec('PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
   } else throw new Error('DB_CLIENT must be sqlite or mysql');
+}
+// Maintenance jobs use the deployed schema without running application migrations.
+export async function connectPreviewDatabase() {
+  await connectDatabase();
+  await query('SELECT previewSet, previewBucket, previewAttempt FROM assets LIMIT 0');
+}
+export async function initializeDatabase() {
+  await connectDatabase();
   await execute(`CREATE TABLE IF NOT EXISTS assets (
     id VARCHAR(36) PRIMARY KEY, name MEDIUMTEXT NOT NULL, kind VARCHAR(10) NOT NULL,
     type VARCHAR(100) NOT NULL, series VARCHAR(100) NOT NULL, model VARCHAR(100) NOT NULL,
@@ -54,6 +62,9 @@ export async function initializeDatabase() {
     ossBucket: 'VARCHAR(63)',
     ossKey: 'TEXT',
     ossCoverKey: 'TEXT',
+    previewSet: 'VARCHAR(36)',
+    previewAttempt: 'VARCHAR(30)',
+    previewBucket: 'VARCHAR(63)',
     ossImportIdentity: 'VARCHAR(64)',
     typeTags: 'TEXT',
     seriesTags: 'TEXT',
@@ -145,6 +156,12 @@ export async function initializeDatabase() {
   await execute(`CREATE TABLE IF NOT EXISTS h5_email_sends (
     email VARCHAR(254) PRIMARY KEY, lastSentAt BIGINT NOT NULL,
     windowStart BIGINT NOT NULL, sentCount INTEGER NOT NULL
+  )`);
+  await execute(`CREATE TABLE IF NOT EXISTS h5_selections (
+    number VARCHAR(40) PRIMARY KEY, accountId VARCHAR(64) NOT NULL, requestId VARCHAR(36) NOT NULL,
+    username VARCHAR(255) NOT NULL, displayName VARCHAR(255) NOT NULL, createdAt VARCHAR(30) NOT NULL,
+    total INTEGER NOT NULL, payload MEDIUMTEXT NOT NULL, selectionItems MEDIUMTEXT NOT NULL,
+    UNIQUE(accountId,requestId)
   )`);
   await backfillAssetNames();
 }

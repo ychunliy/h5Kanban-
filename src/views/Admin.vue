@@ -74,7 +74,7 @@
         </div>
         <div class="admin-heading-actions">
           <RouterLink
-            to="/"
+            to="/library"
             class="button secondary"
             ><Eye :size="16" />{{ $t('查看展示站') }}</RouterLink
           ><button

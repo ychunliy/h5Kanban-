@@ -174,8 +174,22 @@ export function assetMetadata(body: unknown, existing: Row = {}) {
   return result;
 }
 export function toAsset(row: Row): Asset {
-  const { ossBucket, ossKey, ossCoverKey, ossImportIdentity, legacyName, ...fields } = row;
+  const {
+    ossBucket,
+    ossKey,
+    ossCoverKey,
+    ossImportIdentity,
+    previewSet,
+    previewBucket,
+    previewAttempt,
+    legacyName,
+    ...fields
+  } = row;
   const demo = !!Number(row.demo);
+  const rendition =
+    !demo && previewSet && previewBucket && previewBucket === process.env.OSS_BUCKET
+      ? '/api/assets/' + row.id + '/rendition/'
+      : '';
   const tags = Object.fromEntries(
     tagFields.map((field) => [`${field}Tags`, tagValues(row, field)]),
   );
@@ -195,19 +209,24 @@ export function toAsset(row: Row): Asset {
     demo,
     importedFromOss: !!ossImportIdentity,
     url: demo ? (row.kind === 'image' ? `/demo/${row.id}.svg` : '') : `/media/${row.filename}`,
-    previewUrl:
-      !demo && row.kind === 'image' && ossKey ? `/api/assets/${row.id}/preview?size=detail` : '',
+    previewUrl: rendition
+      ? rendition + (row.kind === 'video' ? 'video' : 'detail')
+      : !demo && row.kind === 'image' && ossKey
+        ? `/api/assets/${row.id}/preview?size=detail`
+        : '',
     coverUrl: demo
       ? `/demo/${row.id}.svg`
-      : row.coverFilename
-        ? `/media/${row.coverFilename}`
-        : row.kind === 'image'
-          ? ossKey
-            ? `/api/assets/${row.id}/preview?size=card`
-            : `/media/${row.filename}`
-          : ossKey
-            ? `/api/assets/${row.id}/cover`
-            : '',
+      : rendition
+        ? rendition + 'card'
+        : row.coverFilename
+          ? `/media/${row.coverFilename}`
+          : row.kind === 'image'
+            ? ossKey
+              ? `/api/assets/${row.id}/preview?size=card`
+              : `/media/${row.filename}`
+            : ossKey
+              ? `/api/assets/${row.id}/cover`
+              : '',
   } as Asset;
 }
 export function tagSql(field: TagField, alias: string) {

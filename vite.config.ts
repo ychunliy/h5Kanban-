@@ -22,6 +22,8 @@ export default defineConfig(({ command }) => {
     throw new Error('MEDIA_API_URL must use HTTP or HTTPS');
   const loopbackNames = new Set(['localhost', '127.0.0.1', '[::1]']);
   const remote = !loopbackNames.has(target.hostname);
+  if (command === 'serve' && remote && target.origin !== 'https://h5kanban-test.geeksdom.com.cn')
+    throw new Error('Local H5 may only use the test service or a loopback API');
   const mediaProxy: ProxyOptions = {
     target: target.origin,
     changeOrigin: true,
@@ -58,6 +60,11 @@ export default defineConfig(({ command }) => {
   const proxy = { '/api': mediaProxy, '/media': mediaProxy, '/demo': mediaProxy };
   return {
     envDir: false,
+    define: {
+      'import.meta.env.HUB_DATA_MODE': JSON.stringify(
+        command === 'serve' ? (remote ? 'staging' : 'local') : '',
+      ),
+    },
     plugins: [vue()],
     server: { host: '127.0.0.1', port: 5173, strictPort: true, proxy },
     preview: { host: '127.0.0.1', port: 4173, strictPort: true, proxy },

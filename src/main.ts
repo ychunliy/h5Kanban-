@@ -1,7 +1,8 @@
 import { createApp } from 'vue';
-import { createRouter, createWebHistory, START_LOCATION } from 'vue-router';
+import { createRouter, createWebHistory } from 'vue-router';
 import App from './App.vue';
-import Library from './views/Library.vue';
+import { viewer } from './hub';
+import Hub from './views/Hub.vue';
 import Admin from './views/Admin.vue';
 import Login from './views/Login.vue';
 import Accounts from './views/Accounts.vue';
@@ -12,8 +13,13 @@ import './login.css';
 import './reference.css';
 const router = createRouter({
   history: createWebHistory(),
+  scrollBehavior(to, from, saved) {
+    return saved || (to.path !== from.path ? { top: 0 } : false);
+  },
   routes: [
-    { path: '/', component: Library, meta: { viewer: true } },
+    { path: '/', component: Hub, meta: { viewer: true } },
+    { path: '/library', component: () => import('./views/Library.vue'), meta: { viewer: true } },
+    { path: '/products', component: () => import('./views/Products.vue'), meta: { viewer: true } },
     { path: '/login', component: Login },
     { path: '/register', component: Login },
     { path: '/forgot-password', component: Login },
@@ -24,13 +30,18 @@ const router = createRouter({
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 });
-router.beforeEach(async (to, from) => {
+router.beforeEach(async (to) => {
   if (!to.meta.viewer) return;
-  // Opening or reloading the library starts at Home; browsing within it keeps filters.
-  if (to.path === '/' && to.fullPath !== '/' && (from === START_LOCATION || from.path !== to.path))
-    return { path: '/', replace: true };
+  if (
+    to.path === '/' &&
+    ['kind', 'stage', 'series', 'model', 'type', 'q', 'page'].some((key) => key in to.query)
+  )
+    return { path: '/library', query: to.query, replace: true };
   try {
-    const session = await api<{ authenticated: boolean }>('/api/viewer/session');
+    const session = await api<{ authenticated: boolean; user: typeof viewer.value }>(
+      '/api/viewer/session',
+    );
+    viewer.value = session.user;
     if (!session.authenticated) return { path: '/login', query: { redirect: to.fullPath } };
   } catch {
     return { path: '/login', query: { redirect: to.fullPath } };

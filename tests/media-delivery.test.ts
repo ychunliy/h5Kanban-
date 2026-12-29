@@ -286,3 +286,67 @@ test('V4 delivery URLs use a public HTTPS endpoint, fixed transforms and safe at
     /HTTPS/,
   );
 });
+
+test('private previews use a separate signed CDN path; downloads keep the original', async () => {
+  const { randomUUID, createHash } = await import('node:crypto');
+  const set = randomUUID();
+  const [row] = await query("SELECT * FROM assets WHERE kind='video'");
+  const env = {
+    OSS_BUCKET: 'output',
+    PREVIEW_CDN_BUCKET: 'output',
+    PREVIEW_CDN_ORIGIN: 'https://cdn.example',
+    PREVIEW_CDN_KEY: 'test-only-preview-key',
+  };
+  const previous = { ...process.env };
+  Object.assign(process.env, env);
+  const target = { ...source, bucket: 'output', put: async () => {}, remove: async () => {} };
+  const api = (await createApp(target, source)).listen(0, '127.0.0.1');
+  try {
+    await new Promise<void>((resolve) => api.once('listening', resolve));
+    const host = `http://127.0.0.1:${(api.address() as { port: number }).port}`;
+    const url = `${host}/api/assets/${row!.id}`;
+    const options = { headers: viewer, redirect: 'manual' as const };
+    await execute(
+      "UPDATE assets SET status='published',ossBucket=?,ossKey=?,previewSet=?,previewBucket=? WHERE id=?",
+      [source.bucket, 'Videos/a.mp4', set, target.bucket, row!.id],
+    );
+    const asset = await (await fetch(url, options)).json();
+    assert.equal(asset.previewSet, undefined);
+    assert.equal(asset.previewUrl, `/api/assets/${row!.id}/rendition/video`);
+    assert.equal((await fetch(host + asset.previewUrl)).status, 401);
+    assert.equal((await fetch(url + '/rendition/detail', options)).status, 404);
+    for (const [route, name] of [
+      [asset.coverUrl, 'card.webp'],
+      [asset.previewUrl, 'video.mp4'],
+    ]) {
+      const response = await fetch(host + route, options);
+      assert.equal(response.status, 302);
+      const signed = new URL(response.headers.get('location')!);
+      assert.equal(signed.origin, env.PREVIEW_CDN_ORIGIN);
+      assert.equal(signed.pathname, `/ERP/Previews/${set}/${name}`);
+      const auth = signed.searchParams.get('auth_key')!;
+      const token = auth.slice(0, -33);
+      assert.match(token, /^\d{10}-[a-f0-9]{32}-0$/);
+      assert.equal(
+        auth.slice(-32),
+        createHash('md5')
+          .update(`${signed.pathname}-${token}-${env.PREVIEW_CDN_KEY}`)
+          .digest('hex'),
+      );
+    }
+    const original = await fetch(url + '/download', options);
+    assert.match(original.headers.get('location')!, /^https:\/\/source.example\/Videos\/a.mp4/);
+    await execute("UPDATE assets SET status='draft' WHERE id=?", [row!.id]);
+    assert.equal((await fetch(host + asset.previewUrl, options)).status, 404);
+  } finally {
+    await execute(
+      'UPDATE assets SET status=?,ossBucket=?,ossKey=?,previewSet=NULL,previewBucket=NULL WHERE id=?',
+      [row!.status, row!.ossBucket, row!.ossKey, row!.id],
+    );
+    for (const key of Object.keys(env)) {
+      if (previous[key] === undefined) delete process.env[key];
+      else process.env[key] = previous[key];
+    }
+    await new Promise<void>((resolve) => api.close(() => resolve()));
+  }
+});

@@ -1,3 +1,12 @@
+import { mountSelections } from './selections.js';
+import { productCards } from './product-cards.js';
+import {
+  previewCdn,
+  renditionFiles,
+  renditionKey,
+  renditionMime,
+  removeRenditions,
+} from './renditions.js';
 import express from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -62,9 +71,10 @@ export async function createApp(
   const app = express();
   const videoCover = createVideoCoverCache();
   const imagePreview = createImagePreviewCache();
+  const cdn = previewCdn(oss?.bucket);
   const deliveryOrigins = [
     ...new Set(
-      [oss?.deliveryOrigin, importStorage?.deliveryOrigin].filter(
+      [oss?.deliveryOrigin, importStorage?.deliveryOrigin, cdn?.origin].filter(
         (origin): origin is string => !!origin,
       ),
     ),
@@ -99,6 +109,7 @@ export async function createApp(
     next();
   });
   mountViewerAuth(app, emailSender);
+  mountSelections(app);
   app.use(['/api/assets', '/api/catalog', '/media', '/demo'], requireViewer);
   mountBatchDownloads(app, readStorage);
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
@@ -141,6 +152,9 @@ export async function createApp(
   app.post('/api/auth/logout', (_req, res) => {
     res.clearCookie('grx_session', { path: '/' });
     res.json({ ok: true });
+  });
+  app.get('/api/catalog/products', async (_req, res) => {
+    res.json(await productCards());
   });
   app.get('/api/catalog', async (req, res) => {
     const base = filters(req.query);
@@ -279,6 +293,22 @@ export async function createApp(
         assetDownloadName(row),
       );
     }
+  });
+  app.get('/api/assets/:id/rendition/:type', async (req, res) => {
+    const row = await downloadableAsset(req);
+    const file = renditionFiles(row.kind).find((name) => name.split('.')[0] === req.params.type);
+    if (!file || !row.previewSet || !oss || row.previewBucket !== oss.bucket) {
+      res.sendStatus(404);
+      return;
+    }
+    const mime = renditionMime(file);
+    const key = renditionKey(row.previewSet, file);
+    if (req.method === 'GET' && (cdn || oss.signedUrl)) {
+      const url = cdn ? cdn.url(row.previewSet, file) : await oss.signedUrl!(key, { mime });
+      res.set('Referrer-Policy', 'no-referrer').redirect(302, url);
+      return;
+    }
+    await sendOssFile(oss, req, res, key, mime);
   });
   app.get('/api/assets/:id/cover', async (req, res) => {
     const [row] = await query('SELECT * FROM assets WHERE id = ?', [String(req.params.id)]);
@@ -546,6 +576,7 @@ export async function createApp(
     const ownedStorage =
       row.ossKey && !row.ossImportIdentity ? requireOss(oss, row.ossBucket) : undefined;
     await execute('DELETE FROM assets WHERE id=?', [id]);
+    if (oss) await removeRenditions(oss, row);
     if (ownedStorage) {
       await Promise.allSettled(
         [row.ossKey, row.ossCoverKey].filter(Boolean).map((key) => ownedStorage.remove(key)),
