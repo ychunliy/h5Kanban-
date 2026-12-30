@@ -85,7 +85,11 @@ function account(row: Row) {
   };
 }
 function adminAccount(row: Row) {
-  return { ...account(row), passwordAvailable: !!row.passwordEncrypted };
+  return {
+    ...account(row),
+    customerCode: row.customerCode || '',
+    passwordAvailable: !!row.passwordEncrypted,
+  };
 }
 const accountSchema = z.object({
   username: z
@@ -97,6 +101,7 @@ const accountSchema = z.object({
     .transform((s) => s.toLowerCase()),
   displayName: z.string().trim().min(1, '请输入姓名或名称').max(100).optional(),
   enabled: z.boolean().default(true),
+  customerCode: z.string().trim().max(80).nullish(),
   remark: z.string().trim().max(500).default(''),
 });
 const passwordSchema = z.string().min(6, '密码至少需要 6 位').max(128, '密码最多 128 位');
@@ -391,7 +396,7 @@ export function mountViewerAuth(app: Express, emailSender?: EmailSender) {
       id = randomUUID();
     try {
       await execute(
-        'INSERT INTO h5_accounts (id,username,displayName,passwordHash,passwordEncrypted,enabled,sessionVersion,remark,lastLoginAt,createdAt,updatedAt) VALUES (?,?,?,?,?,?,1,?,NULL,?,?)',
+        'INSERT INTO h5_accounts (id,username,displayName,passwordHash,passwordEncrypted,enabled,sessionVersion,remark,customerCode,lastLoginAt,createdAt,updatedAt) VALUES (?,?,?,?,?,?,1,?,?,NULL,?,?)',
         [
           id,
           values.username,
@@ -400,6 +405,7 @@ export function mountViewerAuth(app: Express, emailSender?: EmailSender) {
           encryptPassword(password),
           values.enabled ? 1 : 0,
           values.remark,
+          values.customerCode || null,
           now,
           now,
         ],
@@ -431,10 +437,14 @@ export function mountViewerAuth(app: Express, emailSender?: EmailSender) {
       : old.passwordEncrypted;
     const version =
       Number(old.sessionVersion) +
-      (req.body.password || values.enabled !== !!Number(old.enabled) ? 1 : 0);
+      (req.body.password ||
+      (values.customerCode || null) !== (old.customerCode || null) ||
+      values.enabled !== !!Number(old.enabled)
+        ? 1
+        : 0);
     try {
       await execute(
-        'UPDATE h5_accounts SET username=?,displayName=?,passwordHash=?,passwordEncrypted=?,enabled=?,sessionVersion=?,remark=?,updatedAt=? WHERE id=?',
+        'UPDATE h5_accounts SET username=?,displayName=?,passwordHash=?,passwordEncrypted=?,enabled=?,sessionVersion=?,remark=?,customerCode=?,updatedAt=? WHERE id=?',
         [
           values.username,
           values.displayName || values.username,
@@ -443,6 +453,7 @@ export function mountViewerAuth(app: Express, emailSender?: EmailSender) {
           values.enabled ? 1 : 0,
           version,
           values.remark,
+          values.customerCode || null,
           new Date().toISOString(),
           id,
         ],

@@ -312,3 +312,447 @@ test('mall selections retain catalog units, points and custom quotes in ERP hist
   assert.equal(custom.cny, null);
   assert.equal(custom.usd, null);
 });
+
+test('ERP point edits propagate to the storefront, without repricing submitted orders', async () => {
+  const url = base + '/api/admin/mall-points';
+  const patch = (points: unknown, headers: Record<string, string> = admin) =>
+    fetch(url, { method: 'PATCH', headers, body: JSON.stringify({ model: 'P0000001', points }) });
+  const read = async () =>
+    (await (await fetch(base + '/api/catalog/mall-points', { headers: viewer })).json()).P0000001;
+  assert.equal(
+    (
+      await patch(1, {
+        ...viewer,
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'GRXMedia',
+      })
+    ).status,
+    401,
+  );
+  assert.equal((await patch(-1)).status, 400);
+  assert.equal((await patch(1.5)).status, 400);
+  assert.equal((await patch(320)).status, 200);
+  assert.equal(await read(), 320);
+  const requestId = crypto.randomUUID();
+  const submit = (value: number) =>
+    fetch(base + '/api/selections', {
+      method: 'POST',
+      headers: { ...viewer, 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
+      body: JSON.stringify({
+        requestId,
+        items: [{ model: 'P0000001', quantity: 2 }],
+        expectedPoints: { P0000001: value },
+      }),
+    });
+  assert.equal((await submit(400)).status, 422);
+  const response = await submit(320);
+  assert.equal(response.status, 201);
+  const { number } = await response.json();
+  assert.equal((await patch('按定制报价')).status, 200);
+  assert.equal(await read(), '按定制报价');
+  assert.equal((await submit(320)).status, 200);
+  const data = await (
+    await fetch(base + '/api/admin/selections?q=' + number, { headers: admin })
+  ).json();
+  assert.equal(data.items[0].lines[0].points, 320);
+});
+
+test('only the assigned customer code can claim an order, once, after submission', async () => {
+  const [account] = await query('SELECT id FROM h5_accounts WHERE username=?', [
+    'publication.viewer',
+  ]);
+  const update = await fetch(base + '/api/admin/h5-accounts/' + account.id, {
+    method: 'PATCH',
+    headers: admin,
+    body: JSON.stringify({ customerCode: '0005' }),
+  });
+  assert.equal(update.status, 200);
+  const login = await fetch(base + '/api/viewer/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
+    body: JSON.stringify({ username: 'publication.viewer', password: '123456' }),
+  });
+  assert.equal(login.status, 200);
+  viewer = { Cookie: login.headers.get('set-cookie')!.split(';')[0]! };
+  const post = await fetch(base + '/api/selections', {
+    method: 'POST',
+    headers: { ...viewer, 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
+    body: JSON.stringify({
+      requestId: crypto.randomUUID(),
+      items: [{ model: 'P0000002', quantity: 1 }],
+    }),
+  });
+  assert.equal(post.status, 201);
+  const { number } = await post.json();
+  const send = (body: object, headers: Record<string, string> = admin) =>
+    fetch(base + '/api/admin/order-notices', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+    });
+  const claim = { action: 'claim', codes: ['0005'], since: originalTime };
+  assert.equal(
+    (
+      await send(claim, {
+        ...viewer,
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'GRXMedia',
+      })
+    ).status,
+    403,
+  );
+  assert.equal((await (await send({ ...claim, codes: ['0006'] })).json()).order, null);
+  const jobs = await Promise.all(
+    [send(claim), send(claim)].map(async (r) => (await (await r).json()).order),
+  );
+  const found = jobs.filter(Boolean);
+  assert.equal(found.length, 1);
+  assert.equal(found[0].number, number);
+  const done = { action: 'finish', salesName: '销售甲', lease: found[0].lease, result: 'sent' };
+  assert.equal((await send(done)).status, 200);
+  assert.equal((await send(done)).status, 409);
+  assert.equal((await (await send(claim)).json()).order, null);
+  const { items } = await (
+    await fetch(base + '/api/admin/selections?q=' + number, { headers: admin })
+  ).json();
+  assert.equal(items[0].noticeState, 'sent');
+  assert.equal(items[0].salesName, '销售甲');
+});
+
+test('GR ledger: idempotent receipts, audited adjustments and atomic redemption', async () => {
+  const ledger = base + '/api/admin/point-ledger';
+  const post = (data: object) =>
+    fetch(ledger, {
+      method: 'POST',
+      headers: admin,
+      body: JSON.stringify({ customer: '0005', ...data }),
+    });
+  const credit = {
+    kind: 'u9',
+    order: 'SO-1',
+    amount: '32.5',
+    original: '100',
+    currency: 'USD',
+    date: '2026-01-01',
+  };
+  const buy = (id: string, confirmRedemption = true, model = 'P0000002') =>
+    fetch(base + '/api/selections', {
+      method: 'POST',
+      headers: { ...viewer, 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
+      body: JSON.stringify({
+        requestId: id,
+        items: [{ model, quantity: 1 }],
+        expectedPoints: { P0000002: 420, P0000001: '按定制报价' },
+        confirmRedemption,
+      }),
+    });
+  const old = [
+    process.env.MALL_U9_CREDIT_ENABLED,
+    process.env.MALL_REDEEM_ENABLED,
+    process.env.MALL_GR_START,
+  ];
+  try {
+    process.env.MALL_U9_CREDIT_ENABLED = 'false';
+    assert.equal((await post(credit)).status, 403);
+    process.env.MALL_U9_CREDIT_ENABLED = 'true';
+    process.env.MALL_REDEEM_ENABLED = 'true';
+    assert.equal((await post(credit)).status, 403);
+    const send = (path: string, body: object) =>
+      fetch(base + '/api/admin/' + path, {
+        method: 'POST',
+        headers: admin,
+        body: JSON.stringify(body),
+      });
+    assert.equal(
+      (await send('mall-stock', { model: 'P0000002', expected: null, units: 2 })).status,
+      200,
+    );
+    const raw = {
+      ...credit,
+      original: '110',
+      customer: '0005',
+      freight: '10',
+      receipt: '回款差额待核对',
+    };
+    assert.equal((await send('award-import', raw)).status, 201);
+    assert.equal((await send('award-import', raw)).status, 200);
+    const {
+      items: [award],
+    } = await (await fetch(base + '/api/admin/award-review', { headers: admin })).json();
+    assert.equal(award.estimated, 32.5);
+    assert.equal(
+      (await (await fetch(base + '/api/catalog/wallet', { headers: viewer })).json()).balance,
+      0,
+    );
+    const approve = {
+      order: credit.order,
+      revision: award.revision,
+      freight: '10',
+      note: '手续费已核实，已结清',
+      settled: true,
+    };
+    delete process.env.MALL_GR_START;
+    assert.equal((await send('award-review', approve)).status, 403);
+    process.env.MALL_GR_START = '2026-01-01';
+    assert.equal(
+      (await send('award-import', { action: 'invalidate', orders: [credit.order] })).status,
+      200,
+    );
+    assert.equal((await send('award-review', approve)).status, 409);
+    assert.equal((await send('award-import', raw)).status, 201);
+    const refreshed = await (
+      await fetch(base + '/api/admin/award-review', { headers: admin })
+    ).json();
+    approve.revision = refreshed.items[0].revision;
+    assert.equal((await send('award-review', approve)).status, 200);
+    assert.equal((await send('award-review', approve)).status, 409);
+    assert.equal((await send('award-import', { ...raw, original: '200' })).status, 409);
+    assert.equal((await buy(crypto.randomUUID())).status, 409);
+    const adjustment = {
+      kind: 'manual',
+      amount: '400',
+      requestId: crypto.randomUUID(),
+      reason: '测试调整',
+    };
+    assert.equal((await post(adjustment)).status, 201);
+    assert.equal((await post(adjustment)).status, 200);
+    assert.equal((await buy(crypto.randomUUID(), false)).status, 422);
+    assert.equal((await buy(crypto.randomUUID(), true, 'P0000001')).status, 422);
+    const ids = [crypto.randomUUID(), crypto.randomUUID()];
+    const results = await Promise.all(ids.map((id) => buy(id)));
+    assert.deepEqual(results.map((r) => r.status).sort(), [201, 409]);
+    assert.equal((await buy(ids[results.findIndex((r) => r.status === 201)]!)).status, 200);
+    assert.equal(
+      (await post({ ...adjustment, requestId: crypto.randomUUID(), amount: '-13' })).status,
+      422,
+    );
+    const data = await (await fetch(ledger + '?customer=0005', { headers: admin })).json();
+    assert.equal(data.total, 3);
+    assert.equal(data.balance, 12.5);
+    assert.equal(
+      (await (await fetch(base + '/api/catalog/wallet', { headers: viewer })).json()).balance,
+      12.5,
+    );
+  } finally {
+    ['MALL_U9_CREDIT_ENABLED', 'MALL_REDEEM_ENABLED', 'MALL_GR_START'].forEach((k, i) => {
+      if (old[i] === undefined) delete process.env[k];
+      else process.env[k] = old[i];
+    });
+  }
+});
+
+test('ERP order transitions refund the original customer only once', async () => {
+  const [order] = await query('SELECT number FROM h5_selections WHERE redeemed=420');
+  const status = (number: string, status: string, reason = '') =>
+    fetch(base + '/api/admin/order-status', {
+      method: 'PATCH',
+      headers: admin,
+      body: JSON.stringify({ number, status, reason }),
+    });
+  assert.equal((await status(order.number, 'completed')).status, 409);
+  assert.equal((await status(order.number, 'confirmed')).status, 200);
+  assert.equal((await status(order.number, 'cancelled')).status, 409);
+  await Promise.all([
+    status(order.number, 'cancelled', '取消'),
+    status(order.number, 'cancelled', '取消'),
+  ]);
+  assert.equal((await status(order.number, 'cancelled', '取消')).status, 200);
+  assert.equal((await status(order.number, 'shipped')).status, 409);
+  const records = await (
+    await fetch(base + '/api/admin/selections?status=cancelled&q=' + order.number, {
+      headers: admin,
+    })
+  ).json();
+  assert.equal(records.total, 1);
+  assert.equal(records.items[0].refunded, 420);
+  const [old] = await query('SELECT number FROM h5_selections WHERE redeemed IS NULL LIMIT 1');
+  assert.equal((await status(old.number, 'cancelled', '不退分')).status, 200);
+  const bind = await fetch(base + '/api/admin/mall-sales', {
+    method: 'POST',
+    headers: admin,
+    body: JSON.stringify({ customerCode: '0005', name: '测试', openId: 'ou_test' }),
+  });
+  assert.equal(bind.status, 200);
+  const customers = await (
+    await fetch(base + '/api/admin/mall-customers', { headers: admin })
+  ).json();
+  assert.equal(customers[0].balance, 432.5);
+  assert.equal(customers[0].returned, 420);
+  assert.equal(customers[0].salesName, '测试');
+});
+test('dynamic products, stale edits, delisting and shipment', async () => {
+  const save = (item: object) =>
+    fetch(base + '/api/admin/mall-products', {
+      method: 'POST',
+      headers: admin,
+      body: JSON.stringify(item),
+    });
+  const item = {
+    model: 'TEST-01',
+    image: 'data:image/jpeg;base64,/9j/2Q==',
+    name: '测试',
+    en: 'Test',
+    unit: '个',
+    category: '展示',
+    categoryEn: 'Display',
+    spec: '规格',
+    published: true,
+    cny: null,
+    usd: null,
+    points: 30,
+  };
+  const read = async () =>
+    (await (await fetch(base + '/api/catalog/mall-products', { headers: viewer })).json()).find(
+      (p: any) => p.model === item.model,
+    );
+  const buy = () =>
+    fetch(base + '/api/selections', {
+      method: 'POST',
+      headers: { ...viewer, 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
+      body: JSON.stringify({
+        requestId: crypto.randomUUID(),
+        items: [{ model: item.model, quantity: 1 }],
+        expectedPoints: { [item.model]: 30 },
+      }),
+    });
+  const created = await (await save(item)).json();
+  const published = await read();
+  assert.equal(published.name, item.name);
+  const photo = await fetch(base + published.image, { headers: viewer });
+  assert.equal(photo.status, 200);
+  assert.equal(photo.headers.get('content-type'), 'image/jpeg');
+  assert.equal(Buffer.from(await photo.arrayBuffer()).toString('base64'), '/9j/2Q==');
+  assert.equal((await save(item)).status, 409);
+  const { number } = await (await buy()).json();
+  assert.ok(number);
+  assert.equal((await save({ ...created, published: false })).status, 200);
+  assert.equal(await read(), undefined);
+  assert.equal((await fetch(base + published.image, { headers: viewer })).status, 404);
+  assert.equal((await buy()).status, 422);
+  assert.equal((await save(created)).status, 409);
+  for (const status of ['confirmed', 'shipped', 'cancelled', 'completed']) {
+    const r = await fetch(base + '/api/admin/order-status', {
+      method: 'PATCH',
+      headers: admin,
+      body: JSON.stringify({ number, status, reason: '测试' }),
+    });
+    assert.equal(r.status, status === 'cancelled' ? 409 : 200);
+  }
+});
+
+test('cash quotes use Shanghai cutover, reserve stock, never debit points, release only once', async () => {
+  const { cashOffer } = await import('../server/mall-management.js');
+  const { materials } = await import('../shared/mall.js');
+  const at = new Date('2027-08-31T16:00:00Z');
+  assert.equal(cashOffer(materials[0]!, new Date(+at - 1)).cashCents, undefined);
+  assert.equal(cashOffer(materials[0]!, at).cashCents, 5199);
+  assert.equal(cashOffer(materials[1]!, at).cashCents, 7999);
+  assert.equal(cashOffer(materials[2]!, at).cashCents, 7999);
+  assert.deepEqual(
+    materials.filter((m) => cashOffer(m, at).discount).map((m) => m.model),
+    ['P0000001', 'P0000002'],
+  );
+  for (const model of ['P0000007', 'P0000015'])
+    assert.equal(cashOffer(materials.find((m) => m.model === model)!, at).cashCents, null);
+  const original = process.env.MALL_CASH_ENABLED;
+  process.env.MALL_CASH_ENABLED = 'true';
+  try {
+    const model = 'P0000003';
+    assert.equal(
+      (
+        await fetch(base + '/api/admin/mall-stock', {
+          method: 'POST',
+          headers: admin,
+          body: JSON.stringify({ model, units: 1, expected: null }),
+        })
+      ).status,
+      200,
+    );
+    const buy = (amount: number) =>
+      fetch(base + '/api/selections', {
+        method: 'POST',
+        headers: { ...viewer, 'Content-Type': 'application/json', 'X-Requested-With': 'GRXMedia' },
+        body: JSON.stringify({
+          cash: true,
+          requestId: crypto.randomUUID(),
+          items: [{ model, quantity: 1 }],
+          expectedCash: { [model]: amount },
+        }),
+      });
+    assert.equal((await buy(6399)).status, 422);
+    const { number } = await (await buy(7999)).json();
+    assert.ok(number);
+    assert.equal((await buy(7999)).status, 409);
+    const [row] = await query('SELECT * FROM h5_selections WHERE number=?', [number]);
+    assert.equal(row.redeemed, null);
+    assert.equal(row.purchaseMode, 'cash');
+    const [snapshot] = JSON.parse(row.selectionItems);
+    assert.equal(snapshot.support, 'msrp');
+    assert.equal(snapshot.referencePoints, 1000);
+    assert.equal(snapshot.spec, materials[2]!.spec);
+    for (let i = 0; i < 2; i++)
+      assert.equal(
+        (
+          await fetch(base + '/api/admin/order-status', {
+            method: 'PATCH',
+            headers: admin,
+            body: JSON.stringify({ number, status: 'cancelled', reason: '测试' }),
+          })
+        ).status,
+        200,
+      );
+    assert.equal((await query('SELECT units FROM mall_stock WHERE model=?', [model]))[0].units, 1);
+  } finally {
+    if (original === undefined) delete process.env.MALL_CASH_ENABLED;
+    else process.env.MALL_CASH_ENABLED = original;
+  }
+});
+test('freeze, FEFO, restored batch expiry and 30/7/1 reminder claims', async () => {
+  const { anniversary, expire, summary, posting } = await import('../server/lots.js');
+  const { atomic } = await import('../server/database.js');
+  assert.equal(anniversary('2028-02-28T18:00:00.000Z'), '2029-02-27T18:00:00.000Z');
+  const send = (path: string, data: object) =>
+    fetch(base + '/api/admin/' + path, {
+      method: 'POST',
+      headers: admin,
+      body: JSON.stringify(data),
+    });
+  const customer = '0005';
+  assert.equal(
+    (await send('point-controls', { customer, frozen: true, reason: '合同审核' })).status,
+    200,
+  );
+  assert.equal((await summary(customer)).balance, 0);
+  const { redemption } = await import('../server/lots.js');
+  await assert.rejects(async () => atomic(await redemption(customer, 'H5-FROZEN', 1)));
+  await send('point-controls', { customer, frozen: false, reason: '解除' });
+  assert.equal((await summary(customer)).balance, 432.5);
+  const claims = async () =>
+    (await (await send('expiry-alerts', { codes: [customer] })).json()).alerts;
+  for (const days of [30, 7, 1]) {
+    await execute('UPDATE mall_lots SET expiresAt=? WHERE sourceRef=?', [
+      new Date(Date.now() + days * 86400000 - 10000).toISOString(),
+      'U9:SO-1',
+    ]);
+    assert.equal((await claims())[0].days, days);
+    assert.equal((await claims()).length, 0);
+  }
+  await atomic(await redemption(customer, 'H5-LOT', 40));
+  assert.equal(
+    (await query('SELECT remaining FROM mall_lots WHERE sourceRef=?', ['U9:SO-1']))[0].remaining,
+    0,
+  );
+  await execute('UPDATE mall_lots SET expiresAt=? WHERE sourceRef=?', [
+    '2020-01-01T00:00:00.000Z',
+    'U9:SO-1',
+  ]);
+  await atomic(await posting(customer, 'REFUND:H5-LOT', 40000000, '取消', '测试'));
+  assert.equal((await summary(customer)).balance, 400);
+  await expire(customer, '2099-01-01T00:00:00.000Z');
+  await expire(customer, '2099-01-01T00:00:00.000Z');
+  assert.equal((await summary(customer)).balance, 0);
+  assert.equal(
+    (await query('SELECT balance FROM mall_balances WHERE customerCode=?', [customer]))[0].balance,
+    0,
+  );
+});

@@ -101,6 +101,7 @@ export async function createApp(
     }),
   );
   // Large multi-select metadata also includes the full generated name in ERP saves.
+  app.use('/api/admin/mall-products', express.json({limit:'128kb'}));
   app.use('/api/admin/assets', express.json({ limit: '512kb' }));
   app.use(express.json({ limit: '64kb' }));
   app.use('/api', protectOrigin);

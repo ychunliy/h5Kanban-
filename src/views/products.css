@@ -1,8 +1,24 @@
+:global(body:has(main.products)) {
+  background: #fff;
+}
+.products :deep(:is(button, a, summary):focus-visible),
+.products :deep(input:focus) {
+  outline-color: #71717a;
+}
+.products .points-summary button:focus-visible {
+  outline-color: white;
+}
+.products input {
+  accent-color: #000;
+}
+.products input::placeholder {
+  color: #64646b;
+}
 .products {
   max-width: 1160px;
   margin: auto;
   padding: 24px 4% 60px;
-  color: #17241f;
+  color: #000;
   min-height: 100dvh;
   overflow-wrap: anywhere;
 }
@@ -45,7 +61,7 @@ h3 {
 small,
 .note,
 .panel p {
-  color: #69736f;
+  color: #626269;
   font-size: 13px;
   font-weight: 400;
 }
@@ -54,17 +70,77 @@ small,
   line-height: 1.7;
   margin: 20px 0;
 }
+.points-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: #000;
+  color: #fff;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.points-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.points-main strong {
+  margin-left: auto;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.points-summary small {
+  color: #fff;
+}
+.points-summary button {
+  color: inherit;
+  text-decoration: underline;
+}
+.mall-rules {
+  margin: 0;
+  border: none;
+}
+.mall-rules summary {
+  padding: 10px 0 0;
+  font-size: 13px;
+}
+.mall-rules p,
+.offer-info {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #52525b;
+  margin-top: 8px;
+}
+.offer-info {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8f8f8;
+  display: grid;
+  gap: 5px;
+}
+.panel details + details {
+  border-top: none;
+  margin-top: 0;
+}
+.products .mall-rules + .tools {
+  margin-top: 12px;
+}
 .tools {
   margin: 25px 0 16px;
 }
 label {
-  background: #eef1ee;
+  background: #f5f5f5;
   border-radius: 12px;
   flex: 1;
   min-width: 0;
   height: 46px;
   padding: 0 15px;
-  color: #64716b;
+  color: #606069;
 }
 input {
   background: none;
@@ -76,7 +152,7 @@ input {
 .bag,
 .primary,
 .toast {
-  background: #204c3e;
+  background: #000;
   color: white;
   border-radius: 12px;
   min-height: 46px;
@@ -84,8 +160,8 @@ input {
   justify-content: center;
 }
 .bag b {
-  background: #dcf3cc;
-  color: #204c3e;
+  background: #f8f8f8;
+  color: #000;
   padding: 3px 6px;
   border-radius: 14px;
   font-size: 12px;
@@ -97,16 +173,16 @@ nav {
   padding: 4px 0;
 }
 nav button {
-  border: 1px solid #dae2dc;
+  border: 1px solid #dcdce0;
   padding: 9px 16px;
   border-radius: 24px;
   white-space: nowrap;
   background: white;
 }
 nav button[aria-pressed='true'] {
-  color: #204c3e;
-  border-color: #204c3e;
-  background: #e8f2e9;
+  color: white;
+  border-color: #000;
+  background: #000;
   font-weight: 600;
 }
 .heading,
@@ -132,12 +208,12 @@ section {
 article {
   position: relative;
   background: white;
-  border: 1px solid #e3e7e4;
+  border: 1px solid #e4e4e7;
   border-radius: 14px;
   overflow: hidden;
 }
 article:hover {
-  border-color: #9db5aa;
+  border-color: #a1a1aa;
 }
 .card {
   width: 100%;
@@ -159,14 +235,14 @@ article:hover {
   justify-content: space-between;
   gap: 6px;
   flex-wrap: wrap;
-  color: #68766f;
+  color: #555;
   font-size: 12px;
 }
 .meta span {
   padding: 4px 9px;
   border-radius: 6px;
-  background: #edf5ef;
-  color: #30604d;
+  background: #f5f5f5;
+  color: #000;
   font-weight: 600;
 }
 code {
@@ -187,12 +263,12 @@ code {
 .subtitle {
   font-size: 13px;
   line-height: 1.45;
-  color: #65736b;
+  color: #505050;
   margin-bottom: 18px;
 }
 .cost {
   margin-top: 18px;
-  color: #176247;
+  color: #000;
   font-size: 18px;
   font-weight: 700;
 }
@@ -203,16 +279,16 @@ code {
   font-size: 12px;
   line-height: 1.6;
   margin-top: 4px;
-  color: #65736b;
+  color: #505050;
 }
 .name .cost,
 .name .prices {
   padding-right: 46px;
 }
 .pending {
-  background: #f7f9f7;
+  background: #fff;
   border-style: dashed;
-  color: #68766f;
+  color: #555;
 }
 .quick {
   position: absolute;
@@ -221,12 +297,12 @@ code {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #204c3e;
+  background: #000;
   color: white;
 }
 .quick:hover,
 .primary:hover {
-  background: #31725c;
+  background: #222;
 }
 .list {
   grid-template-columns: 1fr;
@@ -270,14 +346,14 @@ code {
 .state {
   text-align: center;
   padding: 60px 0;
-  color: #66776f;
+  color: #62626b;
 }
 .state p {
   margin: 15px 0;
 }
 .state a,
 .state button {
-  color: #204c3e;
+  color: #000;
   text-decoration: underline;
 }
 dialog {
@@ -290,7 +366,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #08151080;
+  background: #00000080;
 }
 .panel {
   padding: 0 22px 20px;
@@ -305,20 +381,20 @@ dialog::backdrop {
 }
 details {
   margin-top: 18px;
-  border-block: 1px solid #e3e7e4;
+  border-block: 1px solid #e4e4e7;
 }
 summary {
   cursor: pointer;
   padding: 15px 0;
   font-size: 15px;
   font-weight: 600;
-  color: #204c3e;
+  color: #000;
 }
 .panel details p {
   margin: 0 0 15px;
   white-space: pre-line;
   font-size: 14px;
-  color: #45564e;
+  color: #494950;
 }
 .line {
   padding: 16px 0;
@@ -354,7 +430,7 @@ summary {
   align-items: center;
   width: max-content;
   max-width: 90vw;
-  box-shadow: 0 8px 25px #13241b22;
+  box-shadow: 0 8px 25px #11111422;
 }
 :global(body:has(.products dialog[open])) {
   overflow: hidden;
@@ -426,12 +502,14 @@ summary {
   section:not(.list) .cost {
     font-size: 14px;
     padding-right: 38px;
-    min-height: 38px;
+    min-height: 24px;
     display: flex;
     align-items: center;
   }
   section:not(.list) .prices {
-    display: none;
+    font-size: 11px;
+    margin: 0;
+    padding-right: 34px;
   }
   section:not(.list) .quick {
     right: 8px;
@@ -458,7 +536,7 @@ summary {
   width: 100%;
   aspect-ratio: 1.85;
   object-fit: cover;
-  background: #edf4ef;
+  background: #fafafa;
 }
 .card,
 .pending {
@@ -488,7 +566,7 @@ summary {
   margin-bottom: 16px;
   height: min(22dvh, 180px);
   object-fit: contain;
-  background: #eaf2ed;
+  background: #fafafa;
 }
 .cart-row .cover {
   width: 58px;
@@ -521,4 +599,52 @@ summary {
   section:not(.list) .cover {
     aspect-ratio: 1.25;
   }
+}
+
+.heading .suggest-btn {
+  margin-left: auto;
+  padding: 8px 12px;
+  gap: 5px;
+  background: black;
+  color: white;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.products > .heading {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.plan-tally {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: white;
+  background: #111;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13px;
+}
+.plan-tally b {
+  display: block;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 5px;
+}
+.plan-tip {
+  font-size: 13px;
+  color: #555;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+.plan-bottom {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 12px 0;
+  border-top: 1px solid #eee;
+}
+.plan-bottom .primary {
+  margin-top: 10px;
 }

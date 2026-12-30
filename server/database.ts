@@ -120,10 +120,41 @@ export async function initializeDatabase() {
     remark VARCHAR(500) NOT NULL, lastLoginAt VARCHAR(30), createdAt VARCHAR(30) NOT NULL,
     updatedAt VARCHAR(30) NOT NULL
   )`);
+  // Customer codes are identifiers, not case-insensitive display names.
+  const identifier = (length: number) =>
+    'VARCHAR(' + length + ')' + (pool ? ' CHARACTER SET utf8mb4 COLLATE utf8mb4_bin' : '');
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_products(model VARCHAR(32) PRIMARY KEY,details MEDIUMTEXT NOT NULL,revision VARCHAR(36) NOT NULL,operatorName VARCHAR(100),updatedAt VARCHAR(30))`,
+  );
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_sales(customerCode ${identifier(80)} PRIMARY KEY,salesName VARCHAR(80),openId VARCHAR(128),operatorName VARCHAR(100))`,
+  );
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_lots(sourceRef ${identifier(100)} PRIMARY KEY,customerCode ${identifier(80)} NOT NULL,initialAmount BIGINT NOT NULL,remaining BIGINT NOT NULL,unlockedAt VARCHAR(30),expiresAt VARCHAR(30))`,
+  );
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_allocations(debitRef ${identifier(100)},lotRef ${identifier(100)},amount BIGINT NOT NULL,PRIMARY KEY(debitRef,lotRef))`,
+  );
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_controls(customerCode ${identifier(80)} PRIMARY KEY,frozen INTEGER,guardVersion BIGINT)`,
+  );
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_control_log(id VARCHAR(36) PRIMARY KEY,customerCode ${identifier(80)},actionName VARCHAR(32),reason VARCHAR(200),operatorName VARCHAR(100),createdAt VARCHAR(30))`,
+  );
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_awards(orderNo ${identifier(80)} PRIMARY KEY,customerCode ${identifier(80)},sourceData TEXT,revision VARCHAR(36),phase VARCHAR(20),estimated BIGINT,reviewData TEXT,updatedAt VARCHAR(30))`,
+  );
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_stock(model VARCHAR(32) PRIMARY KEY,units INTEGER NOT NULL)`,
+  );
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_expiry_alerts(lotRef ${identifier(100)},daysLeft INTEGER,lease VARCHAR(36),state VARCHAR(20),createdAt VARCHAR(30),PRIMARY KEY(lotRef,daysLeft))`,
+  );
   const accountColumns = pool
     ? await query('SHOW COLUMNS FROM h5_accounts')
     : await query('PRAGMA table_info(h5_accounts)');
   for (const [name, definition] of Object.entries({
+    customerCode: identifier(80),
     passwordEncrypted: 'TEXT',
     email: 'VARCHAR(254)',
     emailVerifiedAt: 'VARCHAR(30)',
@@ -157,12 +188,43 @@ export async function initializeDatabase() {
     email VARCHAR(254) PRIMARY KEY, lastSentAt BIGINT NOT NULL,
     windowStart BIGINT NOT NULL, sentCount INTEGER NOT NULL
   )`);
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_balances(customerCode ${identifier(80)} PRIMARY KEY,balance BIGINT NOT NULL)`,
+  );
+  await execute(
+    `CREATE TABLE IF NOT EXISTS mall_ledger(sourceRef ${identifier(100)} PRIMARY KEY,customerCode ${identifier(80)} NOT NULL,delta BIGINT NOT NULL,reason VARCHAR(255) NOT NULL,operatorName VARCHAR(100) NOT NULL,createdAt VARCHAR(30) NOT NULL)`,
+  );
+  await execute(`CREATE TABLE IF NOT EXISTS mall_point_prices (
+    model VARCHAR(32) PRIMARY KEY, points INTEGER, updatedBy VARCHAR(100) NOT NULL, updatedAt VARCHAR(30) NOT NULL
+  )`);
   await execute(`CREATE TABLE IF NOT EXISTS h5_selections (
     number VARCHAR(40) PRIMARY KEY, accountId VARCHAR(64) NOT NULL, requestId VARCHAR(36) NOT NULL,
     username VARCHAR(255) NOT NULL, displayName VARCHAR(255) NOT NULL, createdAt VARCHAR(30) NOT NULL,
     total INTEGER NOT NULL, payload MEDIUMTEXT NOT NULL, selectionItems MEDIUMTEXT NOT NULL,
     UNIQUE(accountId,requestId)
   )`);
+  // NULL state deliberately excludes pre-migration orders from notifications.
+  const orderColumns = await query(
+    pool ? 'SHOW COLUMNS FROM h5_selections' : 'PRAGMA table_info(h5_selections)',
+  );
+  for (const [name, definition] of Object.entries({
+    customerCode: identifier(80),
+    status: "VARCHAR(20) NOT NULL DEFAULT 'pending'",
+    cancelReason: 'VARCHAR(200)',
+    refunded: 'BIGINT NOT NULL DEFAULT 0',
+    updatedBy: 'VARCHAR(100)',
+    statusTime: 'VARCHAR(30)',
+    purchaseMode: "VARCHAR(16) NOT NULL DEFAULT 'selection'",
+    redeemed: 'BIGINT',
+    noticeState: 'VARCHAR(20)',
+    salesName: 'VARCHAR(80)',
+    noticeLease: 'VARCHAR(36)',
+    noticeAfter: 'VARCHAR(30)',
+    noticeAttempts: 'INTEGER NOT NULL DEFAULT 0',
+  })) {
+    if (!orderColumns.some((r) => (r.Field || r.name) === name))
+      await execute(`ALTER TABLE h5_selections ADD COLUMN ${name} ${definition}`);
+  }
   await backfillAssetNames();
 }
 export async function backfillAssetNames() {
@@ -188,4 +250,40 @@ export async function backfillAssetNames() {
 export async function closeDatabase() {
   if (pool) await pool.end();
   sqlite?.close();
+}
+
+// SQLite must not yield while a transaction is open on the shared handle.
+export const insertIgnore = () => (pool ? 'INSERT IGNORE' : 'INSERT OR IGNORE');
+export type Statement = { sql: string; params: (string | number | null)[]; required?: boolean };
+export class BalanceError extends Error {}
+export async function atomic(steps: Statement[]) {
+  if (!pool) {
+    const db = sqlite!;
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      for (const step of steps) {
+        const changes = db.prepare(step.sql).run(...step.params).changes;
+        if (step.required && !changes) throw new BalanceError();
+      }
+      db.exec('COMMIT');
+      return;
+    } catch (e) {
+      db.exec('ROLLBACK');
+      throw e;
+    }
+  }
+  const db = await pool.getConnection();
+  try {
+    await db.beginTransaction();
+    for (const step of steps) {
+      const [r] = await db.execute<ResultSetHeader>(step.sql, step.params);
+      if (step.required && !r.affectedRows) throw new BalanceError();
+    }
+    await db.commit();
+  } catch (e) {
+    await db.rollback();
+    throw e;
+  } finally {
+    db.release();
+  }
 }

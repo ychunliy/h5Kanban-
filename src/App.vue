@@ -82,6 +82,10 @@ const showChrome = computed(
   background: #fff1d6;
   color: #844408;
 }
+.environment:has(~ .products) {
+  background: #e4e4e7;
+  color: #414148;
+}
 .environment ~ :is(.hub, .reference-library, .auth-page, .products) {
   min-height: calc(100dvh - 28px);
 }

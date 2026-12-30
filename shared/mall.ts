@@ -409,4 +409,17 @@ export const materials = [
     usd: 2.99,
   },
 ];
-export type Material = (typeof materials)[number];
+export type Support = 'display' | 'msrp' | 'quote';
+export type Material = (typeof materials)[number] & {
+  support?: Support;
+  stock?: number;
+  cashCents?: number | null;
+  discount?: boolean;
+  image?: string;
+  specEn?: string;
+};
+
+export function supportOf(m: Material): Support {
+  if (typeof m.points !== 'number' || m.usd == null) return 'quote';
+  return ['P0000001', 'P0000002'].includes(m.model) ? 'display' : 'msrp';
+}

@@ -1,3 +1,4 @@
+import { expire } from './lots.js';
 import { config } from './config.js';
 import { initializeDatabase, closeDatabase } from './database.js';
 import { createApp } from './app.js';
@@ -11,6 +12,8 @@ if (
   );
 }
 await initializeDatabase();
+await expire();
+setInterval(() => void expire().catch(() => console.error('积分过期处理失败')), 60000).unref();
 if (config.seed) await seedDemo();
 const app = await createApp();
 const server = app.listen(config.port, config.host, () =>
