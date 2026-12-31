@@ -648,3 +648,42 @@ summary {
 .plan-bottom .primary {
   margin-top: 10px;
 }
+
+dialog.order-review {
+  margin: auto;
+  width: min(90vw, 380px);
+  border-radius: 18px;
+  padding: 0;
+}
+.review-body {
+  padding: 24px;
+  text-align: center;
+}
+.review-body h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.review-body strong {
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+.review-body p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 10px 0 20px;
+}
+.review-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 12px;
+}
+.review-actions button {
+  margin: 0;
+  border-radius: 12px;
+  min-height: 46px;
+}
+.review-actions button:first-child {
+  background: #f2f2f2;
+  color: #222;
+}

@@ -406,7 +406,9 @@
             >
               {{ blocked }}
             </p>
-            <p v-else-if="!cash">{{ labels.redeem }}: {{ due }} · {{ remaining(due) }}</p>
+            <p v-else-if="!cash">
+              {{ labels.redeem }}: {{ formatPoints(due) }} · {{ remaining(due) }}
+            </p>
           </div>
           <p
             v-if="submitError"
@@ -419,7 +421,7 @@
             v-if="rows.length"
             class="primary"
             :disabled="submitting || !!blocked"
-            @click="submit"
+            @click="requestSubmit"
           >
             <Send :size="17" />{{
               submitting ? $t('common.loading') : cash ? labels.cash : action[0]
@@ -440,6 +442,39 @@
             <Download :size="17" />{{ shop.download }} · {{ total }}
           </button>
         </template>
+      </div>
+    </dialog>
+    <dialog
+      ref="review"
+      class="order-review"
+      aria-labelledby="order-review-title"
+      @click.self="review?.close()"
+    >
+      <div class="review-body">
+        <h2 id="order-review-title">{{ cash ? labels.cash : labels.redeem }}</h2>
+        <strong>{{ cash ? cashTotal : formatPoints(due) }}</strong>
+        <p v-if="cash">{{ labels.offline }}</p>
+        <p v-else-if="wallet">
+          {{ labels.balance }} · {{ formatPoints(wallet.balance) }}<br />{{ remaining(due) }}
+        </p>
+        <div class="review-actions">
+          <button
+            autofocus
+            @click="review?.close()"
+          >
+            {{ labels.cancelOrderPrompt }}
+          </button>
+          <button
+            class="primary"
+            :disabled="submitting || !!blocked"
+            @click="
+              review?.close();
+              submit();
+            "
+          >
+            {{ labels.confirmOrderPrompt }}
+          </button>
+        </div>
       </div>
     </dialog>
     <div
@@ -788,19 +823,15 @@ const unavailable = {
   ja: 'このサイトでは現在送信できません。リストは保持されています。管理者にご連絡ください。',
 };
 let pending = { payload: '', requestId: '' };
+const review = ref<HTMLDialogElement>();
+function requestSubmit() {
+  if (submitting.value || blocked.value || !rows.value.length) return;
+  if (cash.value || wallet.value?.enabled) review.value?.showModal();
+  else void submit();
+}
 async function submit() {
-  if (submitting.value || !rows.value.length) return;
+  if (submitting.value || blocked.value || !rows.value.length) return;
   const confirmRedemption = !cash.value && wallet.value?.enabled === true;
-  if (
-    cash.value &&
-    !window.confirm(labels.value.cash + ' · ' + cashTotal.value + '\n' + labels.value.offline)
-  )
-    return;
-  if (
-    blocked.value ||
-    (confirmRedemption && !window.confirm(labels.value.redeem + ': ' + due.value + '?'))
-  )
-    return;
   submitting.value = true;
   submitError.value = '';
   const key = storageKey + '.pending';
