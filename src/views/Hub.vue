@@ -5,12 +5,12 @@
         <img
           src="/brand/grxplore-logo.png"
           alt="GRXPLORE"
-        /><span>HUB</span><HubActions />
+        /><span>{{ hub.header }}</span><HubActions />
       </div>
     </header>
     <main>
       <div class="intro">
-        <p>{{ hub.welcome }}{{ viewer?.displayName || viewer?.username }}</p>
+        <p>{{ hub.welcome }}</p>
         <h1>{{ hub.title }}</h1>
       </div>
       <section class="centers">
@@ -52,7 +52,7 @@ import { catalogData } from '../productCatalog';
 import type { AssetPage } from '../../shared/types';
 import { ArrowUpRight } from 'lucide-vue-next';
 import HubActions from '../components/HubActions.vue';
-import { hub, viewer } from '../hub';
+import { hub } from '../hub';
 const covers = reactive<Record<string, string>>({});
 onMounted(async () => {
   await Promise.allSettled([
@@ -239,12 +239,24 @@ footer {
     border-radius: 14px;
   }
 }
-@media (max-width: 355px) {
+@media (max-width: 640px) {
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    height: auto;
+    padding: 10px 0;
+    row-gap: 4px;
+  }
   .bar span {
-    visibility: hidden;
-    width: 0;
-    margin: 0 auto 0 0;
+    grid-column: 1;
+    margin: 0;
     padding: 0;
+    border: 0;
+    letter-spacing: 0.3px;
+  }
+  .bar :deep(.hub-actions) {
+    grid-column: 2;
+    grid-row: 1 / 3;
   }
 }
 </style>

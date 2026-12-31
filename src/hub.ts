@@ -8,14 +8,15 @@ export const viewer = shallowRef<{
 } | null>(null);
 const copy: Record<
   Locale,
-  [string, string, string, string, string, string, string, string, string, string]
+  [string, string, string, string, string, string, string, string, string, string, string]
 > = {
   'zh-CN': [
     '合作伙伴中心',
-    '欢迎回来，',
+    '全球合作伙伴中心',
+    '尊敬的合作伙伴，欢迎回来',
     '素材中心',
     '浏览和下载产品图片、视频及宣传资料',
-    '商城中心',
+    'GR 商城',
     '按系列和型号查找产品，查看相关素材',
     '全部系列',
     '搜索系列或型号',
@@ -24,10 +25,11 @@ const copy: Record<
   ],
   en: [
     'Partner Hub',
-    'Welcome back, ',
+    'Global Partner HUB',
+    'Welcome back, our valued partner',
     'Media Center',
     'Browse and download product photos, videos and marketing materials.',
-    'Product Center',
+    'GR Depot',
     'Find products by series or model and explore related media.',
     'All series',
     'Search series or models',
@@ -36,10 +38,11 @@ const copy: Record<
   ],
   fr: [
     'Espace partenaires',
-    'Bienvenue, ',
+    'Portail mondial des partenaires',
+    'Chers partenaires, heureux de vous retrouver !',
     'Médiathèque',
     'Consultez et téléchargez photos, vidéos et supports marketing.',
-    'Produits',
+    'Boutique GR',
     'Retrouvez les produits par série ou modèle et leurs médias.',
     'Toutes les séries',
     'Rechercher une série ou un modèle',
@@ -48,10 +51,11 @@ const copy: Record<
   ],
   it: [
     'Area partner',
-    'Bentornato, ',
+    'Portale globale dei partner',
+    'Gentile partner, bentornato!',
     'Multimedia',
     'Sfoglia e scarica foto, video e materiali promozionali.',
-    'Prodotti',
+    'Negozio GR',
     'Cerca per serie o modello e consulta i contenuti correlati.',
     'Tutte le serie',
     'Cerca serie o modello',
@@ -60,10 +64,11 @@ const copy: Record<
   ],
   de: [
     'Partnerportal',
-    'Willkommen zurück, ',
+    'Globales Partnerportal',
+    'Willkommen zurück, geschätzter Partner!',
     'Medien',
     'Produktfotos, Videos und Werbematerial ansehen und herunterladen.',
-    'Produkte',
+    'GR-Shop',
     'Produkte und Medien nach Serie oder Modell finden.',
     'Alle Serien',
     'Serie oder Modell suchen',
@@ -72,10 +77,11 @@ const copy: Record<
   ],
   es: [
     'Portal de socios',
-    'Bienvenido, ',
+    'Portal global de socios',
+    '¡Qué alegría tenerte de vuelta, estimado socio!',
     'Multimedia',
     'Consulta y descarga fotos, vídeos y material promocional.',
-    'Productos',
+    'Tienda GR',
     'Busca por serie o modelo y consulta el material relacionado.',
     'Todas las series',
     'Buscar serie o modelo',
@@ -84,10 +90,11 @@ const copy: Record<
   ],
   ja: [
     'パートナーセンター',
-    'ようこそ、',
+    'グローバルパートナーセンター',
+    'パートナーの皆様、おかえりなさい',
     '素材センター',
     '製品画像や動画、販促資料を閲覧・ダウンロード',
-    '製品センター',
+    'GR ストア',
     'シリーズや型番から製品と関連素材を検索',
     '全シリーズ',
     'シリーズ・型番を検索',
@@ -96,7 +103,7 @@ const copy: Record<
   ],
 };
 export const hub = computed(() => {
-  const [title, welcome, media, mediaText, products, productText, all, search, empty, note] =
+  const [title, header, welcome, media, mediaText, products, productText, all, search, empty, note] =
     copy[locale.value];
-  return { title, welcome, media, mediaText, products, productText, all, search, empty, note };
+  return { title, header, welcome, media, mediaText, products, productText, all, search, empty, note };
 });

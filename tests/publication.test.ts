@@ -643,7 +643,10 @@ test('dynamic products, stale edits, delisting and shipment', async () => {
 test('cash quotes use Shanghai cutover, reserve stock, never debit points, release only once', async () => {
   const { cashOffer } = await import('../server/mall-management.js');
   const { materials } = await import('../shared/mall.js');
-  const at = new Date('2027-08-31T16:00:00Z');
+  const at = new Date('2026-12-31T16:00:00Z');
+  const end = new Date('2027-12-31T16:00:00Z');
+  assert.equal(cashOffer(materials[1]!, new Date(+end - 1)).cashCents, 7999);
+  assert.equal(cashOffer(materials[1]!, end).cashCents, undefined);
   assert.equal(cashOffer(materials[0]!, new Date(+at - 1)).cashCents, undefined);
   assert.equal(cashOffer(materials[0]!, at).cashCents, 5199);
   assert.equal(cashOffer(materials[1]!, at).cashCents, 7999);

@@ -49,10 +49,11 @@ export async function catalog() {
 export function cashOffer(m: Material, now = new Date()) {
   const support = supportOf(m);
   const display = ['P0000001', 'P0000002'].includes(m.model);
-  const regular = now.getTime() >= Date.parse('2027-09-01T00:00:00+08:00');
-  if (display && !regular) return { support };
+  const campaign = now.getTime() >= Date.parse('2027-01-01T00:00:00+08:00') &&
+    now.getTime() < Date.parse('2028-01-01T00:00:00+08:00');
+  if (display && !campaign) return { support };
   if (support === 'quote') return { support, cashCents: null, discount: false };
-  const discount = display && regular;
+  const discount = display && campaign;
   return {
     support,
     discount,
